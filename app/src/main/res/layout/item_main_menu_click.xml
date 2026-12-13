@@ -30,13 +30,6 @@
                         android:layout_width="35dp"
                         android:layout_height="35dp"
                         android:src="@mipmap/settings" />
-                    <ImageView
-                        android:id="@+id/disable_ico"
-                        android:layout_width="15dp"
-                        android:visibility="invisible"
-                        android:layout_alignEnd="@+id/code_image"
-                        android:src="@mipmap/zt_shell_disable"
-                        android:layout_height="15dp"/>
                 </RelativeLayout>
 
                 <TextView
@@ -50,7 +43,7 @@
                     android:paddingLeft="10dp"
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
-                    android:text="@string/x11_features_settings"
+                    android:text="@string/common_functions"
                     android:textColor="@color/color_ffffff"
                     android:textSize="10sp"
                     android:textStyle="bold" />

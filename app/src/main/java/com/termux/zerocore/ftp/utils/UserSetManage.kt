@@ -5,7 +5,6 @@ import com.example.xh_lib.utils.LogUtils
 import com.example.xh_lib.utils.SaveData
 import com.google.gson.Gson
 import com.termux.zerocore.bean.ZTUserBean
-import com.termux.zerocore.http.HTTPIP
 import com.zp.z_file.content.TAG
 
 class UserSetManage private constructor() {
@@ -42,17 +41,6 @@ class UserSetManage private constructor() {
         SaveData.saveStringOther(ZTConstant.ZT_USER_BEAN_KEY, toJson)
     }
 
-    public fun defServerIPName(): DataServers {
-        val arrayList = ArrayList<DataServer>()
-        val dataServer = DataServer("def", HTTPIP.IP)
-        arrayList.add(dataServer)
-        val dataServers = DataServers(arrayList)
-        val ztUserBean = getZTUserBean()
-        ztUserBean.serverJsonString = Gson().toJson(dataServers)
-        setZTUserBean(ztUserBean)
-        return dataServers
-    }
-
     public fun setMainMenuItemShow(id: String, isShow: String) {
         LogUtils.i(TAG, "setMainMenuItemShow id：$id, isShow: $isShow")
         SaveData.saveStringOther(id, isShow)
@@ -72,16 +60,6 @@ class UserSetManage private constructor() {
         return false
     }
 
-    data class DataServer(val serverName: String, val serverUrl: String) {
-        override fun toString(): String {
-            return "DataServer(serverName='$serverName', serverUrl='$serverUrl')"
-        }
-    }
-    data class DataServers(val dataServers: ArrayList<DataServer>) {
-        override fun toString(): String {
-            return "DataServers(dataServers=$dataServers)"
-        }
-    }
 
 }
 

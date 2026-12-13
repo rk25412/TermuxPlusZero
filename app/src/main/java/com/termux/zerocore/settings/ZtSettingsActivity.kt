@@ -22,9 +22,6 @@ class ZtSettingsActivity : BaseTitleActivity() {
         findViewById<CardView>(R.id.developer_options_card).setOnClickListener {
             startActivity(Intent(this, ZtDeveloperOptionsActivity::class.java))
         }
-        findViewById<CardView>(R.id.online_sh_server).setOnClickListener {
-            startActivity(Intent(this, ZTOnlineServerActivity::class.java))
-        }
         findViewById<CardView>(R.id.zt_about_card_view).setOnClickListener {
             startActivity(Intent(this, ZTAboutActivity::class.java))
         }

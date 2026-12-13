@@ -68,7 +68,6 @@ android {
         // Optional: Provides remote file system support
         implementation "com.github.topjohnwu.libsu:nio:${libsuVersion}"
         // debugImplementation 'com.github.getActivity:Logcat:9.6'
-        implementation 'com.scottyab:rootbeer-lib:0.1.0'
         //OTG0
         implementation 'me.jahnen:libaums:0.8.0'
         implementation 'me.jahnen:libaums-httpserver:0.5.3'
@@ -77,10 +76,6 @@ android {
         //webview框架
         implementation 'com.just.agentweb:agentweb:4.0.2'
         implementation 'com.just.agentweb:download:4.0.2'
-        //颜色取色器
-        implementation 'com.github.rtugeek:colorseekbar:2.0.3'
-        //图片/视频选择器
-        implementation 'com.lcw.library:imagepicker:2.2.7'
         //滑动器
         implementation 'com.billy.android:smart-swipe:1.1.0'
 //compat for android support library
@@ -91,9 +86,6 @@ android {
         //状态栏
         //https://github.com/gyf-dev/ImmersionBar
         implementation 'com.geyifeng.immersionbar:immersionbar:3.2.2'
-        // 线性背景
-        implementation 'com.googlecode.plist:dd-plist:1.16'
-        implementation 'com.tananaev:adblib:1.3'
         implementation 'org.samba.jcifs:jcifs:1.3.3'
         implementation group: 'commons-fileupload', name: 'commons-fileupload', version: '1.3.1'
         implementation 'org.nanohttpd:nanohttpd:2.3.1'

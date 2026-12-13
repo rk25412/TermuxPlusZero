@@ -18,8 +18,6 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
     private val inputMethodTriggerCloseSwitch by lazy { findViewById<SwitchCompat>(R.id.input_method_trigger_close_switch) }
     private val inputMethodTriggerCloseLl by lazy { findViewById<LinearLayout>(R.id.input_method_trigger_close_ll) }
 
-    private val styleTriggerOffSwitch by lazy { findViewById<SwitchCompat>(R.id.style_trigger_off_switch) }
-    private val styleTriggerOffLl by lazy { findViewById<LinearLayout>(R.id.style_trigger_off_ll) }
 
     private val isToolShowSwitch by lazy { findViewById<SwitchCompat>(R.id.is_tool_show_switch) }
     private val isToolShowLl by lazy { findViewById<LinearLayout>(R.id.is_tool_show_ll) }
@@ -43,7 +41,6 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
 
     private fun initView() {
         setSwitchStatus(inputMethodTriggerCloseSwitch, inputMethodTriggerCloseLl)
-        setSwitchStatus(styleTriggerOffSwitch, styleTriggerOffLl)
         setSwitchStatus(isToolShowSwitch, isToolShowLl)
         setSwitchStatus(volumeFunctionSwitch, volumeFunctionLl)
         setSwitchStatus(editorWordWrapSwitch, editorWordWrapLl)
@@ -57,7 +54,6 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
     private fun initStatus() {
         val ztUserBean = UserSetManage.get().getZTUserBean()
         inputMethodTriggerCloseSwitch.isChecked = ztUserBean.isInputMethodTriggerClose
-        styleTriggerOffSwitch.isChecked = ztUserBean.isStyleTriggerOff
         isToolShowSwitch.isChecked = ztUserBean.isToolShow
         volumeFunctionSwitch.isChecked = ztUserBean.isResetVolume
         editorWordWrapSwitch.isChecked = ztUserBean.isEditorWordWrap
@@ -87,9 +83,6 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
             when (switchCompat) {
                 inputMethodTriggerCloseSwitch -> {
                     ztUserBean.isInputMethodTriggerClose = switchCompat.isChecked
-                }
-                styleTriggerOffSwitch -> {
-                    ztUserBean.isStyleTriggerOff = switchCompat.isChecked
                 }
                 isToolShowSwitch -> {
                     ztUserBean.isToolShow = switchCompat.isChecked

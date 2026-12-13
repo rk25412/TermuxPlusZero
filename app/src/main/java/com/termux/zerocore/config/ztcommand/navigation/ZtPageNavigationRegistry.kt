@@ -9,18 +9,15 @@ import com.termux.app.activities.HelpActivity
 import com.termux.app.activities.SettingsActivity
 import com.termux.zerocore.activity.BackNewActivity
 import com.termux.zerocore.activity.EditTextActivity
-import com.termux.zerocore.activity.FontActivity
 import com.termux.zerocore.activity.SwitchActivity
 import com.termux.zerocore.activity.WebViewActivity
 import com.termux.zerocore.config.ztcommand.activity.SocketBaseActivity
 import com.termux.zerocore.guide.TermuxGuideActivity
-import com.termux.zerocore.scrcpy.MainActivity
 import com.termux.zerocore.settings.ContainerSettingsMainActivity
 import com.termux.zerocore.settings.MenuSettingsActivity
 import com.termux.zerocore.settings.TimerActivity
 import com.termux.zerocore.settings.ZTAboutActivity
 import com.termux.zerocore.settings.ZTInstallActivity
-import com.termux.zerocore.settings.ZTOnlineServerActivity
 import com.termux.zerocore.settings.ZeroTermuxSettingsActivity
 import com.termux.zerocore.settings.ZtDeveloperOptionsActivity
 import com.termux.zerocore.settings.ZtSettingsActivity
@@ -69,12 +66,8 @@ object ZtPageNavigationRegistry {
         "主终端" to "termux",
         "editor" to "editor",
         "编辑器" to "editor",
-        "scrcpy" to "scrcpy",
-        "投屏" to "scrcpy",
         "install" to "zt_install",
         "安装" to "zt_install",
-        "font" to "font",
-        "字体" to "font",
         "container" to "container_settings",
         "容器" to "container_settings",
         "menu_settings" to "menu_settings",
@@ -97,7 +90,6 @@ object ZtPageNavigationRegistry {
         PageEntry("termux_settings", R.string.zt_nav_page_termux_settings, SettingsActivity::class.java),
         PageEntry("zt_about", R.string.zt_nav_page_zt_about, ZTAboutActivity::class.java),
         PageEntry("zt_install", R.string.zt_nav_page_zt_install, ZTInstallActivity::class.java),
-        PageEntry("zt_online_server", R.string.zt_nav_page_zt_online_server, ZTOnlineServerActivity::class.java),
         PageEntry("timer", R.string.zt_nav_page_timer, TimerActivity::class.java),
         PageEntry("container_settings", R.string.zt_nav_page_container_settings, ContainerSettingsMainActivity::class.java),
         PageEntry("workstation_settings", R.string.zt_nav_page_workstation_settings, ZtWorkstationSettingsActivity::class.java),
@@ -110,9 +102,7 @@ object ZtPageNavigationRegistry {
             }
         ),
         PageEntry("backup", R.string.zt_nav_page_backup, BackNewActivity::class.java),
-        PageEntry("font", R.string.zt_nav_page_font, FontActivity::class.java),
         PageEntry("switch_system", R.string.zt_nav_page_switch_system, SwitchActivity::class.java),
-        PageEntry("scrcpy", R.string.zt_nav_page_scrcpy, MainActivity::class.java),
         PageEntry("webview", R.string.zt_nav_page_webview, WebViewActivity::class.java),
         PageEntry("help", R.string.zt_nav_page_help, HelpActivity::class.java),
         PageEntry("zt_command_socket", R.string.zt_nav_page_zt_command_socket, SocketBaseActivity::class.java),
@@ -129,7 +119,6 @@ object ZtPageNavigationRegistry {
         listOf("备份", "backup") to "backup",
         listOf("开发者", "developer") to "zt_developer_options",
         listOf("容器", "container") to "container_settings",
-        listOf("投屏", "scrcpy") to "scrcpy",
         listOf("编辑器", "editor") to "editor",
         listOf("主终端", "termux main") to "termux",
         listOf("termux 设置", "termux settings", "原生设置") to "termux_settings",

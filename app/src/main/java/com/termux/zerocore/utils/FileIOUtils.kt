@@ -15,7 +15,6 @@ import com.termux.zerocore.bean.MinLBean
 import com.termux.zerocore.bean.MinLBean.DataNum
 import com.termux.zerocore.command.ZtCommandDefHelper
 import com.termux.zerocore.ftp.utils.UserSetManage
-import com.termux.zerocore.url.FileUrl
 import java.io.*
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -36,35 +35,19 @@ object FileIOUtils {
     public fun getConfigFilePath(): String {
         return XinhaoStoragePath.getConfigDir(UUtils.getContext()).absolutePath + "/"
     }
-    //ROM信息文件地址
-    public const val DATA_MESSAGE_PATH = "/ZtInfo/data.config"
-    public const val DATA_MESSAGE_PATH_FOLDER = "/ZtInfo"
-    // 左/右侧菜单栏背景
-    public const val LEFT_MENU_BACK_FOLDER = "/ZtInfo/menuBack"
-    public const val LEFT_MENU_BACK = "/ZtInfo/menuBack/left.png"
-    public const val RIGHT_MENU_BACK = "/ZtInfo/menuBack/right.png"
-    public const val MENU_BACK_INFO = "/ZtInfo/menuBack/info.txt"
     //网站默认地址
     public const val HTML_PATH = "/ztlink/html"
     public const val XINHAO_PATH = "/ztlink/TermuxPlusZero"
     public const val HTML_ZT_LINK_PATH = "/ztlink"
 
 
-    //VIDEO
-    public const val VIDEO_KEY = "videoPath"
-    public const val IMAGE_KEY = "videoPath"
 
-    public const val MB5 = 1024 * 1024 * 5
-    public const val MB100 = 1024 * 1024 * 100
 
     public fun commendSave(nameString:String, commitString:String, isChecked:Boolean) {
         ZtCommandDefHelper.addCommandSimple(nameString, commitString, isChecked)
         UUtils.showMsg(UUtils.getString(R.string.添加成功))
     }
 
-    public fun getAdbShellFilePath(context: Context): String {
-        return FileUrl.mainHomeUrl + "/termux-adb-shell.sh"
-    }
     // 历史列表走分页查询
     fun getClipBoardData(before: Long?, callback: (Result<List<ClipboardPreview>>) -> Unit) =
         ClipboardRepository.get(UUtils.getContext()).page(before, callback)
@@ -86,31 +69,6 @@ object FileIOUtils {
 
     private fun isEmpty(text:String?) :Boolean{
         return text == null || text.isEmpty() || text == COMMEND_DEF
-    }
-
-    public fun isFileSize5Mb(file: File) :Boolean{
-        return file.length() > MB5
-    }
-
-    public fun isFileSize100Mb(file: File) :Boolean{
-        return file.length() > MB100
-    }
-
-    public fun setPathVideo(file: File) {
-        SaveData.saveData(VIDEO_KEY, file.absolutePath)
-    }
-
-    public fun clearPathVideo() {
-        SaveData.saveData(VIDEO_KEY, COMMEND_DEF)
-    }
-
-    public fun getPathVideo() :String {
-        return SaveData.getData(VIDEO_KEY)
-    }
-
-    public fun isPathVideo() :Boolean {
-        val data = SaveData.getData(VIDEO_KEY)
-        return !isEmpty(data)
     }
 
 
@@ -152,23 +110,6 @@ object FileIOUtils {
         }
         LogUtils.d(TAG, "formatFileSize fileS:$fileS")
         return fileSizeString
-    }
-
-    public fun clearStyle() {
-        com.example.xh_lib.utils.SaveData.saveStringOther("font_color_progress", "def")
-        com.example.xh_lib.utils.SaveData.saveStringOther("font_color", "def")
-
-        com.example.xh_lib.utils.SaveData.saveStringOther("back_color", "def")
-        com.example.xh_lib.utils.SaveData.saveStringOther("back_color_progress", "def")
-
-        com.example.xh_lib.utils.SaveData.saveStringOther("change_text", "def")
-
-
-        val fileImg = File("${FileUrl.mainConfigImg}/back.jpg")
-        if(fileImg.exists()){
-            fileImg.delete()
-        }
-        clearPathVideo()
     }
 
     public fun getHomePath(mContext: Context): String {
@@ -236,10 +177,6 @@ object FileIOUtils {
         return name.endsWith("tar.gz") || name.endsWith("tar.bz2") || name.endsWith("tar.xz")
     }
 
-    public fun isModuleFormat(name: String): Boolean {
-        return name.endsWith("7Z") || name.endsWith("7z")
-    }
-
     public fun isXinhaoLinkPath(mContext: Context): Boolean {
         return File(getXinhaoLinkPath(mContext)).exists()
     }
@@ -250,19 +187,6 @@ object FileIOUtils {
 
     public fun createXinhaoPath(mContext: Context): Boolean {
         return File(getXinhaoLinkPath(mContext)).mkdirs()
-    }
-
-    public fun setupFileSymlinks(originalPath: String, linkPath: String) {
-        LogUtils.d(TAG, "setupFileSymlinks originalPath:${originalPath} linkPath:$linkPath")
-        try {
-            Os.symlink(originalPath, linkPath)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            if (!e.toString().contains("File exists")) {
-                UUtils.showMsg(e.toString())
-            }
-            LogUtils.d(TAG, "setupFileSymlinks error${e.toString()}")
-        }
     }
 
     public fun getLogPath(): String {
@@ -277,22 +201,6 @@ object FileIOUtils {
         return File(getLogPath()).mkdirs()
     }
 
-    public fun getQQAndroidDownloadPath(): String {
-        return getSdcardPath() + "/Android/data/com.tencent.mobileqq/Tencent/QQfile_recv"
-    }
-
-    public fun getDownLoadPath(): String {
-        return getSdcardPath() + "/Download"
-    }
-
-    public fun getWeiXinPath(): String {
-        return getSdcardPath() + "/tencent/MicroMsg/WeiXin"
-    }
-
-    public fun getWeiXinAndroidPath(): String {
-        return getSdcardPath() + "/Android/data/com.tencent.mm/MicroMsg/Download"
-    }
-
     public fun getHtmlPath(): String {
         val file = File(getHomePath(UUtils.getContext()), "/.html/index")
         LogUtils.d(TAG, "getHtmlPath path is:" + file.absolutePath)
@@ -300,27 +208,6 @@ object FileIOUtils {
             file.mkdirs()
         }
         return file.absolutePath
-    }
-
-    /** 拼接 home 相对路径；child 以 / 开头时 File 会当作绝对路径，必须去掉前导 / */
-    private fun homeFile(homePath: String, child: String): File {
-        return File(homePath, child.trimStart('/'))
-    }
-
-    private fun ensureZtInfoDir(homePath: String): File {
-        val dir = homeFile(homePath, DATA_MESSAGE_PATH_FOLDER)
-        if (!dir.exists()) {
-            LogUtils.d(TAG, "folder is create")
-            dir.mkdirs()
-        }
-        return dir
-    }
-
-    public fun getDataMessagePathFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        createWebConfig()
-        return homeFile(homePath, DATA_MESSAGE_PATH)
     }
 
     public fun getAndroidDataHome(context: Context): File? {
@@ -331,36 +218,6 @@ object FileIOUtils {
         return XinhaoStoragePath.getChild(context, path)
     }
 
-
-    public fun getLeftMenuBackFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        val dir = homeFile(homePath, LEFT_MENU_BACK_FOLDER)
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
-        return homeFile(homePath, LEFT_MENU_BACK)
-    }
-
-    public fun getRightMenuBackFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        val dir = homeFile(homePath, LEFT_MENU_BACK_FOLDER)
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
-        return homeFile(homePath, RIGHT_MENU_BACK)
-    }
-
-    public fun getInfoMenuBackFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        val dir = homeFile(homePath, LEFT_MENU_BACK_FOLDER)
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
-        return homeFile(homePath, MENU_BACK_INFO)
-    }
 
     public fun createWebConfig() {
         val fileZtLinkPATH = File(getHomePath(UUtils.getContext()), HTML_ZT_LINK_PATH)
@@ -389,70 +246,6 @@ object FileIOUtils {
         } catch (e: Exception) {
             LogUtils.i(TAG, "createWebConfig link ${link.absolutePath} error: $e")
         }
-    }
-
-    public fun getDataMessageFileString(): String {
-        val dataMessagePathFile = getDataMessagePathFile()
-        if (!dataMessagePathFile.exists()) {
-            return ""
-        }
-        val dataMessage = UUtils.getFileString(dataMessagePathFile)
-        return if (dataMessage.isNullOrEmpty()) {
-            ""
-        } else {
-            dataMessage
-        }
-    }
-
-    public fun saveDataMessageFileString(msg: String): Boolean {
-        val dataMessagePathFile = getDataMessagePathFile()
-        return UUtils.setFileString(dataMessagePathFile, msg)
-    }
-    //获取模块包路径
-    public fun getModuleFiles(): ArrayList<File>? {
-        val moduleDir = XinhaoStoragePath.getModuleDir(UUtils.getContext())
-        if (!moduleDir.exists()) {
-            if (!moduleDir.mkdirs()) {
-                LogUtils.d(TAG, "getModuleFiles create folder is fail, path: " + moduleDir.absolutePath)
-                return null
-            }
-        }
-        val listFiles = moduleDir.listFiles()
-        if (listFiles == null || listFiles.isEmpty()) {
-            LogUtils.d(TAG, "getModuleFiles module listFiles is empty ")
-            return null
-        }
-        val arrayList = ArrayList<File>()
-        arrayList.addAll(listFiles)
-        return arrayList
-    }
-
-    public fun cpFile(inputFile: File, outputFile: File, mCpMsg: CpMsg) {
-        if (outputFile.exists()) {
-           // mCpMsg.msg(UUtils.getString(R.string.install_module_msg7), false)
-            if (!outputFile.delete()) {
-                mCpMsg.msg(UUtils.getString(R.string.install_module_msg8) + ":${outputFile.absolutePath}", false)
-            }
-        }
-        try {
-            FileInputStream(inputFile).use { fis ->
-                FileOutputStream(outputFile).use { os ->
-                    val buffer = ByteArray(1024)
-                    var len: Int
-                    while (fis.read(buffer).also { len = it } != -1) {
-                        os.write(buffer, 0, len)
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            mCpMsg.msg(e.toString(), true)
-        }
-
-    }
-
-    public interface CpMsg {
-        fun msg(msg: String, isEndInstall: Boolean)
     }
 
 }

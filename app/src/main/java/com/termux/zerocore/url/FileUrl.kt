@@ -21,7 +21,6 @@ object FileUrl {
     public val mainHomeTemp = TermuxConstants.TERMUX_INTERNAL_PRIVATE_APP_DATA_DIR_PATH + "/temp"
     public val mainBinUrl = TermuxConstants.TERMUX_FILES_DIR_PATH + "/usr/bin"
     public val mainConfigUrl = TermuxConstants.TERMUX_FILES_DIR_PATH + "/home/.termux/"
-    public val mainConfigImg = TermuxConstants.TERMUX_FILES_DIR_PATH + "/home/.img/"
 
     public val MAIN_XINHAO_PATH = "/TermuxPlusZero"
     public val MAIN_XINHAO_DATA_PATH = "$MAIN_XINHAO_PATH/data"
@@ -33,7 +32,6 @@ object FileUrl {
     public val MAIN_XINHAO_SERVER_PATH = "$MAIN_XINHAO_PATH/server"
     public val MAIN_XINHAO_SYSTEM_PATH = "$MAIN_XINHAO_PATH/system"
     public val MAIN_XINHAO_WEB_CONFIG_PATH = "$MAIN_XINHAO_PATH/web_config"
-    public val MAIN_XINHAO_MODULE_PATH = "$MAIN_XINHAO_PATH/module"
     public val MAIN_XINHAO_TYPE_ANDROID_PATH = "$MAIN_XINHAO_PATH/sdcard_android"
     public val MAIN_XINHAO_TYPE_PATH = "$MAIN_XINHAO_PATH/sdcard_TermuxPlusZero"
 
@@ -50,16 +48,13 @@ object FileUrl {
     public val zeroTermuxServer: File get() = XinhaoStoragePath.getServerDir(UUtils.getContext())
     public val zeroTermuxSystem: File get() = XinhaoStoragePath.getSystemDir(UUtils.getContext())
     public val zeroTermuxWebConfig: File get() = XinhaoStoragePath.getWebConfigDir(UUtils.getContext())
-    public val zeroTermuxModule: File get() = XinhaoStoragePath.getModuleDir(UUtils.getContext())
     public val zeroTermuxType: File get() = XinhaoStoragePath.getTypeMarkerDir(UUtils.getContext())
 
     //官方 sources 路径[源路径]
     //官方 science 路径[源路径]
     //官方 game 路径[源路径]
     //短信工具目录
-    public val smsUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/smsread"
     //通讯录工具目录
-    public val phoneUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/readcontacts"
 
     //打开左边工具
     public val openLeft = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/openleftwindow"
@@ -67,15 +62,6 @@ object FileUrl {
     public val openRight = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/openrightwindow"
     //zt通用工具
     public val zt = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/zt"
-    //通道文件APK
-    public val aislePathAPK = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/libexec/termux-x11/loader.apk"
-    public val aislePathAPKPath = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/libexec/termux-x11"
-    //通道文件执行脚本
-    public val aislePathSh = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/termux-x11"
-    //通道文件执行脚本
-    public val aislePreferencePathSh = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/termux-x11-preference"
-    //通道二进制文
-    public val aislePathSo = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/lib/libXlorie.so"
     //定时器目录
     public val timerTermuxDir = "${mainHomeUrl}/.timerdir"
     public val timerTermuxFile = "${mainHomeUrl}/.timerdir/termux_timer.sh"
@@ -88,16 +74,7 @@ object FileUrl {
 
 
     //获取短信的目录
-    public val smsUrlFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/sms.txt"
-    public val phoneUrlFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/phone.txt"
-    //系统启动脚本目录
-    ///data/data/com.termux/files/usr/etc/bash.bashrc  .TermuxPlusZero_history
-    public val smsBashrcFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/bash.bashrc"
     public val smsMotdFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/motd"
-    //Zero系统脚本目录
-    public val smsZeroBashrcFileD = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.TermuxPlusZero_history"
-    //Zero系统脚本
-    public val smsZeroBashrcFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.TermuxPlusZero_history/start_command.sh"
     // 容器JSON
     public val xinhaoSystemPath = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/xinhao_system.infoJson"
     // boxbusy

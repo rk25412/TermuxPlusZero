@@ -9,11 +9,9 @@ import android.widget.TextView
 import com.blockchain.ub.util.custom.dialog.BaseDialogDown
 import com.example.xh_lib.utils.SaveData
 import com.example.xh_lib.utils.UUtils
-import com.scottyab.rootbeer.RootBeer
 import com.termux.R
 import com.termux.app.TermuxActivity
 import com.termux.zerocore.http.HTTPIP
-import com.termux.zerocore.shell.ExeCommand
 
 
 class SYFunBoomDialog : BaseDialogDown, View.OnClickListener {

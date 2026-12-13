@@ -89,10 +89,6 @@ object XinhaoStoragePath {
         getChild(context, FileUrl.MAIN_XINHAO_WEB_CONFIG_PATH)
 
     @JvmStatic @JvmOverloads
-    fun getModuleDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_MODULE_PATH)
-
-    @JvmStatic @JvmOverloads
     fun getTypeMarkerDir(context: Context = UUtils.getContext()): File {
         return if (isAndroidDataMode()) {
             getChild(context, FileUrl.MAIN_XINHAO_TYPE_ANDROID_PATH)
@@ -123,7 +119,6 @@ object XinhaoStoragePath {
             getServerDir(context),
             getSystemDir(context),
             getWebConfigDir(context),
-            getModuleDir(context),
             getChild(context, FileUrl.MAIN_XINHAO_TYPE_PATH)
         )
     }
@@ -141,7 +136,6 @@ object XinhaoStoragePath {
             FileUrl.MAIN_XINHAO_SERVER_PATH,
             FileUrl.MAIN_XINHAO_SYSTEM_PATH,
             FileUrl.MAIN_XINHAO_WEB_CONFIG_PATH,
-            FileUrl.MAIN_XINHAO_MODULE_PATH,
             FileUrl.MAIN_XINHAO_TYPE_ANDROID_PATH
         )
     }

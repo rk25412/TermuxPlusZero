@@ -52,7 +52,6 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -92,10 +91,6 @@
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name=".zerocore.settings.ZTOnlineServerActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
             android:name=".zerocore.settings.ZTAboutActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
@@ -127,10 +122,6 @@
             android:name=".zerocore.settings.ZtDeveloperOptionsActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name=".zerocore.settings.ZeroTermuxX11Settings"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
 
         <activity
             android:name=".zerocore.settings.ZtSettingsActivity"
@@ -156,9 +147,6 @@
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
-        <activity
-            android:name=".zerocore.activity.ImageActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
         <!--
          This (or rather, value 2.1 or higher) is needed to make the Samsung Galaxy S8
              mark the app with "This app is optimized to run in full screen."
@@ -246,13 +234,7 @@
             android:name=".zerocore.activity.BackNewActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name=".zerocore.activity.FontActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
             android:name=".zerocore.activity.WebViewActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name=".zerocore.scrcpy.MainActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name=".app.activities.SettingsActivity"
@@ -288,21 +270,12 @@
             android:name="com.zzti.fengyongge.imagepicker.PhotoSelectorActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name="com.lcw.library.imagepicker.activity.ImagePickerActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name="com.lcw.library.imagepicker.activity.ImagePreActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
             android:name=".zerocore.dialog.ShowDialogActivity"
             android:theme="@style/ThemeBaseDialog" />
 
         <activity
             android:name=".zerocore.config.ztcommand.activity.SocketBaseActivity"
             android:theme="@style/ThemeBaseDialog" />
-        <activity
-            android:name="com.lcw.library.imagepicker.activity.BaseActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name="com.example.xh_lib.activity.ScanActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
@@ -378,7 +351,6 @@
         <service
             android:name=".app.TermuxService"
             android:exported="false" />
-        <service android:name=".zerocore.scrcpy.Scrcpy" />
         <service
             android:name=".app.RunCommandService"
             android:exported="true"

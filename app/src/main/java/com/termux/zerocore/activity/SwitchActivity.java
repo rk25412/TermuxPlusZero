@@ -1,6 +1,5 @@
 package com.termux.zerocore.activity;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -13,8 +12,6 @@ import androidx.cardview.widget.CardView;
 
 import com.example.xh_lib.utils.UUtils;
 import com.termux.R;
-import com.termux.app.TermuxService;
-import com.termux.shared.termux.TermuxConstants;
 import com.termux.zerocore.activity.adapter.CreateSystemAdapter;
 import com.termux.zerocore.activity.utils.CreateSystemUtils;
 import com.termux.zerocore.bean.ReadSystemBean;
@@ -29,9 +26,6 @@ import java.util.List;
  * 容器切换界面：仅负责 UI 交互，核心逻辑见 {@link CreateSystemUtils}。
  */
 public class SwitchActivity extends BaseTitleActivity implements View.OnClickListener {
-
-    private static final String ACTION_STOP_SERVICE =
-        TermuxConstants.TERMUX_APP.TERMUX_SERVICE.ACTION_STOP_SERVICE;
 
     private ListView containerListView;
     private CreateSystemAdapter adapter;
@@ -180,22 +174,19 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
 
     private void showRebootDialog() {
         new AlertDialog.Builder(this)
-            .setTitle(UUtils.getString(R.string.提示))
+            .setTitle(UUtils.getString(R.string.item_containers_dialog_switched_title))
             .setCancelable(false)
-            .setMessage(UUtils.getString(R.string.item_containers_dialog_msg))
-            .setNegativeButton(UUtils.getString(R.string.item_containers_dialog_need), (d, w) -> {
+            .setMessage(UUtils.getString(R.string.item_containers_dialog_switched_msg))
+            .setPositiveButton(UUtils.getString(R.string.取消), (d, w) -> {
                 Toast.makeText(this,
-                    UUtils.getString(R.string.item_containers_dialog_manual_exit),
+                    UUtils.getString(R.string.item_containers_toast_switch_on_restart),
                     Toast.LENGTH_SHORT).show();
-                new Intent(this, TermuxService.class).setAction(ACTION_STOP_SERVICE);
-                System.exit(0);
                 finish();
             })
-            .setPositiveButton(UUtils.getString(R.string.item_containers_dialog_no_need), (d, w) -> {
-                Toast.makeText(this,
-                    UUtils.getString(R.string.item_containers_toast_settings_ok_reboot),
-                    Toast.LENGTH_SHORT).show();
-                finish();
+            .setNegativeButton(UUtils.getString(R.string.确定), (d, w) -> {
+                // Finish every screen first, otherwise Android may reopen the previous one after the exit.
+                finishAffinity();
+                System.exit(0);
             })
             .show();
     }
