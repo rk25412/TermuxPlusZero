@@ -27,21 +27,21 @@ object ZtWorkstationSettingsHelper {
     )
 
     private val booleanSettings = listOf(
-        BoolSetting("isOpenDownloadFileServices", "ZT download server", { it.isOpenDownloadFileServices }, { b, v -> b.isOpenDownloadFileServices = v }, "ZeroTermux"),
-        BoolSetting("inputMethodTriggerClose", "Sidebar closes automatically", { it.isInputMethodTriggerClose }, { b, v -> b.isInputMethodTriggerClose = v }, "ZeroTermux"),
-        BoolSetting("isToolShow", "Disable toolbox display", { it.isToolShow }, { b, v -> b.isToolShow = v }, "ZeroTermux"),
-        BoolSetting("forceUseNumpad", "Force numpad rules", { it.isForceUseNumpad }, { b, v -> b.isForceUseNumpad = v }, "ZeroTermux"),
-        BoolSetting("isOutputLOG", "Output LOG to memory card", { it.isOutputLOG }, { b, v -> b.isOutputLOG = v }, "ZeroTermux"),
-        BoolSetting("isResetVolume", "Restore volume +- keys", { it.isResetVolume }, { b, v -> b.isResetVolume = v }, "ZeroTermux"),
-        BoolSetting("isCloseFoldMenu", "Disable folding feature", { it.isCloseFoldMenu }, { b, v -> b.isCloseFoldMenu = v }, "ZeroTermux"),
-        BoolSetting("isEditorWordWrap", "Editor word wrap", { it.isEditorWordWrap }, { b, v -> b.isEditorWordWrap = v }, "ZeroTermux"),
-        BoolSetting("isCreateFolderForSdcardAndroid", "Create files in Android/data", { it.isCreateFolderForSdcardAndroid }, { b, v -> b.isCreateFolderForSdcardAndroid = v }, "ZeroTermux"),
-        BoolSetting("isJumpGuide", "Skip the guide page", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "ZeroTermux")
+        BoolSetting("isOpenDownloadFileServices", "ZT download server", { it.isOpenDownloadFileServices }, { b, v -> b.isOpenDownloadFileServices = v }, "Termux+"),
+        BoolSetting("inputMethodTriggerClose", "Sidebar closes automatically", { it.isInputMethodTriggerClose }, { b, v -> b.isInputMethodTriggerClose = v }, "Termux+"),
+        BoolSetting("isToolShow", "Disable toolbox display", { it.isToolShow }, { b, v -> b.isToolShow = v }, "Termux+"),
+        BoolSetting("forceUseNumpad", "Force numpad rules", { it.isForceUseNumpad }, { b, v -> b.isForceUseNumpad = v }, "Termux+"),
+        BoolSetting("isOutputLOG", "Output LOG to memory card", { it.isOutputLOG }, { b, v -> b.isOutputLOG = v }, "Termux+"),
+        BoolSetting("isResetVolume", "Restore volume +- keys", { it.isResetVolume }, { b, v -> b.isResetVolume = v }, "Termux+"),
+        BoolSetting("isCloseFoldMenu", "Disable folding feature", { it.isCloseFoldMenu }, { b, v -> b.isCloseFoldMenu = v }, "Termux+"),
+        BoolSetting("isEditorWordWrap", "Editor word wrap", { it.isEditorWordWrap }, { b, v -> b.isEditorWordWrap = v }, "Termux+"),
+        BoolSetting("isCreateFolderForSdcardAndroid", "Create files in Android/data", { it.isCreateFolderForSdcardAndroid }, { b, v -> b.isCreateFolderForSdcardAndroid = v }, "Termux+"),
+        BoolSetting("isJumpGuide", "Skip the guide page", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "Termux+")
     )
 
     private val settingPages = listOf(
         SettingPage("termux", "Termux settings", "Core Termux preferences (open in the app)"),
-        SettingPage("zt", "ZeroTermux settings", "Change ZeroTermux switches remotely from this page"),
+        SettingPage("zt", "Termux+ settings", "Change Termux+ switches remotely from this page"),
         SettingPage("left_menu", "Left menu settings", "Menu layout and style (open in the app)"),
         SettingPage("install", "Installation manager", "Plugins and installed items (open in the app)"),
         SettingPage("save_path", "Storage path", "TermuxPlusZero storage path (open in the app)")

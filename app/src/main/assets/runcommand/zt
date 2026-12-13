@@ -15,7 +15,7 @@ command -v nc >/dev/null 2>&1 || {
         exit 1
     }
 }
-nc -z -w 1 "$JAVA_HOST" "$JAVA_PORT" 2>/dev/null || { echo "The ZeroTermux service is not running"; exit 1; }
+nc -z -w 1 "$JAVA_HOST" "$JAVA_PORT" 2>/dev/null || { echo "The Termux+ service is not running"; exit 1; }
 
 # 直接启动监听，收到连接后自动退出
 nc -l -p $SHELL_PORT -q 0 &

@@ -25,7 +25,7 @@ const NAV_LABELS = {
 };
 
 const PHONE_REQUIRED_SUFFIX = ' (enable on the phone)';
-const BLOCKED_MSG = 'This feature is disabled on the phone. Enable the matching switch in ZeroTermux Settings → ZT Workstation.';
+const BLOCKED_MSG = 'This feature is disabled on the phone. Enable the matching switch in Termux+ Settings → ZT Workstation.';
 
 async function api(path, options = {}) {
   const res = await fetch(path, options);

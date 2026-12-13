@@ -13,10 +13,10 @@
     ]>
 
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="application_name">&TERMUX_APP_NAME;</string>
-    <string name="shared_user_label">ZeroTermux user</string>
+    <string name="application_name">Termux+</string>
+    <string name="shared_user_label">Termux+ user</string>
 
-    <string name="app_name">ZeroTermux</string>
+    <string name="app_name">Termux+</string>
 
     <!-- Termux RUN_COMMAND permission -->
     <string name="permission_run_command_label">Run commands in &TERMUX_APP_NAME; environment</string>
@@ -441,7 +441,7 @@ error</string>
     <string name="本机IP">Local IP</string>
 
     <string name="Zero功能">Zero</string>
-    <string name="ZeroTermux内置功能">ZeroTermux command area (long press to open author address)</string>
+    <string name="ZeroTermux内置功能">Termux+ command area (long press to open author address)</string>
     <string name="内置nginx">Nginx (built-in)</string>
     <string name="Nginx开关">Nginx switch</string>
     <string name="访问linux目录">Access linux directory</string>
@@ -461,7 +461,7 @@ error</string>
     <string name="MyServer">MyServer</string>
     <string name="Termux_ADB">Termux-ADB</string>
     <string name="实验功能">Labs</string>
-    <string name="ZeroTermux实验功能">ZeroTermux ExperimentalFunction</string>
+    <string name="ZeroTermux实验功能">Termux+ ExperimentalFunction</string>
     <string name="网络ADB">Net ADB</string>
     <string name="网络ADBNo">Network ADB (no ROOT)</string>
     <string name="网络ADBClose">Stop ADB</string>
@@ -577,15 +577,15 @@ Reset successfully</string>
 
 
 
-    <string name="opne_in_zerotermux">Opne In Zerotermux</string>
+    <string name="opne_in_zerotermux">Open in Termux+</string>
 
-    <string name="move_file_to_zt">Copy File To ZeroTermux</string>
+    <string name="move_file_to_zt">Copy File To Termux+</string>
 
     <string name="file_name_copy">FileMessage:{file}\n\nSize:{size}\n\nPath:{path}\n\nSuffix:{suffix}\n\ncopyPath:~</string>
 
     <string name="copy_file_to_zt">copy is complete, the copy is in the path:"~"</string>
 
-    <string name="not_file_msg">File error, cannot be copied into ZeroTermux application!</string>
+    <string name="not_file_msg">File error, cannot be copied into Termux+ application!</string>
 
     <string name="ttyd_install_msg">The current environment is not currently installed, please wait for the installation to complete [click this entry again]!</string>
 
@@ -828,7 +828,7 @@ Reset successfully</string>
     <string name="attention_opening_ftp">Opening FTP service&#8230;</string>
     <string name="attention_closing_ftp">Shutting down the FTP service&#8230;</string>
     <string name="word_stop">stop</string>
-    <string name="ftp_title_no">ZeroTermux:FTP</string>
+    <string name="ftp_title_no">Termux+:FTP</string>
     <string name="termux_copy_ll">copy</string>
     <string name="termux_moudle_ll">install module</string>
     <string name="termux_targz_ll">install data</string>
@@ -857,14 +857,14 @@ Reset successfully</string>
     <string name="menu_open_project">Open</string>
     <string name="online_features">Online</string>
     <string name="zt_features">Termux+</string>
-    <string name="zt_settings">ZeroTermux settings</string>
+    <string name="zt_settings">Termux+ settings</string>
     <string name="zt_settings1">Settings</string>
-    <string name="zt_settings_note">ZeroTermux Related settings options</string>
+    <string name="zt_settings_note">Termux+ settings and options</string>
 <string name="zt_editor_word_wrap">Editor word wrap</string>
     <string name="zt_editor_word_wrap_summary">Enable automatic line wrapping in the built-in text editor</string>
     <string name="container_settings">Container settings</string>
     <string name="container_settings_note">Applications within the application container are only set for the current container.</string>
-    <string name="about_zerotermux">About ZeroTermux</string>
+    <string name="about_zerotermux">About Termux+</string>
     <string name="about_zerotermux_note">Version information, acknowledgments, GITHUB</string>
     <string name="termux_settings">Termux native settings</string>
     <string name="termux_settings_note">Enter the Termux native settings content</string>
@@ -883,11 +883,11 @@ Reset successfully</string>
     <string name="bottom_keyboard_settings_note">Enter personalized keyboard rules to improve input efficiency</string>
     <string name="log_output">Output LOG to memory card</string>
     <string name="log_output_note">Writes logs under TermuxPlusZero/ZeroTermuxLog/\n• ZeroTermux.log — general\n• timer_diag.log — timer schedule/fire/skip (for missed runs)\nAlso ~/.timerdir/log/timer_diag.log\nMay affect performance; enable only when debugging.</string>
-    <string name="zt_about">About ZeroTermux</string>
+    <string name="zt_about">About Termux+</string>
     <string name="zt_about_zerotermux">ZeroTermux GITHUB</string>
     <string name="zt_about_zerotermux_note">Jump to ZeroTermux GITHUB page</string>
-    <string name="zt_about_card_title">ZeroTermux</string>
-    <string name="zt_about_card_title_note">ZeroTermux is a secondary development based on Termux, adding\nauxiliary functions that are not available in Termux, making it easy to get started quickly\nThis software can be equivalent to a mini-linux system and can be additionally installed\nOther distributions such as: Ubuntu, CentOs, etc.</string>
+    <string name="zt_about_card_title">Termux+</string>
+    <string name="zt_about_card_title_note">Termux+ is based on ZeroTermux, a secondary development of Termux, adding\nauxiliary functions that are not available in Termux, making it easy to get started quickly\nThis software can be equivalent to a mini-linux system and can be additionally installed\nOther distributions such as: Ubuntu, CentOs, etc.</string>
     <string name="zt_developer">Development/Contribution</string>
     <string name="zt_developer_note">hotianbexuanto、Kevin Williams、狂吃不胖没办法、SharpIce 锐冰龙、WINLOG \n小潼(XiaoTong6666)、XINHAO_HAN、Xieansecn etc (in no particular order)</string>
     <string name="zt_install">Restore/expand official version</string>
@@ -896,12 +896,12 @@ Reset successfully</string>
 
     <string name="zt_nav_page_opened">Opened: %1$s</string>
     <string name="zt_nav_page_termux">Main terminal</string>
-    <string name="zt_nav_page_zt_settings">ZeroTermux settings</string>
-    <string name="zt_nav_page_zero_termux_settings">ZeroTermux feature settings</string>
+    <string name="zt_nav_page_zt_settings">Termux+ settings</string>
+    <string name="zt_nav_page_zero_termux_settings">Termux+ feature settings</string>
     <string name="zt_nav_page_menu_settings">Menu settings</string>
     <string name="zt_nav_page_zt_developer_options">Developer options</string>
     <string name="zt_nav_page_termux_settings">Termux native settings</string>
-    <string name="zt_nav_page_zt_about">About ZeroTermux</string>
+    <string name="zt_nav_page_zt_about">About Termux+</string>
     <string name="zt_nav_page_zt_install">Install Termux packages</string>
     <string name="zt_nav_page_timer">Scheduled tasks</string>
     <string name="zt_nav_page_container_settings">Container settings</string>
@@ -939,7 +939,7 @@ Reset successfully</string>
     <string name="zt_timer_log">Log directory</string>
     <string name="zt_timer_log_sum">The LOG directory is:\n~/.timerdir/log/, please check the LOG operation status here.</string>
     <string name="zt_timer_edit">script directory</string>
-    <string name="zt_timer_edit_sum">Please manually modify the Termux directory:\nZT environment: ~/.timerdir/termux_timer.sh\nSHELL environment: ~/.timerdir/shell_timer.sh\nAttention! Notice! Note\nPlease do not grant ROOT permission to APP in ZeroTermux environment, otherwise it will not run!</string>
+    <string name="zt_timer_edit_sum">Please manually modify the Termux directory:\nZT environment: ~/.timerdir/termux_timer.sh\nSHELL environment: ~/.timerdir/shell_timer.sh\nAttention! Notice! Note\nPlease do not grant ROOT permission to APP in Termux+ environment, otherwise it will not run!</string>
 
     <string name="zt_timer_environment">Current operating environment</string>
     <string name="zt_timer_environment_sum">The current operating environment is:</string>
@@ -963,8 +963,8 @@ Reset successfully</string>
     <string name="zt_timer_waiting_script">Waiting for script to finish</string>
     <string name="zt_timer_executing_current_script">Running current script</string>
     <string name="zt_timer_notification_permission_required">Notification permission is required for scheduled tasks</string>
-    <string name="zt_timer_notification_open_settings">Please enable Notifications for ZeroTermux in system settings, then return to this page</string>
-    <string name="zt_timer_main_program_missing">Main terminal is unavailable. Open ZeroTermux first.</string>
+    <string name="zt_timer_notification_open_settings">Please enable Notifications for Termux+ in system settings, then return to this page</string>
+    <string name="zt_timer_main_program_missing">Main terminal is unavailable. Open Termux+ first.</string>
     <string name="zt_timer_script_missing">Script file not found. Please try again.</string>
     <string name="zt_timer_mode_interval">Repeat interval</string>
     <string name="zt_timer_mode_daily">Daily at time</string>
@@ -1039,10 +1039,10 @@ Reset successfully</string>
     <string name="content_ssh_alias_ip_not_empty">Alias and IP cannot be empty</string>
     <string name="content_ssh_add_new_ssh_device">+ Add new SSH device</string>
 
-    <string name="zt_command_version">ZeroTermux Command Version: 0.2 (2025 ~ 2026)</string>
+    <string name="zt_command_version">Termux+ Command Version: 0.2 (2025 ~ 2026)</string>
     <string name="zt_command_error">Unsupported or unrecognized due to low ZT version: \"</string>
     <string name="zt_command_help" tools:ignore="TypographyDashes"> Available Commands:\n
-        ZeroTermux Terminal Command Explanation \n
+        Termux+ Terminal Command Explanation \n
         Version 0.1 \n
         \n
         \n --------Version 0.1 Update--------\n
@@ -1158,7 +1158,7 @@ Reset successfully</string>
 
 
     <string name="guide_zerotermux_create_folder">Create Folder</string>
-    <string name="guide_zerotermux_create_folder_summary"> "ZeroTermux needs to create the following folders in your internal storage\n\n
+    <string name="guide_zerotermux_create_folder_summary"> "Termux+ needs to create the following folders in your internal storage\n\n
         If you don't understand, simply tap "Continue"\n\n
         Note:\n
         Currently unsupported data pages:\n
@@ -1173,15 +1173,15 @@ Reset successfully</string>
         Directory descriptions: data (backup packages), apk (temporary APKs),
         command (command directory), font (font directory), mysql (MySQL temporary files),
         online_system (offline Termux packages), server (server directory), web_config (web temporary directory)\n\n
-        If you need to change the directory later, you can modify it in ZeroTermux settings. Please note: the data in the two directories are displayed separately."
+        If you need to change the directory later, you can modify it in Termux+ settings. Please note: the data in the two directories are displayed separately."
     </string>
     <string name="guide_zerotermux_create_sdcard">Internal Storage</string>
     <string name="guide_zerotermux_create_android">Internal Storage/Android/data</string>
     <string name="guide_zerotermux_create_toast_ok">Successfully created</string>
     <string name="guide_zerotermux_create_toast_no">Creation failed, please check your permissions</string>
     <string name="install_zerotermux_os_title">Install OS</string>
-    <string name="install_zerotermux_os_summary">ZeroTermux is installing the basic environment, please wait…</string>
-    <string name="loading_zerotermux">Loading ZeroTermux, please wait…</string>
+    <string name="install_zerotermux_os_summary">Termux+ is installing the basic environment, please wait…</string>
+    <string name="loading_zerotermux">Loading Termux+, please wait…</string>
     <string name="guide_zerotermux_create_toast_created">The current feature is not available in this version, so wait for the next version to be tested online</string>
 
     <string name="settings_keyword">Set double-tap function</string>
@@ -1320,7 +1320,7 @@ Reset successfully</string>
     <string name="zt_workstation_status_on">On</string>
     <string name="zt_workstation_terminal">Allow terminal</string>
     <string name="zt_workstation_terminal_risk">High risk: the web UI can control your terminal and fully manage files, including delete and copy to other devices</string>
-    <string name="zt_workstation_web_blocked">This feature is disabled on the phone. Enable the matching switch in ZeroTermux Settings → ZT Workstation.</string>
+    <string name="zt_workstation_web_blocked">This feature is disabled on the phone. Enable the matching switch in Termux+ Settings → ZT Workstation.</string>
 
     <string name="zt_crash_history_title">Crash History</string>
     <string name="zt_crash_history_settings_summary">Auto-saved crash logs: view details, delete one, or clear all.</string>
