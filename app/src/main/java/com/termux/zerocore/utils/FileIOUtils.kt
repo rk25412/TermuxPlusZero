@@ -32,16 +32,11 @@ object FileIOUtils {
     public const val TAG = "FileIOUtils"
 
     //环境
-    public const val TERMUX_CHROOT = "/data/data/com.termux/files/usr/bin/termux-chroot"
-    public const val TERMUX_WGET = "/data/data/com.termux/files/usr/bin/wget"
-    public const val TERMUX_QEMU = "/data/data/com.termux/files/usr/bin/qemu-system-x86_64"
 
     public fun getConfigFilePath(): String {
         return XinhaoStoragePath.getConfigDir(UUtils.getContext()).absolutePath + "/"
     }
     //ROM信息文件地址
-    public const val MAIN_MENU_XML_PATH = "/ZtInfo/main_menu_path.xml"
-    public const val MAIN_MENU_EDIT_MENU_ICON_PATH = "/ZtInfo/edit_menu.png"
     public const val DATA_MESSAGE_PATH = "/ZtInfo/data.config"
     public const val DATA_MESSAGE_PATH_FOLDER = "/ZtInfo"
     // 左/右侧菜单栏背景
@@ -118,13 +113,6 @@ object FileIOUtils {
         return !isEmpty(data)
     }
 
-
-    public fun isProotQemu() :Boolean {
-        val fileProot = File(TERMUX_CHROOT)
-        val fileWget = File(TERMUX_WGET)
-        val fileQemu = File(TERMUX_QEMU)
-        return !(fileProot.exists()) || !(fileWget.exists()) || !(fileQemu.exists())
-    }
 
     public fun getLengthToMb(mFile: File): String? {
         return formatFileSize(mFile.length())
@@ -328,36 +316,11 @@ object FileIOUtils {
         return dir
     }
 
-    /** 旧版 bug：File(home, "/ZtInfo/...") 会写到 /ZtInfo/ 而非 app home 下 */
-    private fun migrateLegacyMainMenuIfNeeded(homePath: String, target: File) {
-        if (target.exists()) {
-            return
-        }
-        val legacyWrong = File("/ZtInfo/main_menu_path.xml")
-        if (legacyWrong.exists() && legacyWrong.isFile) {
-            target.parentFile?.mkdirs()
-            try {
-                legacyWrong.copyTo(target, overwrite = false)
-                LogUtils.i(TAG, "Migrated legacy main menu xml to ${target.absolutePath}")
-            } catch (e: Exception) {
-                LogUtils.e(TAG, "migrateLegacyMainMenuIfNeeded failed: ${e.message}")
-            }
-        }
-    }
-
     public fun getDataMessagePathFile(): File {
         val homePath = getHomePath(UUtils.getContext())
         ensureZtInfoDir(homePath)
         createWebConfig()
         return homeFile(homePath, DATA_MESSAGE_PATH)
-    }
-
-    public fun getMainMenuXmlPathFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        val target = homeFile(homePath, MAIN_MENU_XML_PATH)
-        migrateLegacyMainMenuIfNeeded(homePath, target)
-        return target
     }
 
     public fun getAndroidDataHome(context: Context): File? {
@@ -397,12 +360,6 @@ object FileIOUtils {
             dir.mkdirs()
         }
         return homeFile(homePath, MENU_BACK_INFO)
-    }
-
-    public fun getMainEditMenuIconPathFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        return homeFile(homePath, MAIN_MENU_EDIT_MENU_ICON_PATH)
     }
 
     public fun createWebConfig() {

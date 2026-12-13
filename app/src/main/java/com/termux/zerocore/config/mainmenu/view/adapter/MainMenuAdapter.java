@@ -83,33 +83,6 @@ public class MainMenuAdapter extends RecyclerView.Adapter<MainMenuViewHolder> {
         return mMainMenuCategoryData.size();
     }
 
-    public int findGroupIndexByName(String groupName) {
-        if (groupName == null || groupName.trim().isEmpty()) {
-            return -1;
-        }
-        for (int i = 0; i < mMainMenuCategoryData.size(); i++) {
-            if (groupName.equals(mMainMenuCategoryData.get(i).mTitle)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    /** 折叠其他分组，展开指定选项卡。 */
-    public void activateGroup(int index) {
-        if (index < 0 || index >= mMainMenuCategoryData.size()) {
-            return;
-        }
-        for (int i = 0; i < mMainMenuCategoryData.size(); i++) {
-            String id = String.valueOf(mMainMenuCategoryData.get(i).mId);
-            String state = (i == index)
-                ? UserSetManage.Companion.getITEM_VISIBLE()
-                : UserSetManage.Companion.getITEM_GEON();
-            UserSetManage.Companion.get().setMainMenuItemShow(id, state);
-        }
-        notifyDataSetChanged();
-    }
-
     public void release() {
         mContext = null;
         // 释放所有引用的 context 防止造成内存泄漏

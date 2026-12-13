@@ -99,7 +99,6 @@ import com.termux.shared.termux.settings.preferences.TermuxAppSharedPreferences;
 import com.termux.shared.termux.settings.properties.TermuxAppSharedProperties;
 import com.termux.shared.termux.theme.TermuxThemeUtils;
 import com.termux.shared.theme.NightMode;
-import com.termux.shared.view.KeyboardUtils;
 import com.termux.shared.view.ViewUtils;
 import com.termux.terminal.TerminalSession;
 import com.termux.terminal.TerminalSessionClient;
@@ -115,17 +114,11 @@ import com.termux.zerocore.bean.ZTUserBean;
 import com.termux.zerocore.broadcast.LocalReceiver;
 import com.termux.zerocore.code.CodeString;
 import com.termux.zerocore.config.ZTConstantConfig;
-import com.termux.zerocore.config.mainmenu.MainMenuPackageInfo;
-import com.termux.zerocore.config.mainmenu.MainMenuPackageManager;
-import com.termux.zerocore.config.mainmenu.ProgramMainMenuConfig;
-import com.termux.zerocore.config.mainmenu.XMLMainMenuConfig;
+import com.termux.zerocore.config.mainmenu.MainMenuConfig;
 import com.termux.zerocore.config.mainmenu.data.MainMenuCategoryData;
 import com.termux.zerocore.config.mainmenu.view.adapter.MainMenuAdapter;
-import com.termux.zerocore.config.mainmenu.dialog.MenuPackagePickDialog;
-import com.termux.zerocore.config.mainmenu.view.adapter.MainMenuPackageAdapter;
 import com.termux.zerocore.dialog.YesNoDialog;
 import com.termux.zerocore.config.other.ZTGitHubVersion;
-import com.termux.zerocore.config.ztcommand.config.XmlMenuConfig;
 import com.termux.zerocore.markdown.MarkDownAPI;
 import com.termux.zerocore.dialog.BeautifySettingDialog;
 import com.termux.zerocore.dialog.CommonCommandsDialog;
@@ -135,7 +128,6 @@ import com.termux.zerocore.dialog.LoadingDialog;
 import com.termux.zerocore.dialog.ProtocolDialog;
 import com.termux.zerocore.dialog.SwitchDialog;
 import com.termux.zerocore.ftp.utils.UserSetManage;
-import com.termux.zerocore.http.HTTPIP;
 import com.termux.zerocore.otg.OTGManager;
 import com.termux.zerocore.settings.ZtSettingsActivity;
 import com.termux.zerocore.config.ztcommand.ZTSocketService;
@@ -157,7 +149,6 @@ import com.termux.zerocore.utils.BackgroundBlurUtils;
 import com.termux.zerocore.utils.VideoUtils;
 import com.termux.zerocore.utils.WindowUtils;
 import com.termux.zerocore.view.BoomWindow;
-import com.termux.zerocore.zero.engine.ZeroCoreManage;
 import com.zp.z_file.ui.ZFileListFragment;
 import com.zp.z_file.zerotermux.ZTConfig;
 
@@ -195,7 +186,7 @@ import io.noties.markwon.Markwon;
  */
  // ZeroTermux add {@
  //public final class TermuxActivity extends AppCompatActivity implements ServiceConnection {
-public final class TermuxActivity extends AppCompatActivity implements ServiceConnection, View.OnClickListener, TerminalView.DoubleClickListener, SingletonCommunicationUtils.SingletonCommunicationListener, ZtNavigationHost {
+public final class TermuxActivity extends AppCompatActivity implements ServiceConnection, TerminalView.DoubleClickListener, SingletonCommunicationUtils.SingletonCommunicationListener, ZtNavigationHost {
  //@}
     /**
      * The connection to the {@link TermuxService}. Requested in {@link #onCreate(Bundle)} with a call to
@@ -1357,23 +1348,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private ImageView open_image_data;
     private CardView data_info_card;
     private TextView data_info_content;
-    /** IP 卡片常显；展开详情改由 menu_header_more_row 触发。 */
+    /** IP 卡片常显。 */
     private View ip_card;
-    private ImageView open_image;
-    private View menu_header_more_row;
-    private View menu_header_details;
-    private boolean mMenuHeaderDetailsExpanded;
-    private CardView info_card;
     private TextView version;
-    private TextView error_msg;
-    private TextView eg_tv;
-    private LinearLayout key_bord;
-    private TextView service_status;
-    private TextView service_eg;
-    private TextView msg_tv;
     private TextView ip_status;
-    private TextView qq_group_tv;
-    private TextView telegram_group_tv;
     private TextView zt_new;
     public FrameLayout xue_fragment;
     public FireworkView firework_view;
@@ -1384,13 +1362,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private FrameLayout frame_file;
     private RelativeLayout session_rl;
     private RecyclerView mMainMenuList;
-    private RecyclerView mMenuPackageList;
-    private MainMenuPackageAdapter mMenuPackageAdapter;
-    private View menu_package_header;
-    private TextView menu_package_current;
-    private ImageView open_image_menu;
     private ImageView open_settings;
-    private boolean mMenuPackageExpanded;
     private Button mKeyBordButton;
 	private SlidingConsumer mSlidingConsumer;
     private View mLayoutMenuAll;
@@ -1402,36 +1374,20 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
     private void initZeroView() {
         mMainMenuList = findViewById(R.id.main_menu_list);
-        mMenuPackageList = findViewById(R.id.menu_package_list);
-        menu_package_header = findViewById(R.id.menu_package_header);
-        menu_package_current = findViewById(R.id.menu_package_current);
-        open_image_menu = findViewById(R.id.open_image_menu);
         open_settings = findViewById(R.id.open_settings);
         scrollView_main = findViewById(R.id.scrollView_main);
         file_layout = findViewById(R.id.file_layout);
         main_card = findViewById(R.id.main_card);
         ip_card = findViewById(R.id.ip_card);
-        open_image = findViewById(R.id.open_image);
-        menu_header_more_row = findViewById(R.id.menu_header_more_row);
-        menu_header_details = findViewById(R.id.menu_header_details);
-        info_card = findViewById(R.id.info_card);
         frame_file = findViewById(R.id.frame_file);
         session_rl = findViewById(R.id.session_rl);
-        telegram_group_tv = findViewById(R.id.telegram_group_tv);
-        qq_group_tv = findViewById(R.id.qq_group_tv);
         version = findViewById(R.id.version);
-        eg_tv = findViewById(R.id.eg_tv);
-        key_bord = findViewById(R.id.key_bord);
-        service_status = findViewById(R.id.service_status);
-        service_eg = findViewById(R.id.service_eg);
-        msg_tv = findViewById(R.id.msg_tv);
         xue_fragment = findViewById(R.id.xue_fragment);
         firework_view = findViewById(R.id.firework_view);
         ip_status = findViewById(R.id.ip_status);
         data_card = findViewById(R.id.data_card);
         zt_new = findViewById(R.id.zt_new);
         open_image_data = findViewById(R.id.open_image_data);
-        error_msg = findViewById(R.id.error_msg);
         data_info_card = findViewById(R.id.data_info_card);
         data_info_content = findViewById(R.id.data_info_content);
         mKeyBordButton = findViewById(R.id.key_bord_button);
@@ -1439,7 +1395,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         back_img = mTermuxActivityRootView.getBack_img();
         back_video = mTermuxActivityRootView.getBack_video();
         mMainActivity = mTermuxActivityRootView.getMainActivity();
-        qq_group_tv.setOnClickListener(this);
         mKeyBordButton.setOnClickListener(v -> {
             showKeyBord();
         });
@@ -1462,33 +1417,18 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 e.printStackTrace();
             }
         }
-        telegram_group_tv.setOnClickListener(this);
         mTerminalView.setDoubleClickListener(this);
-        getServiceVs();
+        refreshHostIpDisplay();
         View.OnClickListener openSettings = v ->
             startActivity(new Intent(TermuxActivity.this, ZtSettingsActivity.class));
-        // 点品牌/版本行进设置；「当前菜单」行展开详情；IP 卡片始终展示
+        // 点品牌/版本行进设置；IP 卡片始终展示
         if (open_settings != null) {
             open_settings.setOnClickListener(openSettings);
         }
         main_card.setOnClickListener(openSettings);
 
-        View.OnClickListener toggleDetails = v -> toggleMenuHeaderDetails();
-        if (menu_header_more_row != null) {
-            menu_header_more_row.setOnClickListener(toggleDetails);
-        }
-        if (menu_header_details != null) {
-            menu_header_details.setVisibility(View.GONE);
-            mMenuHeaderDetailsExpanded = false;
-        }
-        if (info_card != null) {
-            info_card.setVisibility(View.VISIBLE);
-        }
-        if (menu_package_header != null) {
-            menu_package_header.setOnClickListener(v -> toggleMenuPackageExpand());
-        }
         initDataMsgInfo();
-        setEgInstallStatus();
+        version.setText(UUtils2.INSTANCE.getVersionName(UUtils.getContext()));
     }
 
     // ZeroTermux add {@
@@ -1512,29 +1452,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
     }
     // @}
-
-    private void toggleMenuHeaderDetails() {
-        if (menu_header_details == null) {
-            return;
-        }
-        mMenuHeaderDetailsExpanded = !mMenuHeaderDetailsExpanded;
-        menu_header_details.setVisibility(mMenuHeaderDetailsExpanded ? View.VISIBLE : View.GONE);
-        if (open_image != null) {
-            open_image.setRotation(mMenuHeaderDetailsExpanded ? 180 : 0);
-        }
-    }
-
-    /** 确保详情区展开（例如 AI 切换菜单包时需要看到列表）。 */
-    private void ensureMenuHeaderDetailsExpanded() {
-        if (menu_header_details == null || mMenuHeaderDetailsExpanded) {
-            return;
-        }
-        mMenuHeaderDetailsExpanded = true;
-        menu_header_details.setVisibility(View.VISIBLE);
-        if (open_image != null) {
-            open_image.setRotation(180);
-        }
-    }
 
     private void showKeyBord() {
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -1562,16 +1479,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         });
         Markwon.Builder builder = Markwon.builder(this);
         builder.usePlugin(MarkDownAPI.create(this)).build().setMarkdown(data_info_content, dataMessageFileString);
-    }
-
-    private void setEgInstallStatus() {
-        version.setText(UUtils2.INSTANCE.getVersionName(UUtils.getContext()));
-        String versionName = ZeroCoreManage.getVersionName();
-        if (!TextUtils.isEmpty(versionName)) {
-            eg_tv.setText(UUtils.getString(R.string.engine_vision) + " : " + versionName);
-        } else {
-            eg_tv.setText(UUtils.getString(R.string.engine_vision) + " : " + UUtils.getString(R.string.engine_not_install));
-        }
     }
 
     /**
@@ -1602,18 +1509,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (getExtraKeysView() != null && getTerminalToolbarViewPager() != null) {
             getExtraKeysView().setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
             getTerminalToolbarViewPager().setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
-        }
-    }
-
-    @Override
-    public void onClick(View v) {
-        if (v.getId() == R.id.qq_group_tv) {
-            UUtils.copyToClip(ZTConstantConfig.ContactInformation.ZT_QQ_GROUP);
-        } else if (v.getId() == R.id.telegram_group_tv) {
-            Intent intent1 = new Intent();
-            intent1.setData(Uri.parse(ZTConstantConfig.ContactInformation.ZT_TELEGRAM_GROUP));
-            intent1.setAction(Intent.ACTION_VIEW);
-            this.startActivity(intent1);
         }
     }
 
@@ -2030,39 +1925,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         ip_status.setText(sb.toString());
     }
 
-    /**
-     * 连接服务器获取版本
-     */
-    private void getServiceVs() {
-        refreshHostIpDisplay();
-        new BaseHttpUtils().getUrl(HTTPIP.IP + "/repository/main.json", new HttpResponseListenerBase() {
-            @Override
-            public void onSuccessful(@NotNull Message msg, int mWhat) {
-                LogUtils.d(TAG, "getServiceVs onSuccessful connection succeeded");
-                try {
-                    ZDYDataBean zdyDataBean = new Gson().fromJson((String) msg.obj, ZDYDataBean.class);
-                    service_status.setText(zdyDataBean.getVersionName());
-                    service_eg.setText(zdyDataBean.getEngineName());
-
-                    if (zdyDataBean.getMsg() != null && !(zdyDataBean.getMsg().isEmpty())) {
-                        msg_tv.setText(zdyDataBean.getMsg());
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    service_status.setText(UUtils.getString(R.string.未连接));
-                    LogUtils.d(TAG, "getServiceVs connection error:" + e.toString());
-                }
-            }
-
-            @Override
-            public void onFailure(@org.jetbrains.annotations.Nullable Response<String> response, @NotNull String msg, int mWhat) {
-                service_status.setText(UUtils.getString(R.string.未连接));
-                service_eg.setText(UUtils.getString(R.string.未连接));
-                LogUtils.d(TAG, "getServiceVs data error:" + response.getException());
-            }
-        }, new HashMap<>(), 5555);
-    }
-
     private void initCommand() {
         File mainFile = new File(FileUrl.INSTANCE.getMainBinUrl());
         File zt = new File(FileUrl.INSTANCE.getZt());
@@ -2072,30 +1934,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 UUtils.chmod(zt);
             }
         }
-        //写入主菜单信息
-        writerMainMenuConfig(false);
-
-        //写入icon
-        File mainEditMenuIconPathFile = FileIOUtils.INSTANCE.getMainEditMenuIconPathFile();
-        if (!mainEditMenuIconPathFile.exists()) {
-            UUtils.writerFile("mainmenu/icon/edit_menu.png", mainEditMenuIconPathFile);
-        }
-        XMLMainMenuConfig.setXMLErrorMessageListener(msg -> {
-            error_msg.setVisibility(View.VISIBLE);
-            mMainMenuList.setVisibility(View.GONE);
-            error_msg.setText(msg);
-        });
-        error_msg.setOnClickListener(v -> {
-            Intent intent = new Intent(this, EditTextActivity.class);
-            intent.putExtra("edit_path", FileIOUtils.INSTANCE.getMainMenuXmlPathFile().getAbsolutePath());
-            startActivity(intent);
-        });
         initMenu();
     }
 
     private void initMenu() {
-        writerMainMenuConfig(false);
-        loadActiveMainMenu();
+        initListMenu(MainMenuConfig.createMenu(this));
         ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
         UUtils.runOnThread(() -> {
             //写入菜单背景
@@ -2108,19 +1951,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             }
             showMenuBack();
         });
-    }
-
-    private void loadActiveMainMenu() {
-        MainMenuPackageManager.ensureDefaultActiveMenu(this);
-        initListMenu(loadMainMenuCategoryDatas());
-        initMenuPackageCard();
-    }
-
-    private ArrayList<MainMenuCategoryData> loadMainMenuCategoryDatas() {
-        if (MainMenuPackageManager.isProgramMenuActive(this)) {
-            return ProgramMainMenuConfig.getProgramMainMenuCategoryDatas(this);
-        }
-        return XMLMainMenuConfig.getXmlMainMenuCategoryDatas(this);
     }
 
     private void showMenuBack() {
@@ -2147,17 +1977,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             mIncludeRightMenu.setBackgroundColor(getColor(R.color.color_2b2b2b));
         }
     }
-    private void writerMainMenuConfig(boolean cover) {
-        File mainMenuXmlPathFile = FileIOUtils.INSTANCE.getMainMenuXmlPathFile();
-
-        if (!mainMenuXmlPathFile.exists() || cover) {
-            Log.i(TAG, "writerMainMenuConfig create new file");
-            UUtils.writerFile(com.termux.zerocore.utils.ZtMenuLocale.MENU_ASSET_PATH, mainMenuXmlPathFile);
-        } else {
-            Log.i(TAG, "writerMainMenuConfig keep existing menu file");
-        }
-    }
-
     /**
      * OTG 设备广播  暂时无法使用
      */
@@ -2394,13 +2213,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 case ZTKeyConstants.ZT_COMMAND_BACKGROUND_IMAGE_1:
                     setImageBackground(new File(FileUrl.INSTANCE.getMainConfigImg() + "/back.jpg"));
                     break;
-                case XmlMenuConfig.MENU_UPDATE:
-                    refreshMainMenu();
-                    break;
-                case XmlMenuConfig.MENU_RESET:
-                    writerMainMenuConfig(true);
-                    refreshMainMenu();
-                    break;
                 case ZtBeautifyUiEffects.RELOAD_BEAUTIFY_MESSAGE:
                     initColorConfig();
                     if (mTerminalView != null) {
@@ -2411,236 +2223,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
     };
 
-    private void refreshMainMenu() {
-        error_msg.setVisibility(View.GONE);
-        mMainMenuList.setVisibility(View.VISIBLE);
-        if (mMainMenuAdapter != null) {
-            mMainMenuAdapter.release();
-            mMainMenuAdapter = null;
-        }
-        MainMenuPackageManager.ensureDefaultActiveMenu(this);
-        initListMenu(loadMainMenuCategoryDatas());
-        refreshMenuPackageList();
-    }
-
-    /** 供 AI / 外部刷新左侧 XML 菜单。 */
-    public void refreshMainMenuPublic() {
-        refreshMainMenu();
-    }
-
-    /** 刷新菜单并展开、滚动到指定分组（选项卡）。 */
-    public void refreshMainMenuAndSwitchToGroup(String groupName) {
-        refreshMainMenu();
-        if (mMainMenuList != null) {
-            mMainMenuList.post(() -> switchMainMenuToGroup(groupName));
-        } else {
-            switchMainMenuToGroup(groupName);
-        }
-    }
-
-    private void switchMainMenuToGroup(String groupName) {
-        if (mMainMenuAdapter == null || TextUtils.isEmpty(groupName)) {
-            return;
-        }
-        int index = mMainMenuAdapter.findGroupIndexByName(groupName);
-        if (index < 0) {
-            return;
-        }
-        mMainMenuAdapter.activateGroup(index);
-        mMainMenuList.smoothScrollToPosition(index);
-        if (getDrawer() != null && getDrawer().isClosed()) {
-            getDrawer().smoothLeftOpen();
-        }
-    }
-
-    private void initMenuPackageCard() {
-        if (mMenuPackageList == null) {
-            return;
-        }
-        mMenuPackageExpanded = false;
-        mMenuPackageList.setVisibility(View.GONE);
-        if (open_image_menu != null) {
-            open_image_menu.setRotation(0);
-        }
-        refreshMenuPackageHeader();
-        mMenuPackageAdapter = new MainMenuPackageAdapter(
-            MainMenuPackageManager.buildListItems(this),
-            new MainMenuPackageAdapter.Listener() {
-                @Override
-                public void onNetworkUpdate() {
-                    showMenuNetworkUpdateConfirmDialog();
-                }
-
-                @Override
-                public void onPackageSelected(MainMenuPackageInfo info) {
-                    if (MainMenuPackageManager.applyMenuPackageInfo(TermuxActivity.this, info)) {
-                        UUtils.showMsg(UUtils.getString(R.string.menu_package_apply_success));
-                        refreshMainMenu();
-                    } else {
-                        UUtils.showMsg(UUtils.getString(R.string.menu_package_apply_fail));
-                    }
-                }
-
-                @Override
-                public void onInstallClick() {
-                    showMenuPackagePickDialog();
-                }
-
-                @Override
-                public void onBackupClick(MainMenuPackageInfo info) {
-                    showMenuBackupNameDialog();
-                }
-
-                @Override
-                public void onDeleteClick(MainMenuPackageInfo info) {
-                    showMenuDeleteConfirmDialog(info);
-                }
-            });
-        mMenuPackageList.setLayoutManager(new LinearLayoutManager(getApplicationContext()));
-        mMenuPackageList.setAdapter(mMenuPackageAdapter);
-    }
-
-    private void toggleMenuPackageExpand() {
-        if (mMenuPackageList == null) {
-            return;
-        }
-        ensureMenuHeaderDetailsExpanded();
-        mMenuPackageExpanded = !mMenuPackageExpanded;
-        mMenuPackageList.setVisibility(mMenuPackageExpanded ? View.VISIBLE : View.GONE);
-        if (open_image_menu != null) {
-            open_image_menu.setRotation(mMenuPackageExpanded ? 180 : 0);
-        }
-    }
-
-    private void refreshMenuPackageHeader() {
-        if (menu_package_current == null) {
-            return;
-        }
-        String label = MainMenuPackageManager.getActivePackageLabel(this);
-        menu_package_current.setText(getString(R.string.menu_package_current_menu, label));
-    }
-
-    private void showMenuDeleteConfirmDialog(MainMenuPackageInfo info) {
-        YesNoDialog dialog = new YesNoDialog(this);
-        dialog.getTitleTv().setText(UUtils.getString(R.string.提示));
-        int msgRes = info.isActive()
-            ? R.string.menu_package_delete_confirm_active
-            : R.string.menu_package_delete_confirm;
-        dialog.getMsgTv().setText(getString(msgRes, info.getLabel()));
-        dialog.getMsgTv().setVisibility(View.VISIBLE);
-        dialog.getInputSystemName().setVisibility(View.GONE);
-        dialog.getNoTv().setOnClickListener(v -> dialog.dismiss());
-        dialog.getYesTv().setOnClickListener(v -> {
-            dialog.dismiss();
-            performMenuPackageDelete(info);
-        });
-        dialog.show();
-    }
-
-    private void performMenuPackageDelete(MainMenuPackageInfo info) {
-        UUtils.runOnThread(() -> {
-            boolean success = MainMenuPackageManager.deleteMenuPackage(
-                TermuxActivity.this, info);
-            UUtils.runOnUIThread(() -> {
-                if (success) {
-                    UUtils.showMsg(UUtils.getString(R.string.menu_package_delete_success));
-                    if (info.isActive()) {
-                        refreshMainMenu();
-                    } else {
-                        refreshMenuPackageList();
-                    }
-                } else {
-                    UUtils.showMsg(UUtils.getString(R.string.menu_package_delete_fail));
-                }
-            });
-        });
-    }
-
-    private void showMenuNetworkUpdateConfirmDialog() {
-        YesNoDialog dialog = new YesNoDialog(this);
-        dialog.getTitleTv().setText(UUtils.getString(R.string.提示));
-        dialog.getMsgTv().setText(UUtils.getString(R.string.menu_package_network_update_confirm));
-        dialog.getMsgTv().setVisibility(View.VISIBLE);
-        dialog.getInputSystemName().setVisibility(View.GONE);
-        dialog.getNoTv().setOnClickListener(v -> dialog.dismiss());
-        dialog.getYesTv().setOnClickListener(v -> {
-            dialog.dismiss();
-            startMenuNetworkUpdate();
-        });
-        dialog.show();
-    }
-
-    private void startMenuNetworkUpdate() {
-        if (mMenuPackageAdapter != null) {
-            mMenuPackageAdapter.setNetworkUpdating(true);
-        }
-        MainMenuPackageManager.fetchFromNetwork(TermuxActivity.this, (success, message) -> {
-            if (mMenuPackageAdapter != null) {
-                mMenuPackageAdapter.setNetworkUpdating(false);
-            }
-            UUtils.showMsg(message);
-            refreshMainMenu();
-        });
-    }
-
-    private void showMenuBackupNameDialog() {
-        YesNoDialog dialog = new YesNoDialog(this);
-        dialog.createEditDialog(UUtils.getString(R.string.menu_package_backup_name_title));
-        dialog.getInputSystemName().setHint(UUtils.getString(R.string.menu_package_backup_name_hint));
-        dialog.getYesTv().setOnClickListener(v -> {
-            String name = dialog.getInputSystemName().getText().toString().trim();
-            if (TextUtils.isEmpty(name)) {
-                UUtils.showMsg(UUtils.getString(R.string.menu_package_backup_name_empty));
-                return;
-            }
-            dialog.dismiss();
-            UUtils.runOnThread(() -> {
-                File backup = MainMenuPackageManager.backupCurrentMenu(TermuxActivity.this, name);
-                UUtils.runOnUIThread(() -> {
-                    if (backup != null) {
-                        UUtils.showMsg(getString(R.string.menu_package_backup_success,
-                            MainMenuPackageManager.getMenuDirDisplayPath(TermuxActivity.this))
-                            + "\n" + backup.getName());
-                        refreshMenuPackageList();
-                    } else {
-                        UUtils.showMsg(UUtils.getString(R.string.menu_package_backup_fail));
-                    }
-                });
-            });
-        });
-        dialog.show();
-    }
-
-    private void showMenuPackagePickDialog() {
-        MenuPackagePickDialog dialog = new MenuPackagePickDialog(this);
-        dialog.setOnPickListener(zipFile -> {
-            LoadingDialog loadingDialog = new LoadingDialog(TermuxActivity.this);
-            loadingDialog.show();
-            loadingDialog.getMsg().setText(UUtils.getString(R.string.正在载入中));
-            UUtils.runOnThread(() -> {
-                boolean success = MainMenuPackageManager.installAndApplyFromMenuZip(
-                    TermuxActivity.this, zipFile);
-                UUtils.runOnUIThread(() -> {
-                    loadingDialog.dismiss();
-                    if (success) {
-                        UUtils.showMsg(UUtils.getString(R.string.menu_package_install_success));
-                        refreshMainMenu();
-                    } else {
-                        UUtils.showMsg(UUtils.getString(R.string.menu_package_install_fail));
-                    }
-                });
-            });
-        });
-        dialog.show();
-    }
-
-    private void refreshMenuPackageList() {
-        refreshMenuPackageHeader();
-        if (mMenuPackageAdapter != null) {
-            mMenuPackageAdapter.updateItems(MainMenuPackageManager.buildListItems(this));
-        }
-    }
-
     private void initZeroTermux() {
         mInternalPassage = UserSetManage.Companion.get().getZTUserBean().isInternalPassage();
         initSmartSwipe();
@@ -2650,7 +2232,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
         WindowUtils.setImmersionBar(TermuxActivity.this, 0.1f);
         TermuxUtils.sendTermuxOpenedBroadcast(this);
-        ZeroCoreManage.initEngineManage();
         //createFiles();
         initZeroView();
         initColorConfig();
@@ -2822,49 +2403,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
     }
     // @}
-    private LoadingDialog mLoadingDialog;
-    public void showDialog(boolean b) {
-        if (b) {
-            mLoadingDialog = new LoadingDialog(TermuxActivity.this);
-            mLoadingDialog.show();
-        } else {
-            if (mLoadingDialog != null && mLoadingDialog.isShowing()) {
-                mLoadingDialog.dismiss();
-            }
-        }
-    }
-
-    public void vShell(@NonNull ArrayList<String> environment, @NonNull ArrayList<String> processArgs) {
-        if (environment == null || processArgs == null) {
-            return;
-        }
-        mTerminalView.sendTextToTerminal(UUtils.arrayListToStringShell(processArgs) + "\n");
-    }
-
-    public void setKeyBordView(View mView) {
-        if (mView == null) {
-            LogUtils.d(TAG, "key View is null, return.");
-            return;
-        }
-        if (key_bord.getChildCount() > 0) {
-            key_bord.removeAllViews();
-            getTerminalToolbarViewPager().setVisibility(View.VISIBLE);
-            mTerminalView.stopTextSelectionMode();
-
-            KeyboardUtils.clearDisableSoftKeyboardFlags(TermuxActivity.this);
-            KeyboardUtils.toggleSoftKeyboard(TermuxActivity.this);
-        } else {
-            try {
-                key_bord.addView(mView);
-                getTerminalToolbarViewPager().setVisibility(View.GONE);
-            } catch (Exception e) {
-                e.printStackTrace();
-                key_bord.removeAllViews();
-            }
-
-            KeyboardUtils.disableSoftKeyboard(TermuxActivity.this, mTerminalView);
-        }
-    }
     public void setVideoBack(File file) {
         VideoUtils.getInstance().setVideoView(back_video);
         VideoUtils.getInstance().start(file);

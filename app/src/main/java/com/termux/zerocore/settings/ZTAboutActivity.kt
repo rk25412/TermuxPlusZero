@@ -14,9 +14,5 @@ class ZTAboutActivity : BaseTitleActivity() {
         findViewById<CardView>(R.id.zt_termux_github_card_view).setOnClickListener {
             UUtils.startUrl("https://github.com/hanxinhao000/ZeroTermux")
         }
-
-        findViewById<CardView>(R.id.zt_core_manage_termux_github_card_view).setOnClickListener {
-            UUtils.startUrl("https://github.com/hanxinhao000/ZeroCoreManage")
-        }
     }
 }

@@ -1,10 +1,8 @@
 package com.termux.zerocore.settings
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import androidx.appcompat.widget.SwitchCompat
-import androidx.cardview.widget.CardView
 import com.example.xh_lib.utils.UUtils
 import com.termux.R
 import com.termux.zerocore.ftp.utils.UserSetManage
@@ -30,9 +28,6 @@ class MenuSettingsActivity : BaseTitleActivity() {
             val ztUserBean = UserSetManage.get().getZTUserBean()
             ztUserBean.isCloseFoldMenu = isChecked
             UserSetManage.get().setZTUserBean(ztUserBean)
-        }
-        findViewById<CardView>(R.id.left_menu_settings_entry).setOnClickListener {
-            startActivity(Intent(this, MenuUpdateSourceActivity::class.java))
         }
     }
 
