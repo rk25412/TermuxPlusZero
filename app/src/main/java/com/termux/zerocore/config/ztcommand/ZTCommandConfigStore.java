@@ -20,7 +20,6 @@ import com.termux.zerocore.config.ztcommand.config.X11CommandShowConfig;
 import com.termux.zerocore.config.ztcommand.config.X11KeyBoardHideConfig;
 import com.termux.zerocore.config.ztcommand.config.X11KeyBoardShowConfig;
 import com.termux.zerocore.config.ztcommand.config.X11StatusConfig;
-import com.termux.zerocore.config.ztcommand.config.XmlMenuConfig;
 import com.termux.zerocore.config.ztcommand.config.ZTBackgroundImageConfig;
 import com.termux.zerocore.config.ztcommand.config.ZTConfig;
 import com.termux.zerocore.config.ztcommand.config.ZTKeyConstants;
@@ -72,8 +71,6 @@ public class ZTCommandConfigStore {
         map_array_command.put(ZTKeyConstants.ZT_COMMAND_BACKGROUND_IMAGE, ZTKeyConstants.ZT_ID_BACKGROUND_IMAGE);
         map_array_command.put(ZTKeyConstants.ZT_COMMAND_BACKGROUND_IMAGE_1, ZTKeyConstants.ZT_ID_BACKGROUND_IMAGE);
 
-        map_array_command.put(ZTKeyConstants.ZT_COMMAND_MENU, ZTKeyConstants.ZT_ID_MENU);
-
         map_array_command.put(ZTKeyConstants.ZT_COMMAND_OPEN_PAGE, ZTKeyConstants.ZT_ID_OPEN_PAGE);
         map_array_command.put(ZTKeyConstants.ZT_COMMAND_OPEN_PAGE_1, ZTKeyConstants.ZT_ID_OPEN_PAGE);
 
@@ -84,7 +81,6 @@ public class ZTCommandConfigStore {
         register(new VersionConfig());
         register(new ForWardOpenRightConfig());
         register(new ForWardOpenLeftConfig());
-        register(new XmlMenuConfig());
         register(new RebootConfig());
         register(new LnConfig());
         register(new AVncConfig());

@@ -41,7 +41,6 @@ public class ZTUserBean {
     // 是否折叠菜单
     private boolean isCloseFoldMenu;
     // 是否禁用主菜单配置文件
-    private boolean isDisableMainConfigMenu;
     // 是否写入过菜单背景
     private boolean isWriterMenuBack;
 
@@ -103,14 +102,6 @@ public class ZTUserBean {
 
     public void setWriterMenuBack(boolean writerMenuBack) {
         isWriterMenuBack = writerMenuBack;
-    }
-
-    public boolean isDisableMainConfigMenu() {
-        return isDisableMainConfigMenu;
-    }
-
-    public void setDisableMainConfigMenu(boolean disableMainConfigMenu) {
-        isDisableMainConfigMenu = disableMainConfigMenu;
     }
 
     public boolean isCloseFoldMenu() {

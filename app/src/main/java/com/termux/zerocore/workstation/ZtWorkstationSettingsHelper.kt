@@ -35,7 +35,6 @@ object ZtWorkstationSettingsHelper {
         BoolSetting("isOutputLOG", "输出显示LOG", { it.isOutputLOG }, { b, v -> b.isOutputLOG = v }, "ZeroTermux"),
         BoolSetting("isResetVolume", "还原音量加减", { it.isResetVolume }, { b, v -> b.isResetVolume = v }, "ZeroTermux"),
         BoolSetting("isCloseFoldMenu", "折叠菜单", { it.isCloseFoldMenu }, { b, v -> b.isCloseFoldMenu = v }, "ZeroTermux"),
-        BoolSetting("isDisableMainConfigMenu", "禁用主菜单配置文件", { it.isDisableMainConfigMenu }, { b, v -> b.isDisableMainConfigMenu = v }, "ZeroTermux"),
         BoolSetting("isEditorWordWrap", "文本编辑器自动换行", { it.isEditorWordWrap }, { b, v -> b.isEditorWordWrap = v }, "ZeroTermux"),
         BoolSetting("isSnowflakeShow", "显示雪花", { it.isSnowflakeShow }, { b, v -> b.isSnowflakeShow = v }, "ZeroTermux"),
         BoolSetting("isShowCommand", "显示/隐藏终端", { it.isShowCommand }, { b, v -> b.isShowCommand = v }, "ZeroTermux"),

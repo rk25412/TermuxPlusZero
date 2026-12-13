@@ -26,20 +26,14 @@ object FileUrl {
     public val MAIN_XINHAO_PATH = "/TermuxPlusZero"
     public val MAIN_XINHAO_DATA_PATH = "$MAIN_XINHAO_PATH/data"
     public val MAIN_XINHAO_APK_PATH = "$MAIN_XINHAO_PATH/apk"
-    public val MAIN_XINHAO_WINDOWS_PATH = "$MAIN_XINHAO_PATH/windows"
     public val MAIN_XINHAO_COMMAND_PATH = "$MAIN_XINHAO_PATH/command"
     public val MAIN_XINHAO_FONT_PATH = "$MAIN_XINHAO_PATH/font"
-    public val MAIN_XINHAO_ISO_PATH = "$MAIN_XINHAO_PATH/iso"
     public val MAIN_XINHAO_MYSQL_PATH = "$MAIN_XINHAO_PATH/mysql"
     public val MAIN_XINHAO_ONLINE_SYSTEM_PATH = "$MAIN_XINHAO_PATH/online_system"
-    public val MAIN_XINHAO_QEMU_PATH = "$MAIN_XINHAO_PATH/qemu"
     public val MAIN_XINHAO_SERVER_PATH = "$MAIN_XINHAO_PATH/server"
-    public val MAIN_XINHAO_SHARE_PATH = "$MAIN_XINHAO_PATH/share"
     public val MAIN_XINHAO_SYSTEM_PATH = "$MAIN_XINHAO_PATH/system"
     public val MAIN_XINHAO_WEB_CONFIG_PATH = "$MAIN_XINHAO_PATH/web_config"
     public val MAIN_XINHAO_MODULE_PATH = "$MAIN_XINHAO_PATH/module"
-    public val MAIN_XINHAO_MENU_PATH = "$MAIN_XINHAO_PATH/menu"
-    public val MAIN_XINHAO_WINDOWS_CONFIG_PATH = "$MAIN_XINHAO_PATH/windows_config"
     public val MAIN_XINHAO_TYPE_ANDROID_PATH = "$MAIN_XINHAO_PATH/sdcard_android"
     public val MAIN_XINHAO_TYPE_PATH = "$MAIN_XINHAO_PATH/sdcard_TermuxPlusZero"
 
@@ -49,28 +43,19 @@ object FileUrl {
     public val zeroTermuxHome: File get() = XinhaoStoragePath.getRoot(UUtils.getContext())
     public val zeroTermuxData: File get() = XinhaoStoragePath.getDataDir(UUtils.getContext())
     public val zeroTermuxApk: File get() = XinhaoStoragePath.getApkDir(UUtils.getContext())
-    public val zeroTermuxWindows: File get() = XinhaoStoragePath.getWindowsDir(UUtils.getContext())
     public val zeroTermuxCommand: File get() = XinhaoStoragePath.getCommandDir(UUtils.getContext())
     public val zeroTermuxFont: File get() = XinhaoStoragePath.getFontDir(UUtils.getContext())
-    public val zeroTermuxIso: File get() = XinhaoStoragePath.getIsoDir(UUtils.getContext())
     public val zeroTermuxMysql: File get() = XinhaoStoragePath.getMysqlDir(UUtils.getContext())
     public val zeroTermuxOnlineSystem: File get() = XinhaoStoragePath.getOnlineSystemDir(UUtils.getContext())
-    public val zeroTermuxQemu: File get() = XinhaoStoragePath.getQemuDir(UUtils.getContext())
     public val zeroTermuxServer: File get() = XinhaoStoragePath.getServerDir(UUtils.getContext())
-    public val zeroTermuxShare: File get() = XinhaoStoragePath.getShareDir(UUtils.getContext())
     public val zeroTermuxSystem: File get() = XinhaoStoragePath.getSystemDir(UUtils.getContext())
     public val zeroTermuxWebConfig: File get() = XinhaoStoragePath.getWebConfigDir(UUtils.getContext())
     public val zeroTermuxModule: File get() = XinhaoStoragePath.getModuleDir(UUtils.getContext())
-    public val zeroTermuxMenu: File get() = XinhaoStoragePath.getMenuDir(UUtils.getContext())
-    public val zeroTermuxWindowsConfig: File get() = XinhaoStoragePath.getWindowsConfigDir(UUtils.getContext())
     public val zeroTermuxType: File get() = XinhaoStoragePath.getTypeMarkerDir(UUtils.getContext())
 
     //官方 sources 路径[源路径]
-    public val sourcesUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/apt/sources.list"
     //官方 science 路径[源路径]
-    public val scienceUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/apt/sources.list.d/science.list"
     //官方 game 路径[源路径]
-    public val gameUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/apt/sources.list.d/game.list"
     //短信工具目录
     public val smsUrl = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/bin/smsread"
     //通讯录工具目录

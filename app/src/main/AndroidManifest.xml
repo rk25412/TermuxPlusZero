@@ -120,19 +120,11 @@
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name=".zerocore.settings.LeftMenuSettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
             android:name=".zerocore.settings.MenuSettingsActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name=".zerocore.settings.ZtDeveloperOptionsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name=".zerocore.settings.MenuUpdateSourceActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
@@ -255,9 +247,6 @@
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name=".zerocore.activity.FontActivity"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name=".zerocore.utermux_windows.qemu.activity.RunWindowActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name=".zerocore.activity.WebViewActivity"

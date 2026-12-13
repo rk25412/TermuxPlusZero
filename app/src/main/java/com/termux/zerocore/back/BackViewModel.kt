@@ -55,7 +55,6 @@ class BackViewModel : BackupClickListener {
         var mTagGzData: ItemMenuBean.Data = ItemMenuBean.Data()
         mTagGzData.title = "tar.gz"
         mTagGzData.id = R.mipmap.back_item_ico
-        mTagGzData.isEg = false
         mTagGzData.key = BackRestoreConstant.TAG_GZ
         mList.add(mTagGzData)
 
@@ -65,7 +64,6 @@ class BackViewModel : BackupClickListener {
         var mTagBz2Data: ItemMenuBean.Data = ItemMenuBean.Data()
         mTagBz2Data.title = "tar.bz2"
         mTagBz2Data.id = R.mipmap.back_item_ico
-        mTagBz2Data.isEg = false
         mTagBz2Data.key = BackRestoreConstant.TAR_BZ2
         mList.add(mTagBz2Data)
 
@@ -75,7 +73,6 @@ class BackViewModel : BackupClickListener {
         var mTarXzData: ItemMenuBean.Data = ItemMenuBean.Data()
         mTarXzData.title = "tar.xz"
         mTarXzData.id = R.mipmap.back_item_ico
-        mTarXzData.isEg = false
         mTarXzData.key = BackRestoreConstant.TAR_XZ
         mList.add(mTarXzData)
 
@@ -85,7 +82,6 @@ class BackViewModel : BackupClickListener {
      /*   var mTarZData: ItemMenuBean.Data = ItemMenuBean.Data()
         mTarZData.title = "tar.Z"
         mTarZData.id = R.mipmap.back_item_ico
-        mTarZData.isEg = false
         mTarZData.key = BackRestoreConstant.TAR_Z
         mList.add(mTarZData)*/
 

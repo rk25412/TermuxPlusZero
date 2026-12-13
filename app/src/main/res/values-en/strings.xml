@@ -190,20 +190,12 @@
     <string name="切换源">Mirrors</string>
     <string name="容器切换">Containers</string>
     <string name="备份恢复">Backup</string>
-    <string name="发行版本">Distro</string>
-    <string name="QEMU">QEMU</string>
     <string name="命令定义">Commands</string>
     <string name="短信通话">SMS/Call</string>
     <string name="打开目录">Files</string>
     <string name="开机启动">Boot Off</string>
     <string name="开机启动开">Boot On</string>
-    <string name="MOE">MOE</string>
-    <string name="MOE全能">MOE</string>
-    <string name="清华源">QingHuaSource</string>
-    <string name="北京源">BeiJinSource</string>
-    <string name="官方源">OfficialSource</string>
     <string name="警告">warning</string>
-    <string name="该操作会覆盖您的文件记录">This operation will overwrite your file records, do you want to continue?</string>
     <string name="确定">OK</string>
     <string name="无名称系统">UnnamedContainer</string>
     <string name="删除">delete</string>
@@ -258,7 +250,6 @@
 Make sure to start backing up your current system?</string>
     <string name="提示">prompt</string>
     <string name="确定要恢复">Restore and create a new container?</string>
-    <string name="海的QEMU">QEMU of the sea</string>
     <string name="当前为自动">Currently automatic</string>
     <string name="键盘">keyboard</string>
     <string name="文件名不能为空">
@@ -332,20 +323,15 @@ error</string>
         The following directory needs to be created on your phone:\n
         [Internal storage/TermuxPlusZero/data/] backup package \n
         [Internal Storage/TermuxPlusZero/apk/] Temporary APK \n
-        [Internal storage/TermuxPlusZero/windows/]qemu directory \n
         [Internal storage/TermuxPlusZero/command/] command directory \n
         [Internal storage/TermuxPlusZero/font/] font directory \n
-        [Internal storage/TermuxPlusZero/iso/] Mirror directory \n
         [Internal storage/TermuxPlusZero/mysql/] MySQL temporary files \n
         [Internal storage/TermuxPlusZero/online_system/] offline termux package \n
-        [Internal storage/TermuxPlusZero/qemu/]qemu directory \n
         [Internal storage/TermuxPlusZero/server/]server directory \n
-        [Internal storage/TermuxPlusZero/share/] share directory \n
         [Internal storage/TermuxPlusZero/web_config/] web temporary directory \n
 
     </string>
     <string name="版本">Version</string>
-    <string name="会话窗口在右侧">Tip: Sessions are on the right.\nDouble-tap the terminal for shortcuts.\nFor learning only.</string>
     <string name="开源地址">GitHub</string>
     <string name="已打开开机启动命令">The boot command has been opened, restart the APP to take effect</string>
     <string name="已关闭开机启动命令">The boot command has been turned off and will take effect after restart</string>
@@ -511,77 +497,10 @@ error</string>
 
 
 
-    <string name="欢迎来到windows模拟器页面">Welcome to the windows simulator page</string>
-    <string name="环境">surroundings</string>
-    <string name="qamu环境">qemu environment</string>
-    <string name="qamu环境开">[installed]</string>
-    <string name="qamu环境关">[NotInstalled]</string>
-    <string name="点击安装">Click install</string>
-    <string name="显示环境">Display environment</string>
     <string name="显示环境开">[installed]</string>
-    <string name="显示环境关">[NotInstalled]</string>
-    <string name="ROOT运行">ROOT Run</string>
-    <string name="ROOT运行1">Please enter tsu in Termux</string>
-    <string name="帮我安装">Help me install</string>
-    <string name="快捷运行">Quick run</string>
-    <string name="警告测dsfsdf">Warning: If [system call bad] appears, please execute [termux-chroot] in the terminal and then enter!</string>
-    <string name="win10系统">win10 system</string>
-    <string name="win7系统">win7 system</string>
-    <string name="winXP系统">winXP system</string>
-    <string name="替换官方版本">Replace the official version</string>
-    <string name="用官版的请点击">For the official version, please click</string>
-    <string name="MAC系统">MAC system</string>
-    <string name="我自己的系统">My own system</string>
-    <string name="打开当前VNC任务">Open the current VNC task</string>
-    <string name="Windows注意">Note: The image will be copied to the working area of UTermux[/Home/UTWindow/]</string>
-    <string name="当前操作镜像">Current operation mirror:</string>
-    <string name="无">Empty</string>
-    <string name="打开操作镜像">Open operation mirror</string>
-    <string name="清空操作镜像">Clear operation mirror</string>
-    <string name="请显示QEMU命令">Please show QEMU commands</string>
-    <string name="请输入QEMU命令">Please enter the QEMU command</string>
-    <string name="清空命令行">Clear the command line</string>
-    <string name="QEMU执行并打开显示器">QEMU executes and turns on the display</string>
-    <string name="QEMU执行">QEMU execution</string>
-    <string name="填充默认命令">Fill default commands</string>
-    <string name="提示dsfsdfmmm">
-       "It may affect performance, or cannot enter the system!!\n
-        It may affect performance, or can't enter the system!\n
-        If it is slow, please delete it\n
-        -drive file=fat:rw:/home/storage/shared/TermuxPlusZero/share\n
-        Place the interactive files with the virtual machine under the [internal storage/TermuxPlusZero/share] directory\n
-        To copy new files, you must restart the virtual machine to see the files!!\n
-        To copy new files, you must restart the virtual machine to see the files!!\n
-        Tip: If you need to share files (virtual machine interactive files), it has been added by default\n
-        Please add before -vnc:\n
-        -drive file=fat:rw:/sdcard/TermuxPlusZero/share\n
-        Command, long press to copy the command"
-    </string>
-    <string name="正在疏通所需要的环境">Is dredging the required environment</string>
-    <string name="请输入回车键继续">Please enter the enter key to continue</string>
-    <string name="请选择一个镜像">Please select a mirror</string>
-    <string name="请选择模拟器配置文件">Please select an emulator profile</string>
     <string name="成功">success</string>
-    <string name="qemu_x86_win">Win/linux/(x64_x86)</string>
-    <string name="qemu_i386_win">Win/linux/(i386)</string>
-    <string name="qemu_ppc_win">MAC(ppc)</string>
-    <string name="请在下载站下载VNC插件">Please download the VNC plug-in at [download site]</string>
-    <string name="环境不达要求">The environment is not up to the requirements</string>
-    <string name="你没有安装tyu65t6y5u">"You have not installed wget or proot \nDo you want to install it now"</string>
-    <string name="给我安装">Install</string>
-    <string name="不安装">Cancel</string>
     <string name="错误">error</string>
-    <string name="你没有安装相关环境qemuppp5555p">"You have not installed the relevant environment, please click to install"</string>
-    <string name="在线安装">Online installation</string>
-    <string name="请等待安装完成在进入">Please wait for the installation to complete before entering</string>
-    <string name="稍后">Later</string>
     <string name="系统初始化失败">System initialization failed</string>
-    <string name="请输入回车键继续55">Please enter the enter key to continue</string>
-    <string name="获取镜像">Extraction code: 6b7w</string>
-    <string name="是否前往下载系统">Whether to go to the download system</string>
-    <string name="前往">Go to</string>
-    <string name="Zero">Zero/UTermux simulation</string>
-    <string name="一键启动">one-button start</string>
 
     <string name="确定重置所有任务">
 Are you sure to reset and delete all tasks?\nIf your download status is messy/incorrect, please apply this setting\nNote: The downloaded ones will not be deleted\nThe downloading ones will be deleted</string>
@@ -624,9 +543,6 @@ Reset successfully</string>
     <string name="无权限读取">No permission to read</string>
     <string name="请等待">Please wait</string>
     <string name="远程控制下请先安装vim">Please install vim first under remote control, otherwise the program will not create sms.txt and phone.txt</string>
-    <string name="网络访问linux目录">Net Files</string>
-    <string name="filebrowser已运行">filebrowser is running, port 19951, account: admin password: admin</string>
-    <string name="WinXp">Windows Xp</string>
 
     <string name="msg_add_termux_debug_info">Add termux debug info to report?</string>
     <!-- Termux API App Preferences -->
@@ -634,13 +550,8 @@ Reset successfully</string>
     <string name="termux_api_preferences_summary">Preferences for &TERMUX_API_APP_NAME; app</string>
     <!-- TermuxService -->
 
-    <string name="Win7模拟">Win7 simulation</string>
 
-    <string name="选择方式">options</string>
-    <string name="要获取最新版本">To get the latest version, you need to download it online, the old version can choose a local script</string>
     <string name="获取线上">Get online</string>
-    <string name="线上脚本">Online script</string>
-    <string name="本地脚本">Local script</string>
     <string name="Zero论坛">Forum</string>
     <string name="ZeroTermux论坛">ZeroTermux bbs</string>
 
@@ -661,9 +572,6 @@ Reset successfully</string>
     <string name="背景图片">Back PIC</string>
     <string name="重置">Reset</string>
     <string name="如果看到该页面">If you see this page, press the back key to exit</string>
-    <string name="nju">NJU</string>
-    <string name="ustc">USTC</string>
-    <string name="hit">HIT</string>
 
     <string name="启动器新">Launcher[new]</string>
     <string name="启动器旧">Launcher[old]</string>
@@ -710,29 +618,21 @@ Reset successfully</string>
     <string name="clipboard_empty_copy">no data copy</string>
     <string name="tool_other">other</string>
     <string name="vedio_select_name">Video BG</string>
-    <string name="keyboard_select_name">Keyboard</string>
 
     <string name="image_size_error">file too large</string>
 
-    <string name="zero_eg_not_install">No engine detected, redirecting to the GitHub page…</string>
 
-    <string name="install_environment">Install the required environment?</string>
 
-    <string name="x86_alpine_run">X86 Alpine</string>
 
     <string name="clear_style_dialog">Clear Style</string>
 
-    <string name="engine_vision">Engine</string>
 
-    <string name="engine_not_install">Not Install</string>
 
     <string name="web_linux">Web Term</string>
 
     <string name="ttyd_install_complete">IP:0.0.0.0\nport:7681</string>
 
-    <string name="qq_group">QQ Group</string>
 
-    <string name="telegram_group">Telegram</string>
 
     <string name="opne_in_zerotermux">Opne In Zerotermux</string>
 
@@ -1065,7 +965,7 @@ Reset successfully</string>
     <string name="menu_open_project">Open</string>
     <string name="beautification_function">UI</string>
     <string name="online_features">Online</string>
-    <string name="zt_features">ZT</string>
+    <string name="zt_features">Termux+</string>
     <string name="zt_settings">ZeroTermux settings</string>
     <string name="zt_settings1">Settings</string>
     <string name="zt_settings_note">ZeroTermux Related settings options</string>
@@ -1097,12 +997,8 @@ Reset successfully</string>
     <string name="zt_about">About ZeroTermux</string>
     <string name="zt_about_zerotermux">ZeroTermux GITHUB</string>
     <string name="zt_about_zerotermux_note">Jump to ZeroTermux GITHUB page</string>
-    <string name="zt_about_zerotermux_core_manage">ZeroCoreManage GITHUB (extension engine)</string>
-    <string name="zt_about_zerotermux_core_manage_note">Jump to ZeroTermux GITHUB page\nAdditional extension engine package for ZeroTermux</string>
     <string name="zt_about_card_title">ZeroTermux</string>
     <string name="zt_about_card_title_note">ZeroTermux is a secondary development based on Termux, adding\nauxiliary functions that are not available in Termux, making it easy to get started quickly\nThis software can be equivalent to a mini-linux system and can be additionally installed\nOther distributions such as: Ubuntu, CentOs, etc.</string>
-    <string name="zeroCore_about_card_title">ZeroCoreManage</string>
-    <string name="zeroCore_about_card_title_note">ZeroCoreManage is an expansion pack based on ZeroTermux. The purpose of extending the ZeroTermux function is to reduce the size of the ZeroTermux software package. ZeroTermux can still run normally without installing this expansion pack. Extra engine content:\n\n1. Built-in Keyboard\n2. WEB access memory card\n3. X86 Alpine</string>
     <string name="zt_developer">Development/Contribution</string>
     <string name="zt_developer_note">hotianbexuanto、Kevin Williams、狂吃不胖没办法、SharpIce 锐冰龙、WINLOG \n小潼(XiaoTong6666)、XINHAO_HAN、Xieansecn etc (in no particular order)</string>
     <string name="zt_install">Restore/expand official version</string>
@@ -1115,10 +1011,8 @@ Reset successfully</string>
     <string name="zt_nav_page_termux">Main terminal</string>
     <string name="zt_nav_page_zt_settings">ZeroTermux settings</string>
     <string name="zt_nav_page_zero_termux_settings">ZeroTermux feature settings</string>
-    <string name="zt_nav_page_left_menu_settings">Left menu settings</string>
     <string name="zt_nav_page_menu_settings">Menu settings</string>
     <string name="zt_nav_page_zt_developer_options">Developer options</string>
-    <string name="zt_nav_page_menu_update_source">Menu update source</string>
     <string name="zt_nav_page_termux_settings">Termux native settings</string>
     <string name="zt_nav_page_zt_about">About ZeroTermux</string>
     <string name="zt_nav_page_zt_install">Install Termux packages</string>
@@ -1131,13 +1025,11 @@ Reset successfully</string>
     <string name="zt_nav_page_font">Font settings</string>
     <string name="zt_nav_page_switch_system">Switch system</string>
     <string name="zt_nav_page_scrcpy">Scrcpy mirroring</string>
-    <string name="zt_nav_page_qemu_run">QEMU run window</string>
     <string name="zt_nav_page_webview">Built-in browser</string>
     <string name="zt_nav_page_help">Help</string>
     <string name="zt_nav_page_zt_command_socket">ZT command debug</string>
     <string name="zt_nav_page_editor">Text editor</string>
 
-    <string name="zt_moe_remove">MOE is no longer maintained by the author, and unpredictable errors may occur in ZeroTermux.</string>
 
     <string-array name="options_resolution_keys">
         <item>1920x1080</item>
@@ -1399,7 +1291,6 @@ Known Issue: Rapid consecutive back operations may cause black screen in Interna
     -e Show edit dialog, Example: zt dialog -e -t title \n
 </string>
     <string name="zt_command_image_backgroup">The input background image path is invalid</string>
-    <string name="no_permission">No permission</string>
 
 
     <string name="zt_ssh_improt_fail">Import failed: alias missing</string>
@@ -1407,7 +1298,6 @@ Known Issue: Rapid consecutive back operations may cause black screen in Interna
     <string name="zt_ssh_improt_success">Key import successful\nSaved as:</string>
 
     <string name="zt_root_fun">ROOT</string>
-    <string name="zt_engine">Plugins</string>
     <string name="zt_data_info_title">Info</string>
     <string name="zt_data_info_content">
             # Information written here \n
@@ -1447,59 +1337,13 @@ sh termux-adb-shell.sh \n
 cd ~ &amp;&amp; pkg update -y \n
 </string>
 
-    <string name="zt_xml_menu">No click event configured in XML. After configuring the event, use `zt menu update` to retry or restart the APP.</string>
-    <string name="zt_xml_menu_error">XML format is incorrect. Please modify and retry using the command:\nzt menu update\nOr use the command:\nzt menu update\nto reset.\n\n-Click this error message to directly open the editor-\n\nError details:\n\n</string>
     <string name="zt_xml_settings_title">Disable Using Configuration File for Left Menu Settings</string>
     <string name="zt_xml_settings_summary">(Requires APP restart) Enabling this option will prevent loading the XML configuration file as the data source for the left menu.</string>
 
-    <string name="menu_package_card_title">Packages</string>
-    <string name="menu_package_current_menu">Current menu: %1$s</string>
-    <string name="menu_package_network_update">Default menu</string>
-    <string name="menu_package_update">Update</string>
-    <string name="menu_package_install">Install menu package</string>
-    <string name="menu_package_install_time_prefix">Installed: </string>
-    <string name="menu_package_backup">Backup</string>
-    <string name="menu_package_delete">Delete</string>
-    <string name="menu_package_delete_confirm">Delete menu package \"%1$s\"?</string>
-    <string name="menu_package_delete_confirm_active">Delete current menu \"%1$s\"? The program menu will be applied afterward.</string>
-    <string name="menu_package_delete_success">Menu package deleted</string>
-    <string name="menu_package_delete_fail">Failed to delete menu package</string>
-    <string name="menu_package_network_update_confirm">Updating will overwrite your current menu options. Continue?</string>
-    <string name="menu_package_backup_name_title">Backup Menu</string>
-    <string name="menu_package_backup_name_hint">Enter backup name</string>
-    <string name="menu_package_backup_name_empty">Backup name cannot be empty</string>
-    <string name="menu_package_install_pick_title">Select menu package</string>
-    <string name="menu_package_install_path_hint">Zip directory: %1$s</string>
-    <string name="menu_package_install_empty">No zip menu packages in %1$s\n(Installed menus are extracted to app internal menu)</string>
-    <string name="menu_package_default_label">Default menu</string>
-    <string name="menu_package_program_label">Program menu</string>
-    <string name="menu_package_network_label">Network menu</string>
-    <string name="menu_package_local_label">Local menu</string>
     <string name="menu_settings_title">Menu</string>
     <string name="menu_settings_summary">Fold menu and left-menu options</string>
     <string name="zt_developer_options_title">Developer options</string>
     <string name="zt_developer_options_summary">Download service, workstation, and logging</string>
-    <string name="left_menu_settings_title">Left Menu</string>
-    <string name="left_menu_settings_summary">Update sources for the left menu</string>
-    <string name="menu_update_source_settings_title">Menu update source</string>
-    <string name="menu_update_source_settings_summary">Select or add menu zip download URL</string>
-    <string name="menu_update_source_default">Default source</string>
-    <string name="menu_update_source_custom">Custom source</string>
-    <string name="menu_update_source_add">Add source</string>
-    <string name="menu_update_source_input_title">Enter menu URL</string>
-    <string name="menu_update_source_input_hint">https://example.com/menu.zip</string>
-    <string name="menu_update_source_input_empty">Menu URL cannot be empty</string>
-    <string name="menu_update_source_input_duplicate">This URL already exists</string>
-    <string name="menu_package_network_success">Menu updated from network</string>
-    <string name="menu_package_network_update_fail">Menu update failed, current menu kept</string>
-    <string name="menu_package_network_fallback">Network failed, using built-in default menu</string>
-    <string name="menu_package_apply_success">Menu switched</string>
-    <string name="menu_package_apply_fail">Failed to switch menu</string>
-    <string name="menu_package_install_success">Menu package installed</string>
-    <string name="menu_package_install_fail">Failed to install menu package</string>
-    <string name="menu_package_backup_success">Backed up to %1$s</string>
-    <string name="menu_package_backup_fail">Backup failed</string>
-    <string name="menu_package_install_pick">Select menu zip package</string>
 
 
 
@@ -1533,20 +1377,17 @@ cd ~ &amp;&amp; pkg update -y \n
         If you don't understand, simply tap "Continue"\n\n
         Note:\n
         Currently unsupported data pages:\n
-        1. Windows Emulation\n
-        1.1 If you want to use Windows emulation features, you can only create the internal storage/TermuxPlusZero/windows folder on the SD card\n
-        1.2 If you do not want to create the relevant folders in internal storage, you can choose not to use this module feature (Left main menu → QEMU → Zero/UTermux Emulation)\n
-        2. Module Installation\n
-        2.1 If you want to use module-related features, you can only create the internal storage/TermuxPlusZero/module folder on the SD card\n
-        2.2 If you do not want to create the relevant folders in internal storage, you can choose not to use this module feature (Left main menu → Module Installation)\n
+        1. Module Installation\n
+        1.1 If you want to use module-related features, you can only create the internal storage/TermuxPlusZero/module folder on the SD card\n
+        1.2 If you do not want to create the relevant folders in internal storage, you can choose not to use this module feature (Left main menu → Module Installation)\n
         \n\n
         Suggestion: Under normal circumstances, please place it in internal storage. If placed in the Android/data directory, all saved data packages and all data under the TermuxPlusZero folder will be cleared after uninstalling the app. Please choose carefully.\n\n
         Note: Placing files in internal storage/Android/data may cause unknown issues. If you encounter any, please provide feedback on GitHub.\n
         Android standard (/internal storage/Android/data/com.termux/files/TermuxPlusZero/)\n
         Simple and easy (/internal storage/TermuxPlusZero)\n\n
-        Directory descriptions: data (backup packages), apk (temporary APKs), windows (QEMU directory),
-        command (command directory), font (font directory), iso (image directory), mysql (MySQL temporary files),
-        online_system (offline Termux packages), qemu (QEMU directory), server (server directory), share (share directory), web_config (web temporary directory)\n\n
+        Directory descriptions: data (backup packages), apk (temporary APKs),
+        command (command directory), font (font directory), mysql (MySQL temporary files),
+        online_system (offline Termux packages), server (server directory), web_config (web temporary directory)\n\n
         If you need to change the directory later, you can modify it in ZeroTermux settings. Please note: the data in the two directories are displayed separately."
     </string>
     <string name="guide_zerotermux_create_sdcard">Internal Storage</string>

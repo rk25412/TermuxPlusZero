@@ -16,9 +16,7 @@ import com.termux.zerocore.config.ztcommand.activity.SocketBaseActivity
 import com.termux.zerocore.guide.TermuxGuideActivity
 import com.termux.zerocore.scrcpy.MainActivity
 import com.termux.zerocore.settings.ContainerSettingsMainActivity
-import com.termux.zerocore.settings.LeftMenuSettingsActivity
 import com.termux.zerocore.settings.MenuSettingsActivity
-import com.termux.zerocore.settings.MenuUpdateSourceActivity
 import com.termux.zerocore.settings.TimerActivity
 import com.termux.zerocore.settings.ZTAboutActivity
 import com.termux.zerocore.settings.ZTInstallActivity
@@ -26,7 +24,6 @@ import com.termux.zerocore.settings.ZTOnlineServerActivity
 import com.termux.zerocore.settings.ZeroTermuxSettingsActivity
 import com.termux.zerocore.settings.ZtDeveloperOptionsActivity
 import com.termux.zerocore.settings.ZtSettingsActivity
-import com.termux.zerocore.utermux_windows.qemu.activity.RunWindowActivity
 import com.termux.zerocore.workstation.ZtWorkstationSettingsActivity
 
 object ZtPageNavigationRegistry {
@@ -80,8 +77,6 @@ object ZtPageNavigationRegistry {
         "字体" to "font",
         "container" to "container_settings",
         "容器" to "container_settings",
-        "left_menu" to "left_menu_settings",
-        "左侧菜单" to "left_menu_settings",
         "menu_settings" to "menu_settings",
         "菜单设置" to "menu_settings",
         "developer_options" to "zt_developer_options",
@@ -98,8 +93,6 @@ object ZtPageNavigationRegistry {
         PageEntry("zt_settings", R.string.zt_nav_page_zt_settings, ZtSettingsActivity::class.java),
         PageEntry("zero_termux_settings", R.string.zt_nav_page_zero_termux_settings, ZeroTermuxSettingsActivity::class.java),
         PageEntry("menu_settings", R.string.zt_nav_page_menu_settings, MenuSettingsActivity::class.java),
-        PageEntry("left_menu_settings", R.string.zt_nav_page_left_menu_settings, LeftMenuSettingsActivity::class.java),
-        PageEntry("menu_update_source", R.string.zt_nav_page_menu_update_source, MenuUpdateSourceActivity::class.java),
         PageEntry("zt_developer_options", R.string.zt_nav_page_zt_developer_options, ZtDeveloperOptionsActivity::class.java),
         PageEntry("termux_settings", R.string.zt_nav_page_termux_settings, SettingsActivity::class.java),
         PageEntry("zt_about", R.string.zt_nav_page_zt_about, ZTAboutActivity::class.java),
@@ -120,7 +113,6 @@ object ZtPageNavigationRegistry {
         PageEntry("font", R.string.zt_nav_page_font, FontActivity::class.java),
         PageEntry("switch_system", R.string.zt_nav_page_switch_system, SwitchActivity::class.java),
         PageEntry("scrcpy", R.string.zt_nav_page_scrcpy, MainActivity::class.java),
-        PageEntry("qemu_run", R.string.zt_nav_page_qemu_run, RunWindowActivity::class.java),
         PageEntry("webview", R.string.zt_nav_page_webview, WebViewActivity::class.java),
         PageEntry("help", R.string.zt_nav_page_help, HelpActivity::class.java),
         PageEntry("zt_command_socket", R.string.zt_nav_page_zt_command_socket, SocketBaseActivity::class.java),

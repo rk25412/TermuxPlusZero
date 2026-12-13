@@ -61,29 +61,12 @@ object XinhaoStoragePath {
         getChild(context, FileUrl.MAIN_XINHAO_APK_PATH)
 
     @JvmStatic @JvmOverloads
-    fun getWindowsDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_WINDOWS_PATH)
-
-    @JvmStatic @JvmOverloads
-    fun getWindowsConfigDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_WINDOWS_CONFIG_PATH)
-
-    @JvmStatic
-    fun getWindowsFile(context: Context, fileName: String): File {
-        return File(getWindowsDir(context), fileName)
-    }
-
-    @JvmStatic @JvmOverloads
     fun getCommandDir(context: Context = UUtils.getContext()) =
         getChild(context, FileUrl.MAIN_XINHAO_COMMAND_PATH)
 
     @JvmStatic @JvmOverloads
     fun getFontDir(context: Context = UUtils.getContext()) =
         getChild(context, FileUrl.MAIN_XINHAO_FONT_PATH)
-
-    @JvmStatic @JvmOverloads
-    fun getIsoDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_ISO_PATH)
 
     @JvmStatic @JvmOverloads
     fun getMysqlDir(context: Context = UUtils.getContext()) =
@@ -94,16 +77,8 @@ object XinhaoStoragePath {
         getChild(context, FileUrl.MAIN_XINHAO_ONLINE_SYSTEM_PATH)
 
     @JvmStatic @JvmOverloads
-    fun getQemuDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_QEMU_PATH)
-
-    @JvmStatic @JvmOverloads
     fun getServerDir(context: Context = UUtils.getContext()) =
         getChild(context, FileUrl.MAIN_XINHAO_SERVER_PATH)
-
-    @JvmStatic @JvmOverloads
-    fun getShareDir(context: Context = UUtils.getContext()) =
-        getChild(context, FileUrl.MAIN_XINHAO_SHARE_PATH)
 
     @JvmStatic @JvmOverloads
     fun getSystemDir(context: Context = UUtils.getContext()) =
@@ -116,58 +91,6 @@ object XinhaoStoragePath {
     @JvmStatic @JvmOverloads
     fun getModuleDir(context: Context = UUtils.getContext()) =
         getChild(context, FileUrl.MAIN_XINHAO_MODULE_PATH)
-
-    /**
-     * 菜单 zip 备份目录 & 安装时 zip 选择来源。
-     * 仅跟随当前「设置存储路径」：/sdcard/TermuxPlusZero/menu 或 Android/data/.../TermuxPlusZero/menu。
-     * 两种存储路径下的 menu 互不影响，不会互相同步。
-     */
-    @JvmStatic @JvmOverloads
-    fun getMenuBackupDir(context: Context = UUtils.getContext()): File {
-        val dir = File(getRoot(context), "menu")
-        try {
-            ensureExists(dir)
-        } catch (e: Exception) {
-            android.util.Log.e("XinhaoStoragePath", "Failed to create menu backup dir: ${dir.absolutePath}", e)
-        }
-        return dir
-    }
-
-    /** @see getMenuBackupDir */
-    @JvmStatic @JvmOverloads
-    fun getMenuDir(context: Context = UUtils.getContext()): File = getMenuBackupDir(context)
-
-    /**
-     * 已安装菜单包（解压后）及切换状态文件，固定为应用私有目录。
-     * /data/data/com.termux/files/menu
-     */
-    @JvmStatic @JvmOverloads
-    fun getMenuInstallDir(context: Context = UUtils.getContext()): File {
-        val dir = File(context.filesDir, "menu")
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
-        return dir
-    }
-
-    /** 与 [getMenuInstallDir] 相同，启动时读写无需存储权限。 */
-    @JvmStatic @JvmOverloads
-    fun getMenuStateDir(context: Context = UUtils.getContext()): File = getMenuInstallDir(context)
-
-    @JvmStatic @JvmOverloads
-    fun getMenuBackupDirDisplayPath(context: Context = UUtils.getContext()): String {
-        return getMenuBackupDir(context).absolutePath.replace("/storage/emulated/0", "/sdcard")
-    }
-
-    /** @see getMenuBackupDirDisplayPath */
-    @JvmStatic @JvmOverloads
-    fun getMenuDirDisplayPath(context: Context = UUtils.getContext()): String =
-        getMenuBackupDirDisplayPath(context)
-
-    /** 已安装菜单包解压目录（应用私有 storage）。 */
-    @JvmStatic
-    fun getMenuPackageDir(context: Context, packageName: String): File =
-        File(getMenuInstallDir(context), packageName)
 
     @JvmStatic @JvmOverloads
     fun getTypeMarkerDir(context: Context = UUtils.getContext()): File {
@@ -193,20 +116,14 @@ object XinhaoStoragePath {
             getRoot(context),
             getDataDir(context),
             getApkDir(context),
-            getWindowsDir(context),
             getCommandDir(context),
             getFontDir(context),
-            getIsoDir(context),
             getMysqlDir(context),
             getOnlineSystemDir(context),
-            getQemuDir(context),
             getServerDir(context),
-            getShareDir(context),
             getSystemDir(context),
             getWebConfigDir(context),
             getModuleDir(context),
-            getMenuDir(context),
-            getWindowsConfigDir(context),
             getChild(context, FileUrl.MAIN_XINHAO_TYPE_PATH)
         )
     }
@@ -217,20 +134,14 @@ object XinhaoStoragePath {
         return listOf(
             FileUrl.MAIN_XINHAO_DATA_PATH,
             FileUrl.MAIN_XINHAO_APK_PATH,
-            FileUrl.MAIN_XINHAO_WINDOWS_PATH,
             FileUrl.MAIN_XINHAO_COMMAND_PATH,
             FileUrl.MAIN_XINHAO_FONT_PATH,
-            FileUrl.MAIN_XINHAO_ISO_PATH,
             FileUrl.MAIN_XINHAO_MYSQL_PATH,
             FileUrl.MAIN_XINHAO_ONLINE_SYSTEM_PATH,
-            FileUrl.MAIN_XINHAO_QEMU_PATH,
             FileUrl.MAIN_XINHAO_SERVER_PATH,
-            FileUrl.MAIN_XINHAO_SHARE_PATH,
             FileUrl.MAIN_XINHAO_SYSTEM_PATH,
             FileUrl.MAIN_XINHAO_WEB_CONFIG_PATH,
             FileUrl.MAIN_XINHAO_MODULE_PATH,
-            FileUrl.MAIN_XINHAO_MENU_PATH,
-            FileUrl.MAIN_XINHAO_WINDOWS_CONFIG_PATH,
             FileUrl.MAIN_XINHAO_TYPE_ANDROID_PATH
         )
     }
@@ -289,28 +200,6 @@ object XinhaoStoragePath {
 
     @JvmStatic
     fun getTerminalDataPath(): String = "${getTerminalSharedBase()}/data"
-
-    @JvmStatic
-    fun getTerminalWindowsShellPath(fileName: String): String {
-        return "${getTerminalSharedBase()}/windows/$fileName"
-    }
-
-    /** Termux 内 QEMU 等使用的绝对路径。 */
-    @JvmStatic
-    fun getTerminalWindowsAbsoluteDir(): String {
-        val sharedBase = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/storage/shared"
-        val xinhaoBase = if (isAndroidDataMode()) {
-            "$sharedBase/Android/data/com.termux/files${FileUrl.MAIN_XINHAO_PATH}"
-        } else {
-            "$sharedBase${FileUrl.MAIN_XINHAO_PATH}"
-        }
-        return "$xinhaoBase/windows"
-    }
-
-    @JvmStatic
-    fun getTerminalWindowsAbsolutePath(fileName: String): String {
-        return "${getTerminalWindowsAbsoluteDir()}/$fileName"
-    }
 
     @JvmStatic
     fun getShellBackup(systemName: String, tarOption: String): String {

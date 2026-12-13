@@ -27,7 +27,6 @@ import com.termux.shared.termux.shell.command.environment.TermuxShellEnvironment
 import com.termux.shared.termux.theme.TermuxThemeUtils;
 import com.termux.zerocore.activity.UncaughtExceptionHandlerActivity;
 import com.termux.zerocore.crashhistory.ZtCrashHistoryRecorder;
-import com.termux.zerocore.config.mainmenu.MainMenuConfig;
 import com.termux.zerocore.filetype.MyFileImageListener;
 import com.termux.zerocore.filetype.MyZFileOperateListener;
 import com.termux.zerocore.ftp.utils.UserSetManage;
@@ -183,7 +182,6 @@ ZFileManageHelp.getInstance().setFileOperateListener(new MyZFileOperateListener(
         //初始化定时器
         LibSuManage.getInstall().initTimer();
         com.termux.zerocore.settings.timer.TimerResumeHelper.tryResumeTimer(this);
-        MainMenuConfig.init(this);
         com.termux.zerocore.workstation.ZtWorkstationLifecycleHelper.register(this);
         new ClipBoardUtil().registerClipEvents();
 /*        new Thread(new Runnable() {
