@@ -133,14 +133,10 @@ public final class CreateSystemUtils {
         return LoadResult.success(containers);
     }
 
-    /** 根据活跃配置标记列表中当前选中的容器。 */
+    /** 标记当前活跃的容器：活跃容器始终位于 files 目录。 */
     public static void markActiveContainer(List<ReadSystemBean> containers) {
-        CreateSystemBean active = readActiveConfig();
-        if (active == null || active.systemName == null) {
-            return;
-        }
         for (ReadSystemBean container : containers) {
-            container.isCkeck = active.systemName.equals(container.name);
+            container.isCkeck = isMainContainer(container.dir);
         }
     }
 
@@ -174,39 +170,39 @@ public final class CreateSystemUtils {
         }
 
         File targetDir = new File(target.dir);
-        File activeDir = new File(activeConfig.dir);
+        File activeDir = new File(TermuxConstants.TERMUX_FILES_DIR_PATH);
         File tempDir = new File(FileUrl.INSTANCE.getMainHomeTemp());
 
-        try {
-            // 更新活跃目录（files）中的配置，指向即将激活的容器
-            CreateSystemBean newActiveInfo = copyOf(activeConfig);
-            newActiveInfo.dir = target.dir;
-            newActiveInfo.time = DATE_FORMAT.format(new Date());
-            writeJson(getContainerInfoFile(activeDir), newActiveInfo);
-            writeJson(getActiveConfigFile(), newActiveInfo);
-
-            // 更新目标目录中的配置，记录被换出的旧容器信息
-            CreateSystemBean swappedInfo = copyOf(activeConfig);
-            swappedInfo.dir = TermuxConstants.TERMUX_FILES_DIR_PATH;
-            swappedInfo.systemName = target.name;
-            writeJson(getContainerInfoFile(targetDir), swappedInfo);
-
-            // 三目录轮换：target -> temp, active -> target, temp -> active
-            if (!targetDir.renameTo(tempDir)) {
-                return false;
-            }
-            if (!activeDir.renameTo(targetDir)) {
-                tempDir.renameTo(targetDir);
-                return false;
-            }
-            if (!tempDir.renameTo(activeDir)) {
-                return false;
-            }
-            return true;
-        } catch (IOException e) {
-            LogUtils.e(TAG, "switchContainer failed: " + e.getMessage());
+        // 三目录轮换：target -> temp, active -> target, temp -> active；失败时回滚
+        if (!targetDir.renameTo(tempDir)) {
             return false;
         }
+        if (!activeDir.renameTo(targetDir)) {
+            tempDir.renameTo(targetDir);
+            return false;
+        }
+        if (!tempDir.renameTo(activeDir)) {
+            targetDir.renameTo(activeDir);
+            tempDir.renameTo(targetDir);
+            return false;
+        }
+
+        // 目录已交换，更新各自配置中的路径，名称和创建时间保持不变
+        try {
+            CreateSystemBean swappedOutInfo = copyOf(activeConfig);
+            swappedOutInfo.dir = target.dir;
+            writeJson(getContainerInfoFile(targetDir), swappedOutInfo);
+
+            CreateSystemBean newActiveInfo = new CreateSystemBean();
+            newActiveInfo.dir = TermuxConstants.TERMUX_FILES_DIR_PATH;
+            newActiveInfo.systemName = target.name;
+            newActiveInfo.time = target.time;
+            writeJson(getActiveConfigFile(), newActiveInfo);
+        } catch (IOException e) {
+            // 切换本身已完成，仅记录日志
+            LogUtils.e(TAG, "switchContainer write info failed: " + e.getMessage());
+        }
+        return true;
     }
 
     /** 删除非主容器目录。需在后台线程调用。 */
@@ -235,12 +231,6 @@ public final class CreateSystemUtils {
 
     public static boolean isMainContainer(String containerDir) {
         return TermuxConstants.TERMUX_FILES_DIR_PATH.equals(containerDir);
-    }
-
-    public static void clearActiveMarks(List<ReadSystemBean> containers) {
-        for (ReadSystemBean container : containers) {
-            container.isCkeck = false;
-        }
     }
 
     // -------------------------------------------------------------------------

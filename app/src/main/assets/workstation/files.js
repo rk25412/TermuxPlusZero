@@ -181,11 +181,11 @@
       fbState.items.every(item => fbState.selected.has(item.path));
 
     const totalSize = getSelectedItems().reduce((sum, item) => sum + (item.size || 0), 0);
-    let status = `${fbState.items.length} 项`;
-    if (fbState.search.trim()) status += ` · 显示 ${getVisibleItems().length} 项`;
-    if (hasSelection) status += ` · 已选 ${count} 项 (${formatSize(totalSize)})`;
+    let status = `${fbState.items.length} items`;
+    if (fbState.search.trim()) status += ` · showing ${getVisibleItems().length}`;
+    if (hasSelection) status += ` · ${count} selected (${formatSize(totalSize)})`;
     if (fbState.clipboard) {
-      status += ` · 剪贴板: ${fbState.clipboard.mode === 'cut' ? '剪切' : '复制'} ${fbState.clipboard.paths.length} 项`;
+      status += ` · clipboard: ${fbState.clipboard.paths.length} ${fbState.clipboard.mode === 'cut' ? 'cut' : 'copied'}`;
     }
     $('fb-status').textContent = status;
   }
@@ -198,7 +198,7 @@
 
     const home = document.createElement('button');
     home.className = 'fb-crumb';
-    home.textContent = '🏠 主目录';
+    home.textContent = '🏠 Home';
     home.addEventListener('click', () => loadFiles(root));
     el.appendChild(home);
 
@@ -236,7 +236,7 @@
     list.innerHTML = '';
 
     if (!items.length) {
-      list.innerHTML = `<div class="fb-empty">${fbState.search ? '没有匹配的文件' : '此文件夹为空'}</div>`;
+      list.innerHTML = `<div class="fb-empty">${fbState.search ? 'No matching files' : 'This folder is empty'}</div>`;
       updateToolbar();
       return;
     }
@@ -263,7 +263,7 @@
           </label>
           <div class="fb-grid-icon">${fileIcon(item)}</div>
           <div class="fb-grid-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
-          <div class="fb-grid-meta">${item.directory ? '文件夹' : formatSize(item.size)}</div>
+          <div class="fb-grid-meta">${item.directory ? 'Folder' : formatSize(item.size)}</div>
         `;
 
       const checkbox = row.querySelector('input[type=checkbox]');
@@ -305,10 +305,10 @@
     fbState.loading = true;
     const list = $('fb-list');
     list.className = `fb-list fb-view-${fbState.view}`;
-    list.innerHTML = '<div class="fb-empty">加载中...</div>';
+    list.innerHTML = '<div class="fb-empty">Loading...</div>';
     try {
       const data = await fbApi(`/api/files/list?path=${encodeURIComponent(path || '')}`);
-      if (data.ok === false || data.error) throw new Error(data.error || '加载失败');
+      if (data.ok === false || data.error) throw new Error(data.error || 'Could not load');
       fbState.currentPath = data.path;
       fbState.parentPath = data.parent || '';
       fbState.rootPath = data.root || data.path;
@@ -338,7 +338,7 @@
   }
 
   async function createFolder() {
-    const name = prompt('文件夹名称');
+    const name = prompt('Folder name');
     if (!name || !name.trim()) return;
     const path = joinPath(fbState.currentPath, name.trim());
     await fbApi('/api/files/mkdir', {
@@ -350,7 +350,7 @@
   }
 
   async function createFilePrompt() {
-    const name = prompt('文件名称');
+    const name = prompt('File name');
     if (!name || !name.trim()) return;
     const path = joinPath(fbState.currentPath, name.trim());
     await fbApi('/api/files/create', {
@@ -365,7 +365,7 @@
     const items = getSelectedItems();
     if (items.length !== 1) return;
     const item = items[0];
-    const name = prompt('新名称', item.name);
+    const name = prompt('New name', item.name);
     if (!name || !name.trim() || name.trim() === item.name) return;
     await fbApi('/api/files/rename', {
       method: 'POST',
@@ -401,7 +401,7 @@
   async function deleteSelected() {
     const items = getSelectedItems();
     if (!items.length) return;
-    if (!confirm(`确定删除 ${items.length} 项？此操作不可撤销。`)) return;
+    if (!confirm(`Delete ${items.length} item(s)? This cannot be undone.`)) return;
     for (const item of items) {
       await fbApi('/api/files/delete', {
         method: 'POST',
@@ -436,10 +436,10 @@
           resolve();
           return;
         }
-        reject(new Error(xhr.responseText || `上传失败 (${xhr.status})`));
+        reject(new Error(xhr.responseText || `Upload failed (${xhr.status})`));
       });
-      xhr.addEventListener('error', () => reject(new Error('网络错误，上传失败')));
-      xhr.addEventListener('abort', () => reject(new Error('上传已取消')));
+      xhr.addEventListener('error', () => reject(new Error('Network error, upload failed')));
+      xhr.addEventListener('abort', () => reject(new Error('Upload cancelled')));
       xhr.open('POST', '/api/files/upload');
       xhr.send(fd);
     });
@@ -462,7 +462,7 @@
 
     fbState.uploading = true;
     setUploadProgressVisible(true);
-    updateUploadProgress(0, `准备上传 ${files.length} 个文件...`);
+    updateUploadProgress(0, `Preparing to upload ${files.length} file(s)...`);
 
     const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
     let completedBytes = 0;
@@ -483,29 +483,29 @@
               : Math.round((index + (fileTotal > 0 ? loaded / fileTotal : 1)) * 100 / files.length);
             updateUploadProgress(
               percent,
-              `正在上传 ${fileLabel} · ${percent}% (${formatSize(currentBytes)} / ${formatSize(totalBytes)})`
+              `Uploading ${fileLabel} · ${percent}% (${formatSize(currentBytes)} / ${formatSize(totalBytes)})`
             );
           });
           completedBytes += file.size;
           updateUploadProgress(
             totalBytes > 0 ? Math.round(completedBytes * 100 / totalBytes) : Math.round((index + 1) * 100 / files.length),
-            `已完成 ${fileLabel}`
+            `Finished ${fileLabel}`
           );
         } catch (err) {
           failed += 1;
           updateUploadProgress(
             totalBytes > 0 ? Math.round(completedBytes * 100 / totalBytes) : 0,
-            `上传失败: ${file.name} — ${err.message || err}`
+            `Upload failed: ${file.name} — ${err.message || err}`
           );
         }
       }
 
       if (failed === 0) {
-        updateUploadProgress(100, `已上传 ${files.length} 个文件`);
+        updateUploadProgress(100, `Uploaded ${files.length} file(s)`);
       } else {
         updateUploadProgress(
           totalBytes > 0 ? Math.round(completedBytes * 100 / totalBytes) : 0,
-          `上传完成：成功 ${files.length - failed}，失败 ${failed}`
+          `Upload finished: ${files.length - failed} succeeded, ${failed} failed`
         );
       }
       await loadFiles(fbState.currentPath);
@@ -525,7 +525,7 @@
     const title = $('fb-preview-title');
     const body = $('fb-preview-body');
     title.textContent = item.name;
-    body.innerHTML = '<div class="fb-empty">加载中...</div>';
+    body.innerHTML = '<div class="fb-empty">Loading...</div>';
     modal.classList.remove('hidden');
     modal.dataset.path = item.path;
     modal.dataset.editable = '0';
@@ -668,7 +668,7 @@
       else if (action === 'copy') { selectOnly(item); setClipboard('copy'); }
       else if (action === 'cut') { selectOnly(item); setClipboard('cut'); }
       else if (action === 'delete') { selectOnly(item); await deleteSelected(); }
-      else if (action === 'info') alert(`${item.name}\n路径: ${item.path}\n大小: ${formatSize(item.size)}\n修改: ${formatDate(item.lastModified)}`);
+      else if (action === 'info') alert(`${item.name}\nPath: ${item.path}\nSize: ${formatSize(item.size)}\nModified: ${formatDate(item.lastModified)}`);
     });
 
     $('fb-preview-close').addEventListener('click', closePreview);

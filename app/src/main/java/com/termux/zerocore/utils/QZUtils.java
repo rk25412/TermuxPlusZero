@@ -34,7 +34,7 @@ public class QZUtils {
                 UUtils.getHandler().post(new Runnable() {
                     @Override
                     public void run() {
-                        myDialog.getDialog_pro().setText("系统搜索完成!");
+                        myDialog.getDialog_pro().setText("Backup found");
                         myDialog.getDialog_pro_prog().setProgress(15);
                     }
                 });
@@ -52,7 +52,7 @@ public class QZUtils {
                 UUtils.getHandler().post(new Runnable() {
                     @Override
                     public void run() {
-                        myDialog.getDialog_pro().setText("开始创建新的系统盘!");
+                        myDialog.getDialog_pro().setText("Creating a new container…");
                         myDialog.getDialog_pro_prog().setProgress(25);
                     }
                 });
@@ -71,7 +71,7 @@ public class QZUtils {
                     UUtils.getHandler().post(new Runnable() {
                         @Override
                         public void run() {
-                            Toast.makeText(UUtils.getContext(), "没有找到storage目录,请手动创建", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UUtils.getContext(), "The storage folder was not found. Please create it manually", Toast.LENGTH_SHORT).show();
 
                             myDialog.dismiss();
                             com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("termux-setup-storage");
@@ -88,7 +88,7 @@ public class QZUtils {
                     UUtils.getHandler().post(new Runnable() {
                         @Override
                         public void run() {
-                            Toast.makeText(UUtils.getContext(), "系统盘创建失败,请使用全手动模式恢复", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UUtils.getContext(), "Could not create the container. Please restore manually", Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
@@ -104,7 +104,7 @@ public class QZUtils {
                 UUtils.getHandler().post(new Runnable() {
                     @Override
                     public void run() {
-                        myDialog.getDialog_pro().setText("新的系统盘创建完成!");
+                        myDialog.getDialog_pro().setText("New container created");
                         myDialog.getDialog_pro_prog().setProgress(45);
                     }
                 });
@@ -118,7 +118,7 @@ public class QZUtils {
                 UUtils.getHandler().post(new Runnable() {
                     @Override
                     public void run() {
-                        myDialog.getDialog_pro().setText("处理最后的一些事请!");
+                        myDialog.getDialog_pro().setText("Finishing up…");
                         myDialog.getDialog_pro_prog().setProgress(75);
                     }
                 });
@@ -133,7 +133,7 @@ public class QZUtils {
                 UUtils.getHandler().post(new Runnable() {
                     @Override
                     public void run() {
-                        myDialog.getDialog_pro().setText("3秒后开始恢复!");
+                        myDialog.getDialog_pro().setText("Restore starts in 3 seconds");
                         myDialog.getDialog_pro_prog().setProgress(100);
                     }
                 });
@@ -149,9 +149,9 @@ public class QZUtils {
                     @Override
                     public void run() {
                         myDialog.dismiss();
-                        Toast.makeText(UUtils.getContext(), "开始恢复..", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(UUtils.getContext(), "Restore started", Toast.LENGTH_SHORT).show();
 
-                        com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo \"----手动恢复开始----\" \n");
+                        com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo \"---- Restore started ----\" \n");
 
                         com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal(
                             com.termux.zerocore.data.CommendShellData.getShellRestore(
@@ -163,7 +163,7 @@ public class QZUtils {
                         try {
                             restoreFragment.getActivity().finish();
                         }catch (Exception e){
-                            Toast.makeText(UUtils.getContext(), "出现了一个微弱的警告，可忽略", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UUtils.getContext(), "A minor warning occurred. You can ignore it", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

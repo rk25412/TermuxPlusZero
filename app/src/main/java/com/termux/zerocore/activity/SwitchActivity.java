@@ -1,5 +1,7 @@
 package com.termux.zerocore.activity;
 
+import android.content.ComponentName;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -12,6 +14,7 @@ import androidx.cardview.widget.CardView;
 
 import com.example.xh_lib.utils.UUtils;
 import com.termux.R;
+import com.termux.app.TermuxActivity;
 import com.termux.zerocore.activity.adapter.CreateSystemAdapter;
 import com.termux.zerocore.activity.utils.CreateSystemUtils;
 import com.termux.zerocore.bean.ReadSystemBean;
@@ -65,22 +68,22 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
             if (adapter == null) {
                 return;
             }
-            showContainerActionDialog(adapter.mList.get(position), position);
+            showContainerActionDialog(adapter.mList.get(position));
         });
     }
 
-    private void showContainerActionDialog(ReadSystemBean container, int position) {
+    private void showContainerActionDialog(ReadSystemBean container) {
         String[] actions = {
             UUtils.getString(R.string.删除),
             UUtils.getString(R.string.切换)
         };
         new AlertDialog.Builder(this)
-            .setTitle(UUtils.getString(R.string.删除完成_需要重进才能刷新))
+            .setTitle(getString(R.string.item_containers_dialog_action_title, container.name))
             .setItems(actions, (dialog, which) -> {
                 if (which == 0) {
                     confirmDeleteContainer(container);
                 } else {
-                    performSwitch(container, position);
+                    requestSwitch(container);
                 }
             })
             .show();
@@ -92,14 +95,10 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
 
     private void confirmDeleteContainer(ReadSystemBean container) {
         new AlertDialog.Builder(this)
-            .setTitle(UUtils.getString(R.string.item_containers_dialog_delete_system_title))
-            .setMessage(UUtils.getString(R.string.item_containers_dialog_delete_system_msg))
-            .setNegativeButton(UUtils.getString(R.string.item_containers_dialog_i_m_sure),
-                (d, w) -> startDeleteContainer(container))
-            .setPositiveButton(UUtils.getString(R.string.item_containers_dialog_i_don_t_delete_it),
-                (d, w) -> showIgnoredToast())
-            .setNeutralButton(UUtils.getString(R.string.item_containers_dialog_don_t_delete_it),
-                (d, w) -> showIgnoredToast())
+            .setTitle(getString(R.string.item_containers_dialog_delete_title, container.name))
+            .setMessage(UUtils.getString(R.string.item_containers_dialog_delete_msg))
+            .setPositiveButton(UUtils.getString(R.string.确定), (d, w) -> startDeleteContainer(container))
+            .setNegativeButton(UUtils.getString(R.string.取消), null)
             .show();
     }
 
@@ -158,37 +157,37 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
     // 切换
     // -------------------------------------------------------------------------
 
-    private void performSwitch(ReadSystemBean target, int position) {
-        if (!CreateSystemUtils.switchContainer(target)) {
+    private void requestSwitch(ReadSystemBean target) {
+        if (CreateSystemUtils.isMainContainer(target.dir)) {
             Toast.makeText(this,
-                UUtils.getString(R.string.item_containers_dialog_read_failed),
+                UUtils.getString(R.string.item_containers_toast_already_active),
                 Toast.LENGTH_SHORT).show();
             return;
         }
-
-        CreateSystemUtils.clearActiveMarks(adapter.mList);
-        adapter.mList.get(position).isCkeck = true;
-        adapter.notifyDataSetChanged();
-        showRebootDialog();
+        // Nothing is changed on disk until the user confirms.
+        new AlertDialog.Builder(this)
+            .setTitle(getString(R.string.item_containers_dialog_switch_title, target.name))
+            .setMessage(UUtils.getString(R.string.item_containers_dialog_switch_msg))
+            .setPositiveButton(UUtils.getString(R.string.确定), (d, w) -> switchAndRestart(target))
+            .setNegativeButton(UUtils.getString(R.string.取消), null)
+            .show();
     }
 
-    private void showRebootDialog() {
-        new AlertDialog.Builder(this)
-            .setTitle(UUtils.getString(R.string.item_containers_dialog_switched_title))
-            .setCancelable(false)
-            .setMessage(UUtils.getString(R.string.item_containers_dialog_switched_msg))
-            .setPositiveButton(UUtils.getString(R.string.取消), (d, w) -> {
-                Toast.makeText(this,
-                    UUtils.getString(R.string.item_containers_toast_switch_on_restart),
-                    Toast.LENGTH_SHORT).show();
-                finish();
-            })
-            .setNegativeButton(UUtils.getString(R.string.确定), (d, w) -> {
-                // Finish every screen first, otherwise Android may reopen the previous one after the exit.
-                finishAffinity();
-                System.exit(0);
-            })
-            .show();
+    private void switchAndRestart(ReadSystemBean target) {
+        if (!CreateSystemUtils.switchContainer(target)) {
+            Toast.makeText(this,
+                UUtils.getString(R.string.item_containers_toast_switch_failed),
+                Toast.LENGTH_SHORT).show();
+            reloadContainerList();
+            return;
+        }
+        restartApp();
+    }
+
+    /** The running process still uses the old container's files, so it has to be replaced by a new one. */
+    private void restartApp() {
+        startActivity(Intent.makeRestartActivityTask(new ComponentName(this, TermuxActivity.class)));
+        Runtime.getRuntime().exit(0);
     }
 
     // -------------------------------------------------------------------------
@@ -204,8 +203,9 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
 
     private void showCreateContainerDialog() {
         EditText nameInput = new EditText(this);
+        nameInput.setHint(UUtils.getString(R.string.item_containers_name_hint));
         new AlertDialog.Builder(this)
-            .setTitle(UUtils.getString(R.string.item_containers_dialog_input_linux_name))
+            .setTitle(UUtils.getString(R.string.add_containers))
             .setIcon(R.mipmap.linux_new_ico)
             .setView(nameInput)
             .setPositiveButton(UUtils.getString(R.string.确定), (d, w) -> {
@@ -223,11 +223,5 @@ public class SwitchActivity extends BaseTitleActivity implements View.OnClickLis
             })
             .setNegativeButton(UUtils.getString(R.string.取消), null)
             .show();
-    }
-
-    private void showIgnoredToast() {
-        Toast.makeText(this,
-            UUtils.getString(R.string.item_containers_toast_ignoring_operations),
-            Toast.LENGTH_SHORT).show();
     }
 }

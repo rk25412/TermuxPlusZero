@@ -9,13 +9,13 @@ SHELL_PORT=19952
 # 基础原理为 socket 连接
 # 自动安装 nc
 command -v nc >/dev/null 2>&1 || {
-    echo "自动安装 nc..."
+    echo "Installing nc..."
     pkg install netcat-openbsd -y >/dev/null 2>&1 || {
-        echo "安装失败，请手动运行: pkg install netcat-openbsd"
+        echo "Installation failed. Run this manually: pkg install netcat-openbsd"
         exit 1
     }
 }
-nc -z -w 1 "$JAVA_HOST" "$JAVA_PORT" 2>/dev/null || { echo "Java服务未运行"; exit 1; }
+nc -z -w 1 "$JAVA_HOST" "$JAVA_PORT" 2>/dev/null || { echo "The ZeroTermux service is not running"; exit 1; }
 
 # 直接启动监听，收到连接后自动退出
 nc -l -p $SHELL_PORT -q 0 &

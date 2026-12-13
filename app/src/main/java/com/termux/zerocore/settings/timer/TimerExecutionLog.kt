@@ -23,7 +23,7 @@ object TimerExecutionLog {
     }
 
     fun formatRunHeader(count: Int): String {
-        return "第${toChineseNumber(count)}次启动"
+        return "Run $count"
     }
 
     fun readLastLines(isZeroTermux: Boolean, maxLines: Int = 100): String {
@@ -70,23 +70,5 @@ object TimerExecutionLog {
         } catch (_: Exception) {
             ""
         }
-    }
-
-    private fun toChineseNumber(number: Int): String {
-        if (number <= 0) return number.toString()
-        val digits = arrayOf("零", "一", "二", "三", "四", "五", "六", "七", "八", "九")
-        if (number < 10) return digits[number]
-        if (number == 10) return "十"
-        if (number < 20) return "十${digits[number - 10]}"
-        if (number < 100) {
-            val tens = number / 10
-            val ones = number % 10
-            return if (ones == 0) {
-                "${digits[tens]}十"
-            } else {
-                "${digits[tens]}十${digits[ones]}"
-            }
-        }
-        return number.toString()
     }
 }

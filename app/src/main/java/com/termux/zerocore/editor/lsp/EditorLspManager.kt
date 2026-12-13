@@ -873,10 +873,10 @@ class EditorLspManager(private val context: Context) {
             // 不自动安装：统一走编辑器设置 → LSP 列表手动安装
             showErrorOnce(
                 when (languageId) {
-                    LANGUAGE_JAVA -> "Java LSP 未安装，请在编辑器设置 → LSP 中安装"
-                    LANGUAGE_C, LANGUAGE_CPP -> "C/C++ LSP (clangd) 未安装，请在编辑器设置 → LSP 中安装"
-                    LANGUAGE_PYTHON -> "Python LSP 未安装，请在编辑器设置 → LSP 中安装"
-                    else -> "LSP 服务器未安装，请先在设置中安装对应语言包"
+                    LANGUAGE_JAVA -> "Java LSP is not installed. Install it in Editor settings → LSP servers"
+                    LANGUAGE_C, LANGUAGE_CPP -> "C/C++ LSP (clangd) is not installed. Install it in Editor settings → LSP servers"
+                    LANGUAGE_PYTHON -> "Python LSP is not installed. Install it in Editor settings → LSP servers"
+                    else -> "The LSP server for this language is not installed. Install it in Editor settings → LSP servers"
                 }
             )
             return null
@@ -891,10 +891,10 @@ class EditorLspManager(private val context: Context) {
         if (launchSpec == null) {
             showErrorOnce(
                 when (languageId) {
-                    LANGUAGE_JAVA -> "jdt-ls 启动失败：请确认已安装 openjdk-21，并重新安装 Java LSP"
-                    LANGUAGE_C, LANGUAGE_CPP -> "clangd 启动失败：请确认已执行 pkg install clang，并重新安装 C/C++ LSP"
-                    LANGUAGE_PYTHON -> "Pyright 启动失败：请确认已安装 node/npm，并重新安装 Python LSP"
-                    else -> "LSP 服务器命令未找到，请重新安装对应语言包"
+                    LANGUAGE_JAVA -> "jdt-ls failed to start. Make sure openjdk-21 is installed, then reinstall the Java LSP"
+                    LANGUAGE_C, LANGUAGE_CPP -> "clangd failed to start. Run pkg install clang, then reinstall the C/C++ LSP"
+                    LANGUAGE_PYTHON -> "Pyright failed to start. Make sure node/npm is installed, then reinstall the Python LSP"
+                    else -> "LSP server command not found. Reinstall the LSP server for this language"
                 }
             )
             return null

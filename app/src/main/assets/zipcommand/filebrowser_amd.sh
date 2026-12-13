@@ -1,11 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/sh
-echo "欢迎安装filebrowser(amd)"
-echo "作者地址:https://github.com/filebrowser/filebrowser"
-echo "安装成功后开机自启"
-echo "端口:19951"
-echo "十秒钟后开始安装，请阅读"
+echo "Installing filebrowser (amd)"
+echo "Project page: https://github.com/filebrowser/filebrowser"
+echo "It will start automatically after installation"
+echo "Port: 19951"
+echo "Installation starts in ten seconds"
 sleep 10
-echo "[*]开始安装"
+echo "[*]Starting installation"
 
 cd ~
 
@@ -19,6 +19,6 @@ chmod 777 filebrowser
 
 
 
-echo "安装完成！重启后运行"
+echo "Installation complete! Restart to run it"
 sleep 2
 

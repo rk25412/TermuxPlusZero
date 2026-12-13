@@ -17,15 +17,15 @@ const state = {
 };
 
 const NAV_LABELS = {
-  terminal: '终端',
-  files: '文件',
-  camera: '摄像头',
-  phone: '电话',
-  sms: '短信'
+  terminal: 'Terminal',
+  files: 'Files',
+  camera: 'Camera',
+  phone: 'Phone',
+  sms: 'SMS'
 };
 
-const PHONE_REQUIRED_SUFFIX = '(需要在手机端打开开关)';
-const BLOCKED_MSG = '该功能未在手机端打开开关，请在 ZeroTermux 设置 → ZT电脑工作站 中开启对应权限后再使用。';
+const PHONE_REQUIRED_SUFFIX = ' (enable on the phone)';
+const BLOCKED_MSG = 'This feature is disabled on the phone. Enable the matching switch in ZeroTermux Settings → ZT Workstation.';
 
 async function api(path, options = {}) {
   const res = await fetch(path, options);
@@ -44,14 +44,14 @@ async function loadDeviceStatus() {
     const battery = data.battery;
     if (batteryEl) {
       batteryEl.textContent = battery >= 0
-        ? `当前电量: ${battery}%`
-        : '当前电量: 未知';
+        ? `Battery: ${battery}%`
+        : 'Battery: unknown';
     }
     if (androidEl && data.androidVersion) {
-      androidEl.textContent = `Android 版本(当前版本: ${data.androidVersion})`;
+      androidEl.textContent = `Android version: ${data.androidVersion}`;
     }
     if (ztEl && data.ztVersion) {
-      ztEl.textContent = `ZT版本(当前版本: ${data.ztVersion})`;
+      ztEl.textContent = `ZT version: ${data.ztVersion}`;
     }
   } catch (_) {}
 }
@@ -167,7 +167,7 @@ function updateCameraButtons() {
 function updateCameraFacingLabel() {
   const label = document.getElementById('camera-facing-label');
   if (label) {
-    label.textContent = state.cameraFacing === 'front' ? '前置摄像头' : '后置摄像头';
+    label.textContent = state.cameraFacing === 'front' ? 'Front camera' : 'Back camera';
   }
 }
 
@@ -175,17 +175,17 @@ async function openCameraPreview() {
   if (state.cameraRunning) return;
   state.cameraFacing = 'front';
   updateCameraFacingLabel();
-  setCameraStatus('正在启动前置摄像头...');
+  setCameraStatus('Starting front camera...');
   try {
     await api('/api/camera/start', { method: 'POST' });
     state.cameraRunning = true;
     updateCameraButtons();
-    setCameraStatus('摄像头运行中');
+    setCameraStatus('Camera running');
     startCameraPoll();
   } catch (e) {
     state.cameraRunning = false;
     updateCameraButtons();
-    setCameraStatus('摄像头启动失败，请检查权限');
+    setCameraStatus('Could not start the camera. Check its permission');
   }
 }
 
@@ -231,9 +231,9 @@ function switchCameraFacing() {
   if (!state.cameraRunning) return;
   state.cameraFacing = state.cameraFacing === 'front' ? 'back' : 'front';
   updateCameraFacingLabel();
-  setCameraStatus(`正在切换到${state.cameraFacing === 'front' ? '前置' : '后置'}摄像头...`);
+  setCameraStatus(`Switching to the ${state.cameraFacing === 'front' ? 'front' : 'back'} camera...`);
   loadCameraFrame(state.cameraFacing).then(() => {
-    if (state.cameraRunning) setCameraStatus('摄像头运行中');
+    if (state.cameraRunning) setCameraStatus('Camera running');
   });
 }
 
@@ -245,7 +245,7 @@ function stopCameraPoll(releaseCamera = true) {
   updateCameraButtons();
   if (releaseCamera) {
     fetch('/api/camera/release', { method: 'POST' }).catch(() => {});
-    setCameraStatus('请点击「打开摄像头」开始预览');
+    setCameraStatus('Click "Open camera" to start the preview');
     clearCameraPreviewImages();
   }
 }
@@ -261,7 +261,7 @@ async function loadContacts() {
   (data.contacts || []).forEach(c => {
     const el = document.createElement('div');
     el.className = 'list-item card';
-    el.innerHTML = `<strong>${escapeHtml(c.name || '未知')}</strong><br>${escapeHtml(c.phone)}`;
+    el.innerHTML = `<strong>${escapeHtml(c.name || 'Unknown')}</strong><br>${escapeHtml(c.phone)}`;
     list.appendChild(el);
   });
 }

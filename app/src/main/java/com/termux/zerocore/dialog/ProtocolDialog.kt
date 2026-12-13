@@ -38,7 +38,7 @@ class ProtocolDialog : BaseDialogCentre, View.OnFocusChangeListener {
             intent.action = TermuxConstants.TERMUX_APP.TERMUX_SERVICE.ACTION_STOP_SERVICE
             mContext.startService(intent)
             System.exit(1)
-            throw RuntimeException("用户不同意协议,自动退出...")
+            throw RuntimeException("The user declined the agreement, exiting")
         }
         ok?.setOnClickListener {
             if (isYD){

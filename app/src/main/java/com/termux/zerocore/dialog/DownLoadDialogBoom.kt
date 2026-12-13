@@ -902,17 +902,17 @@ class DownLoadDialogBoom : BaseDialogDown, DownLoadMuTILS.DownLoadMuTILSListener
                         if (all) {
                             UUtils.installApk(UUtils.getContext(), mFile.absolutePath)
                         } else {
-                            UUtils.showMsg("无权限")
+                            UUtils.showMsg(UUtils.getString(R.string.no_permission))
                         }
                     }
 
                     override fun onDenied(permissions: List<String>, never: Boolean) {
                         if (never) {
-                            UUtils.showMsg("无权限")
+                            UUtils.showMsg(UUtils.getString(R.string.no_permission))
                             // 如果是被永久拒绝就跳转到应用权限系统设置页面
                             XXPermissions.startPermissionActivity(mContext, permissions)
                         } else {
-                            UUtils.showMsg("无权限")
+                            UUtils.showMsg(UUtils.getString(R.string.no_permission))
                         }
                     }
                 })

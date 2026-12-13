@@ -49,7 +49,7 @@ class EditorLspInstaller(private val context: Context) {
     fun installPackage(packageId: String, quietIfInstalled: Boolean = false, onFinished: ((Boolean, String) -> Unit)? = null) {
         val serverPackage = packageById(packageId) ?: return
         if (isPackageInstalled(packageId)) {
-            if (!quietIfInstalled) postMessage("${serverPackage.displayName} 已安装")
+            if (!quietIfInstalled) postMessage("${serverPackage.displayName} is already installed")
             onFinished?.invoke(true, "installed")
             return
         }
@@ -66,9 +66,9 @@ class EditorLspInstaller(private val context: Context) {
             installCancelFlags[packageId] = cancelFlag
         }
         if (restarted) {
-            if (!quietIfInstalled) postMessage("重新开始安装 ${serverPackage.displayName}")
+            if (!quietIfInstalled) postMessage("Restarting installation of ${serverPackage.displayName}")
         } else if (!quietIfInstalled) {
-            postMessage("正在安装 ${serverPackage.displayName}")
+            postMessage("Installing ${serverPackage.displayName}")
         }
         Thread {
             val result = runCatching {
@@ -92,11 +92,11 @@ class EditorLspInstaller(private val context: Context) {
             }
             if (result.isSuccess) {
                 markerFile(packageId).writeText(serverPackage.npmPackages.joinToString("\n"))
-                postMessage("${serverPackage.displayName} 安装完成")
+                postMessage("${serverPackage.displayName} installed")
                 mainHandler.post { onFinished?.invoke(true, "installed") }
             } else {
-                val message = result.exceptionOrNull()?.message ?: "安装失败"
-                postMessage("${serverPackage.displayName} 安装失败: ${message.take(120)}")
+                val message = result.exceptionOrNull()?.message ?: "Installation failed"
+                postMessage("${serverPackage.displayName} installation failed: ${message.take(120)}")
                 mainHandler.post { onFinished?.invoke(false, message) }
             }
         }.apply {
@@ -177,7 +177,7 @@ class EditorLspInstaller(private val context: Context) {
             sendLspInstallToTerminal(serverPackage, interruptFirst)
             if (!waitForCondition({ isPackageInstalled(serverPackage.id) }, LSP_INSTALL_WAIT_MS, cancelFlag)) {
                 throwIfCancelled(cancelFlag)
-                throw IllegalStateException("终端安装超时，请在 Termux 中确认命令是否执行完成")
+                throw IllegalStateException("Installation timed out. Check in Termux whether the command finished")
             }
         } else {
             installPackageBlocking(serverPackage)
@@ -199,12 +199,12 @@ class EditorLspInstaller(private val context: Context) {
             sendToTerminal("sh ${shellQuote(scriptFile.absolutePath)}\n")
             if (!waitForCondition({ isPackageInstalled(serverPackage.id) }, JDTLS_INSTALL_WAIT_MS, cancelFlag)) {
                 throwIfCancelled(cancelFlag)
-                throw IllegalStateException("jdt-ls 安装超时，请在 Termux 中确认下载/解压是否完成，并已安装 openjdk-21")
+                throw IllegalStateException("jdt-ls installation timed out. Check in Termux that the download and extraction finished and that openjdk-21 is installed")
             }
         } else {
             runShellScript(script)
             if (!isPackageInstalled(serverPackage.id)) {
-                throw IllegalStateException("jdt-ls 未就绪：请确认 openjdk-21 与 ~/.zerotermux/editor-lsp/jdtls 已安装")
+                throw IllegalStateException("jdt-ls is not ready. Make sure openjdk-21 and ~/.zerotermux/editor-lsp/jdtls are installed")
             }
         }
     }
@@ -224,12 +224,12 @@ class EditorLspInstaller(private val context: Context) {
             sendToTerminal("sh ${shellQuote(scriptFile.absolutePath)}\n")
             if (!waitForCondition({ isPackageInstalled(serverPackage.id) }, CLANGD_INSTALL_WAIT_MS, cancelFlag)) {
                 throwIfCancelled(cancelFlag)
-                throw IllegalStateException("clangd 安装超时，请在 Termux 中确认: pkg install -y clang")
+                throw IllegalStateException("clangd installation timed out. Check in Termux: pkg install -y clang")
             }
         } else {
             runShellScript(script)
             if (!isPackageInstalled(serverPackage.id)) {
-                throw IllegalStateException("clangd 未就绪：请执行 pkg install -y clang")
+                throw IllegalStateException("clangd is not ready. Run: pkg install -y clang")
             }
         }
     }
@@ -238,19 +238,19 @@ class EditorLspInstaller(private val context: Context) {
         if (isNpmInstalled()) return
         if (canUseTerminal()) {
             mainHandler.post {
-                postMessage("正在通过 Termux 终端安装 Node.js / npm…")
+                postMessage("Installing Node.js / npm in the Termux terminal…")
             }
             prepareTerminalForInstall(interruptFirst)
             sendNpmInstallToTerminal()
             if (!waitForCondition({ isNpmInstalled() }, NPM_INSTALL_WAIT_MS, cancelFlag)) {
                 throwIfCancelled(cancelFlag)
-                throw IllegalStateException("npm 安装超时，请在 Termux 终端中手动执行: pkg install -y nodejs-lts")
+                throw IllegalStateException("npm installation timed out. Run this in the Termux terminal: pkg install -y nodejs-lts")
             }
             return
         }
         installNpmBlocking()
         if (!isNpmInstalled()) {
-            throw IllegalStateException("npm 未安装且无法连接 Termux 终端")
+            throw IllegalStateException("npm is not installed and the Termux terminal is unavailable")
         }
     }
 
@@ -315,7 +315,7 @@ class EditorLspInstaller(private val context: Context) {
 
     private fun throwIfCancelled(cancelFlag: AtomicBoolean) {
         if (cancelFlag.get()) {
-            throw InterruptedException("安装已取消，可重新点击安装")
+            throw InterruptedException("Installation cancelled. Tap install to try again")
         }
     }
 
@@ -355,7 +355,7 @@ class EditorLspInstaller(private val context: Context) {
         """.trimIndent()
         runShellScript(script)
         if (!isPackageInstalled(serverPackage.id)) {
-            throw IllegalStateException("LSP 命令未就绪，请检查 ~/.zerotermux/editor-lsp 安装结果")
+            throw IllegalStateException("The LSP command is not ready. Check the installation in ~/.zerotermux/editor-lsp")
         }
     }
 
@@ -418,8 +418,8 @@ class EditorLspInstaller(private val context: Context) {
         private val PACKAGES = listOf(
             ServerPackage(
                 id = SHELL_BASIC_ID,
-                displayName = "Shell 基础 LSP (bash/zsh/fish)",
-                description = "在 LSP 列表中安装后提供 shell 脚本基础补全",
+                displayName = "Basic Shell LSP (bash/zsh/fish)",
+                description = "Basic completion for shell scripts",
                 languageIds = listOf(EditorLspManager.LANGUAGE_SHELL),
                 npmPackages = listOf("bash-language-server"),
                 commands = mapOf(EditorLspManager.LANGUAGE_SHELL to "bash-language-server start"),
@@ -428,7 +428,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = "json",
                 displayName = "JSON / JSONC LSP",
-                description = "提供 JSON、JSONC 补全",
+                description = "Completion for JSON and JSONC",
                 languageIds = listOf(EditorLspManager.LANGUAGE_JSON, EditorLspManager.LANGUAGE_JSONC),
                 npmPackages = listOf("vscode-langservers-extracted"),
                 commands = mapOf(
@@ -439,7 +439,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = "typescript",
                 displayName = "JavaScript / TypeScript LSP",
-                description = "提供 JS、TS、JSX、TSX 补全",
+                description = "Completion for JS, TS, JSX and TSX",
                 languageIds = listOf(EditorLspManager.LANGUAGE_JAVASCRIPT, EditorLspManager.LANGUAGE_TYPESCRIPT),
                 npmPackages = listOf("typescript", "typescript-language-server"),
                 commands = mapOf(
@@ -450,7 +450,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = PYTHON_PACKAGE_ID,
                 displayName = "Python LSP (Pyright)",
-                description = "打开 .py 可提示安装；提供补全与类型/语法诊断（需 npm）",
+                description = "Completion plus type and syntax checks. Offered when you open a .py file (requires npm)",
                 languageIds = listOf(EditorLspManager.LANGUAGE_PYTHON),
                 npmPackages = listOf("pyright"),
                 commands = mapOf(EditorLspManager.LANGUAGE_PYTHON to "pyright-langserver --stdio")
@@ -458,7 +458,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = "yaml",
                 displayName = "YAML LSP",
-                description = "提供 YAML 补全",
+                description = "Completion for YAML",
                 languageIds = listOf(EditorLspManager.LANGUAGE_YAML),
                 npmPackages = listOf("yaml-language-server"),
                 commands = mapOf(EditorLspManager.LANGUAGE_YAML to "yaml-language-server --stdio")
@@ -466,7 +466,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = EditorJdtLsSupport.PACKAGE_ID,
                 displayName = "Java LSP (Eclipse JDT.LS)",
-                description = "打开 .java 可提示安装；提供类/方法/import 补全与诊断（需 OpenJDK 21+，包体较大）",
+                description = "Class, method and import completion plus error checks. Offered when you open a .java file (requires OpenJDK 21+, large download)",
                 languageIds = listOf(EditorLspManager.LANGUAGE_JAVA),
                 npmPackages = emptyList(),
                 commands = mapOf(EditorLspManager.LANGUAGE_JAVA to "jdtls --stdio"),
@@ -475,7 +475,7 @@ class EditorLspInstaller(private val context: Context) {
             ServerPackage(
                 id = EditorClangdSupport.PACKAGE_ID,
                 displayName = "C/C++ LSP (clangd)",
-                description = "打开 .c/.h/.cpp 可提示安装；补全与语法诊断（pkg install clang，体积较大）",
+                description = "Completion and syntax checks. Offered when you open a .c, .h or .cpp file (installs clang, large download)",
                 languageIds = listOf(EditorLspManager.LANGUAGE_C, EditorLspManager.LANGUAGE_CPP),
                 npmPackages = emptyList(),
                 commands = mapOf(
