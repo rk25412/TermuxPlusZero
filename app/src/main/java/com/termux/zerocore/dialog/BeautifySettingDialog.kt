@@ -20,11 +20,11 @@ import com.rtugeek.android.colorseekbar.ColorSeekBar
 import com.termux.R
 import com.termux.shared.logger.Logger
 import com.termux.zerocore.activity.ImageActivity
-import com.termux.zerocore.ai.config.ZtBeautifyColorHelper
+import com.termux.zerocore.beautify.ZtBeautifyColorHelper
 import com.termux.zerocore.data.UsbFileData
 import com.termux.zerocore.ftp.utils.UserSetManage
 import com.termux.zerocore.url.FileUrl
-import com.termux.zerocore.ai.config.ZtBeautifyClearHelper
+import com.termux.zerocore.beautify.ZtBeautifyClearHelper
 import com.termux.zerocore.utils.FileIOUtils
 import java.io.File
 import java.io.FileInputStream
@@ -39,11 +39,9 @@ class BeautifySettingDialog : BaseDialogDown {
     private var def_tv:TextView? = null
     private var show1:ImageView? = null
     private var show2:ImageView? = null
-    private var mOnTextCheckedChangeListener:OnTextCheckedChangeListener? = null
     private var mOnMenuBackListener:OnMenuBackListener? = null
     private var mOnChangeImageFile:OnChangeImageFile? = null
     private var mBackApSeekBar: SeekBar? = null
-    private var back_text_show_switch: Switch? = null
     private var mBackMenuVisible: Switch? = null
     private var mBlurSwitch: Switch? = null
     private var mBlurSeekBar: SeekBar? = null
@@ -70,7 +68,6 @@ class BeautifySettingDialog : BaseDialogDown {
         img_rl = mView.findViewById(R.id.img_rl)
         def_tv = mView.findViewById(R.id.def_tv)
         mBackApSeekBar = mView.findViewById(R.id.back_ap_seekbar)
-        back_text_show_switch = mView.findViewById(R.id.back_text_show_switch)
         mBlurSwitch = mView.findViewById(R.id.blur_switch)
         mBlurSeekBar = mView.findViewById(R.id.blur_seekbar)
         mBlurLabel = mView.findViewById(R.id.blur_label)
@@ -84,7 +81,6 @@ class BeautifySettingDialog : BaseDialogDown {
         ZtBeautifyColorHelper.readFontColorProgress()?.let { mColorFont?.progress = it }
         ZtBeautifyColorHelper.readBackColorProgress()?.let { back_color?.progress = it }
         val change_text = SaveData.getStringOther("change_text")
-        val change_text_show = SaveData.getStringOther("change_text_show")
 
         val blurEnabled = SaveData.getStringOther("blur_enabled")
         val blurRadius = SaveData.getStringOther("blur_radius")
@@ -96,7 +92,6 @@ class BeautifySettingDialog : BaseDialogDown {
                 mBackApSeekBar?.progress = change_text.toInt()
             } catch (e: Exception) { }
         }
-        back_text_show_switch?.isChecked = (change_text_show == null || change_text_show.isEmpty() || change_text_show == "def")
         mBackMenuVisible?.isChecked = UserSetManage.get().getZTUserBean().isBackMenuVisible
 
         val blurOn = blurEnabled != null && blurEnabled == "true"
@@ -157,16 +152,6 @@ class BeautifySettingDialog : BaseDialogDown {
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
-
-        back_text_show_switch?.setOnCheckedChangeListener { compoundButton, b ->
-            mOnTextCheckedChangeListener?.onChange(b)
-            if(b){
-                SaveData.saveStringOther("change_text_show","def")
-            }else{
-                SaveData.saveStringOther("change_text_show","$b")
-            }
-
-        }
 
         mBackMenuVisible?.setOnCheckedChangeListener { button, bool ->
             val ztUserBean = UserSetManage.get().getZTUserBean()
@@ -271,10 +256,6 @@ class BeautifySettingDialog : BaseDialogDown {
         this.mOnChangeTextView = mOnChangeTextView
     }
 
-    public fun setOnTextCheckedChangeListener(mOnTextCheckedChangeListener:OnTextCheckedChangeListener){
-        this.mOnTextCheckedChangeListener = mOnTextCheckedChangeListener
-    }
-
     public fun setOnMenuBackListener(onMenuBackListener: OnMenuBackListener) {
         this.mOnMenuBackListener = onMenuBackListener
     }
@@ -308,10 +289,6 @@ class BeautifySettingDialog : BaseDialogDown {
 
     public interface OnChangeImageFile{
         fun onChangImage(mFile:File)
-    }
-
-    public interface OnTextCheckedChangeListener{
-        fun onChange(change:Boolean)
     }
 
     public interface OnBlurChangeListener {

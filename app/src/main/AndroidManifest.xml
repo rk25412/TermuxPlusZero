@@ -135,30 +135,6 @@
             android:name=".zerocore.settings.MenuUpdateSourceActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity android:name=".zerocore.ai.deepseek.activity.ZeroTermuxDeepSeekSettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity android:name=".zerocore.ai.activity.MainAiSettings"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity android:name=".zerocore.ai.agent.ZtAgentAiSettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity android:name=".zerocore.ai.agent.ZtAgentAiSkillsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity android:name=".zerocore.llm.activity.ZeroTermuxLLMSettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <activity android:name=".zerocore.ai.deepseek.activity.ZeroTermuxDeepSeekKeyActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
         <activity
             android:name=".zerocore.settings.ZeroTermuxX11Settings"
             android:exported="false"
@@ -173,14 +149,6 @@
             android:name="org.apache.ftpserver"
             android:required="false" />
 
-        <activity
-            android:name=".zerocore.developer.DeveloperActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
         <activity
             android:name=".zerocore.activity.EditTextActivity"
             android:exported="false"
@@ -446,10 +414,6 @@
         <service android:name=".zerocore.ftp.FsService" />
         <service
             android:name=".zerocore.workstation.ZtWorkstationService"
-            android:exported="false"
-            android:foregroundServiceType="camera|dataSync" />
-        <service
-            android:name=".zerocore.aidebug.ZtAiDebugService"
             android:exported="false"
             android:foregroundServiceType="camera|dataSync" />
         <service

@@ -17,12 +17,6 @@ public class ZTUserBean {
     private boolean isZtWorkstationFilesEnabled = false;
     // 工作站：允许 Web 使用电话/短信
     private boolean isZtWorkstationPhoneSmsEnabled = false;
-    // 外部 AI 调试接口 (HTTP JSON 19998)
-    private boolean isZtAiDebugEnabled = false;
-    // 外部 AI 调试 7 位数字匹配码
-    private String ztAiDebugMatchCode = "";
-    // 外部 AI 调试 Root 完全控制（需 su）
-    private boolean isZtAiDebugRootEnabled = false;
     // 输入法调起侧边栏是否关闭
     private boolean inputMethodTriggerClose = false;
     // 美化设置关闭菜单
@@ -37,44 +31,13 @@ public class ZTUserBean {
     private boolean isSnowflakeShow = false;
     //是否还原音量加减
     private boolean isResetVolume = false;
-    // 新版右侧 AI 智能体窗口（音量- / 双击最右侧触发）
-    private boolean isAiAgentPanelEnabled = false;
-    // 智能体 AI 当前服务商
-    private String agentAiActiveProvider = "deepseek";
-    private String agentAiApiUrl;
-    private String agentAiApiKey;
-    private String agentAiModel;
-    private String agentAiSystemPrompt;
-    private String agentAiProviderCacheJson;
-    // 智能体 AI 对话历史（JSON）
-    private String agentAiChatHistoryJson;
-    // 编辑器 AI 对话历史（JSON，与智能体独立）
-    private String editorAiChatHistoryJson;
-    // 智能体已启用的 Skill id 列表（JSON 数组）
-    private String agentAiEnabledSkillsJson;
-    // 智能体是否可读取/控制终端
-    private boolean agentAiTerminalEnabled = true;
-    // 智能体是否可控制 ZeroTermux（页面跳转、ztcommand）
-    private boolean agentAiZtControlEnabled = true;
-    // 智能体是否可直接读写文件系统（不经终端）
-    private boolean agentAiFilesystemEnabled = true;
-    // 单次对话智能体工具调用轮数上限（10/20/40/60/80/100）
-    private int agentAiMaxToolRounds = 40;
     //显示/隐藏终端
     private boolean isShowCommand = false;
     //内部/外部通道
     private boolean isInternalPassage = false;
     //在线服务器设定本地保存
     private String mServerJsonString;
-    // deepseek 本地蓝色连接字点击
-    private String mCommandLink;
 
-    //DeepSeek api Key
-    private String mDeepSeekApiKey;
-    // DeepSeek url
-    private String mDeepSeekApiUrl;
-    // 是否让DeepSeek 看见你的终端?
-    private boolean mIsDeepSeekVisibleTerminal;
     // 是否折叠菜单
     private boolean isCloseFoldMenu;
     // 是否禁用主菜单配置文件
@@ -82,13 +45,6 @@ public class ZTUserBean {
     // 是否写入过菜单背景
     private boolean isWriterMenuBack;
 
-    // LLM api Key (字段名保留，Gson序列化兼容)
-    private String mCustomApiKey;
-    // LLM url (字段名保留，Gson序列化兼容)
-    private String mCustomApiUrl;
-    private boolean mIsCustomVisibleTerminal;
-    // 选择AI
-    private boolean mIsCustomAi;
     // 是否显示左/右侧背景图片
     private boolean mIsBackMenuVisible;
     // 是否在内部存储/Android/data创建文件
@@ -141,49 +97,6 @@ public class ZTUserBean {
         this.mIsBackMenuVisible = isBackMenuVisible;
     }
 
-    public boolean isCustomAi() {
-        return mIsCustomAi;
-    }
-
-    public void setCustomAi(boolean deepSeekAi) {
-        mIsCustomAi = deepSeekAi;
-    }
-
-    public boolean isIsCustomVisibleTerminal() {
-        return mIsCustomVisibleTerminal;
-    }
-
-    public void setIsCustomVisibleTerminal(boolean isCustomVisibleTerminal) {
-        this.mIsCustomVisibleTerminal = isCustomVisibleTerminal;
-    }
-
-    // 自定义AI系统提示语
-    private String mCustomSystemPrompt;
-
-    public String getCustomSystemPrompt() {
-        return mCustomSystemPrompt;
-    }
-
-    public void setCustomSystemPrompt(String customSystemPrompt) {
-        this.mCustomSystemPrompt = customSystemPrompt;
-    }
-
-    public String getCustomApiKey() {
-        return mCustomApiKey;
-    }
-
-    public void setCustomApiKey(String customApiKey) {
-        this.mCustomApiKey = customApiKey;
-    }
-
-    public String getCustomApiUrl() {
-        return mCustomApiUrl;
-    }
-
-    public void setCustomApiUrl(String customApiUrl) {
-        this.mCustomApiUrl = customApiUrl;
-    }
-
     public boolean isWriterMenuBack() {
         return isWriterMenuBack;
     }
@@ -206,38 +119,6 @@ public class ZTUserBean {
 
     public void setCloseFoldMenu(boolean foldMenu) {
         isCloseFoldMenu = foldMenu;
-    }
-
-    public boolean isIsDeepSeekVisibleTerminal() {
-        return mIsDeepSeekVisibleTerminal;
-    }
-
-    public void setIsDeepSeekVisibleTerminal(boolean mIsDeepSeekVisibleTerminal) {
-        this.mIsDeepSeekVisibleTerminal = mIsDeepSeekVisibleTerminal;
-    }
-
-    public String getDeepSeekApiUrl() {
-        return mDeepSeekApiUrl;
-    }
-
-    public void setDeepSeekApiUrl(String mDeepSeekApiUrl) {
-        this.mDeepSeekApiUrl = mDeepSeekApiUrl;
-    }
-
-    public String getDeepSeekApiKey() {
-        return mDeepSeekApiKey;
-    }
-
-    public void setDeepSeekApiKey(String mDeepSeekApiKey) {
-        this.mDeepSeekApiKey = mDeepSeekApiKey;
-    }
-
-    public String getCommandLink() {
-        return mCommandLink;
-    }
-
-    public void setCommandLink(String mCommandLink) {
-        this.mCommandLink = mCommandLink;
     }
 
     public String getServerJsonString() {
@@ -270,118 +151,6 @@ public class ZTUserBean {
 
     public void setResetVolume(boolean resetVolume) {
         isResetVolume = resetVolume;
-    }
-
-    public boolean isAiAgentPanelEnabled() {
-        return isAiAgentPanelEnabled;
-    }
-
-    public void setAiAgentPanelEnabled(boolean aiAgentPanelEnabled) {
-        isAiAgentPanelEnabled = aiAgentPanelEnabled;
-    }
-
-    public String getAgentAiActiveProvider() {
-        return agentAiActiveProvider;
-    }
-
-    public void setAgentAiActiveProvider(String agentAiActiveProvider) {
-        this.agentAiActiveProvider = agentAiActiveProvider;
-    }
-
-    public String getAgentAiApiUrl() {
-        return agentAiApiUrl;
-    }
-
-    public void setAgentAiApiUrl(String agentAiApiUrl) {
-        this.agentAiApiUrl = agentAiApiUrl;
-    }
-
-    public String getAgentAiApiKey() {
-        return agentAiApiKey;
-    }
-
-    public void setAgentAiApiKey(String agentAiApiKey) {
-        this.agentAiApiKey = agentAiApiKey;
-    }
-
-    public String getAgentAiModel() {
-        return agentAiModel;
-    }
-
-    public void setAgentAiModel(String agentAiModel) {
-        this.agentAiModel = agentAiModel;
-    }
-
-    public String getAgentAiSystemPrompt() {
-        return agentAiSystemPrompt;
-    }
-
-    public void setAgentAiSystemPrompt(String agentAiSystemPrompt) {
-        this.agentAiSystemPrompt = agentAiSystemPrompt;
-    }
-
-    public String getAgentAiEnabledSkillsJson() {
-        return agentAiEnabledSkillsJson;
-    }
-
-    public void setAgentAiEnabledSkillsJson(String agentAiEnabledSkillsJson) {
-        this.agentAiEnabledSkillsJson = agentAiEnabledSkillsJson;
-    }
-
-    public String getAgentAiProviderCacheJson() {
-        return agentAiProviderCacheJson;
-    }
-
-    public void setAgentAiProviderCacheJson(String agentAiProviderCacheJson) {
-        this.agentAiProviderCacheJson = agentAiProviderCacheJson;
-    }
-
-    public String getAgentAiChatHistoryJson() {
-        return agentAiChatHistoryJson;
-    }
-
-    public void setAgentAiChatHistoryJson(String agentAiChatHistoryJson) {
-        this.agentAiChatHistoryJson = agentAiChatHistoryJson;
-    }
-
-    public String getEditorAiChatHistoryJson() {
-        return editorAiChatHistoryJson;
-    }
-
-    public void setEditorAiChatHistoryJson(String editorAiChatHistoryJson) {
-        this.editorAiChatHistoryJson = editorAiChatHistoryJson;
-    }
-
-    public boolean isAgentAiTerminalEnabled() {
-        return agentAiTerminalEnabled;
-    }
-
-    public void setAgentAiTerminalEnabled(boolean agentAiTerminalEnabled) {
-        this.agentAiTerminalEnabled = agentAiTerminalEnabled;
-    }
-
-    public boolean isAgentAiZtControlEnabled() {
-        return agentAiZtControlEnabled;
-    }
-
-    public void setAgentAiZtControlEnabled(boolean agentAiZtControlEnabled) {
-        this.agentAiZtControlEnabled = agentAiZtControlEnabled;
-    }
-
-    public boolean isAgentAiFilesystemEnabled() {
-        return agentAiFilesystemEnabled;
-    }
-
-    public void setAgentAiFilesystemEnabled(boolean agentAiFilesystemEnabled) {
-        this.agentAiFilesystemEnabled = agentAiFilesystemEnabled;
-    }
-
-    public int getAgentAiMaxToolRounds() {
-        return agentAiMaxToolRounds;
-    }
-
-    public void setAgentAiMaxToolRounds(int agentAiMaxToolRounds) {
-        this.agentAiMaxToolRounds = agentAiMaxToolRounds;
     }
 
     public boolean isSnowflakeShow() {
@@ -469,30 +238,6 @@ public class ZTUserBean {
 
     public void setZtWorkstationPhoneSmsEnabled(boolean ztWorkstationPhoneSmsEnabled) {
         isZtWorkstationPhoneSmsEnabled = ztWorkstationPhoneSmsEnabled;
-    }
-
-    public boolean isZtAiDebugEnabled() {
-        return isZtAiDebugEnabled;
-    }
-
-    public void setZtAiDebugEnabled(boolean ztAiDebugEnabled) {
-        isZtAiDebugEnabled = ztAiDebugEnabled;
-    }
-
-    public String getZtAiDebugMatchCode() {
-        return ztAiDebugMatchCode;
-    }
-
-    public void setZtAiDebugMatchCode(String ztAiDebugMatchCode) {
-        this.ztAiDebugMatchCode = ztAiDebugMatchCode;
-    }
-
-    public boolean isZtAiDebugRootEnabled() {
-        return isZtAiDebugRootEnabled;
-    }
-
-    public void setZtAiDebugRootEnabled(boolean ztAiDebugRootEnabled) {
-        isZtAiDebugRootEnabled = ztAiDebugRootEnabled;
     }
 
     public boolean isInputMethodTriggerClose() {

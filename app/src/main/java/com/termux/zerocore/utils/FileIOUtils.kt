@@ -41,8 +41,6 @@ object FileIOUtils {
     }
     //ROM信息文件地址
     public const val MAIN_MENU_XML_PATH = "/ZtInfo/main_menu_path.xml"
-    /** AI 追加的左侧菜单分组（不影响程序菜单与 main_menu_path.xml） */
-    public const val AI_MENU_OVERLAY_PATH = "/ZtInfo/ai_menu_overlay.xml"
     public const val MAIN_MENU_EDIT_MENU_ICON_PATH = "/ZtInfo/edit_menu.png"
     public const val DATA_MESSAGE_PATH = "/ZtInfo/data.config"
     public const val DATA_MESSAGE_PATH_FOLDER = "/ZtInfo"
@@ -53,7 +51,7 @@ object FileIOUtils {
     public const val MENU_BACK_INFO = "/ZtInfo/menuBack/info.txt"
     //网站默认地址
     public const val HTML_PATH = "/ztlink/html"
-    public const val XINHAO_PATH = "/ztlink/xinhao"
+    public const val XINHAO_PATH = "/ztlink/TermuxPlusZero"
     public const val HTML_ZT_LINK_PATH = "/ztlink"
 
 
@@ -175,7 +173,6 @@ object FileIOUtils {
         com.example.xh_lib.utils.SaveData.saveStringOther("back_color", "def")
         com.example.xh_lib.utils.SaveData.saveStringOther("back_color_progress", "def")
 
-        com.example.xh_lib.utils.SaveData.saveStringOther("change_text_show", "def")
         com.example.xh_lib.utils.SaveData.saveStringOther("change_text", "def")
 
 
@@ -260,7 +257,7 @@ object FileIOUtils {
     }
 
     public fun getXinhaoLinkPath(mContext: Context): String {
-        return mContext.filesDir.absolutePath + "/home/xinhaoLink"
+        return mContext.filesDir.absolutePath + "/home/TermuxPlusZeroLink"
     }
 
     public fun createXinhaoPath(mContext: Context): Boolean {
@@ -363,12 +360,6 @@ object FileIOUtils {
         return target
     }
 
-    public fun getAiMenuOverlayPathFile(): File {
-        val homePath = getHomePath(UUtils.getContext())
-        ensureZtInfoDir(homePath)
-        return homeFile(homePath, AI_MENU_OVERLAY_PATH)
-    }
-
     public fun getAndroidDataHome(context: Context): File? {
         return context.getExternalFilesDir(null)
     }
@@ -427,12 +418,19 @@ object FileIOUtils {
         if (!webConfigDir.exists()) {
             webConfigDir.mkdirs()
         }
+        linkTo(webConfigDir, fileHtmlPATH)
+        linkTo(xinhaoRoot, fileXinHaoPATH)
+    }
+
+    /** Points [link] at [target], replacing a link left over from another storage folder. */
+    private fun linkTo(target: File, link: File) {
         try {
-            Os.symlink(webConfigDir.absolutePath, fileHtmlPATH.absolutePath)
-            Os.symlink(xinhaoRoot.absolutePath, fileXinHaoPATH.absolutePath)
+            val current = try { Os.readlink(link.absolutePath) } catch (e: Exception) { null }
+            if (current == target.absolutePath) return
+            if (current != null) link.delete()
+            Os.symlink(target.absolutePath, link.absolutePath)
         } catch (e: Exception) {
-            LogUtils.i(TAG, "createWebConfig is error: $e")
-            e.printStackTrace()
+            LogUtils.i(TAG, "createWebConfig link ${link.absolutePath} error: $e")
         }
     }
 

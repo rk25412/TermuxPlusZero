@@ -40,9 +40,6 @@ object ZtWorkstationSettingsHelper {
         BoolSetting("isSnowflakeShow", "显示雪花", { it.isSnowflakeShow }, { b, v -> b.isSnowflakeShow = v }, "ZeroTermux"),
         BoolSetting("isShowCommand", "显示/隐藏终端", { it.isShowCommand }, { b, v -> b.isShowCommand = v }, "ZeroTermux"),
         BoolSetting("isInternalPassage", "内部/外部通道", { it.isInternalPassage }, { b, v -> b.isInternalPassage = v }, "ZeroTermux"),
-        BoolSetting("mIsDeepSeekVisibleTerminal", "DeepSeek可见终端", { it.isIsDeepSeekVisibleTerminal }, { b, v -> b.setIsDeepSeekVisibleTerminal(v) }, "AI"),
-        BoolSetting("mIsCustomVisibleTerminal", "自定义AI可见终端", { it.isIsCustomVisibleTerminal }, { b, v -> b.setIsCustomVisibleTerminal(v) }, "AI"),
-        BoolSetting("mIsCustomAi", "选择自定义AI", { it.isCustomAi }, { b, v -> b.isCustomAi = v }, "AI"),
         BoolSetting("mIsBackMenuVisible", "显示左/右侧背景图片", { it.isBackMenuVisible }, { b, v -> b.setIsBackMenuVisible(v) }, "ZeroTermux"),
         BoolSetting("isCreateFolderForSdcardAndroid", "Android/data创建文件", { it.isCreateFolderForSdcardAndroid }, { b, v -> b.isCreateFolderForSdcardAndroid = v }, "ZeroTermux"),
         BoolSetting("isJumpGuide", "跳过引导页面", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "ZeroTermux"),
@@ -53,10 +50,9 @@ object ZtWorkstationSettingsHelper {
         SettingPage("termux", "Termux 设置", "Termux 核心偏好设置（需在 App 内打开）"),
         SettingPage("zt", "ZeroTermux 设置", "本页可远程切换 ZeroTermux 开关"),
         SettingPage("left_menu", "左侧菜单设置", "菜单布局与样式（需在 App 内打开）"),
-        SettingPage("ai", "AI 设置", "DeepSeek 与自定义 AI（需在 App 内打开）"),
         SettingPage("online_server", "在线服务器", "在线服务器配置（需在 App 内打开）"),
         SettingPage("install", "安装管理", "插件与安装项（需在 App 内打开）"),
-        SettingPage("save_path", "存储路径", "xinhao 存储路径（需在 App 内打开）")
+        SettingPage("save_path", "存储路径", "TermuxPlusZero 存储路径（需在 App 内打开）")
     )
 
     fun listPages(): String = gson.toJson(mapOf("pages" to settingPages))

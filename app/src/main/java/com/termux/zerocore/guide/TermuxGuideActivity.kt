@@ -53,6 +53,7 @@ class TermuxGuideActivity: BaseTitleActivity() {
             if (isFirstRun) {
                 applyFirstRunDefaults()
             } else {
+                createMissingFolders()
                 openTermux()
             }
             return
@@ -78,6 +79,15 @@ class TermuxGuideActivity: BaseTitleActivity() {
         ztUserBean.isResetVolume = false
         UserSetManage.get().setZTUserBean(ztUserBean)
         saveFolderChoice(false)
+    }
+
+    /** Creates the storage folders if they are gone, without asking for permission. */
+    private fun createMissingFolders() {
+        if (XinhaoStoragePath.isAndroidDataMode()) {
+            XinhaoStoragePath.createAndroidDataModeFolders(applicationContext)
+        } else if (XXPermissions.isGranted(this, Permission.WRITE_EXTERNAL_STORAGE) && !isXinhaoFold()) {
+            createXinhaoFolders()
+        }
     }
 
     private fun openTermux() {
@@ -128,7 +138,7 @@ class TermuxGuideActivity: BaseTitleActivity() {
         }
         return intent.getBooleanExtra(GUIDE_EXTRA_JUMP_OTHER, false)
     }
-    // 创建 Android/data/com.termux/files/xinhao 目录
+    // 创建 Android/data/com.termux/files/TermuxPlusZero 目录
     private fun createSdcardAndroidFiles() {
         if (XinhaoStoragePath.createAndroidDataModeFolders(applicationContext)) {
             UUtils.showMsg(UUtils.getString(R.string.guide_zerotermux_create_toast_ok))

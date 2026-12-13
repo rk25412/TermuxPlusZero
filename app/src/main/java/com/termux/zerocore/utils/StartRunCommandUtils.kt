@@ -24,7 +24,7 @@ object StartRunCommandUtils {
             smsZeroBashrcFileD.mkdirs()
         }
         var fileString = UUtils.getFileString(smsBashrcFile)
-        fileString += "\n cd ~ > /dev/null && ./.xinhao_history/start_command.sh"
+        fileString += "\n cd ~ > /dev/null && ./.TermuxPlusZero_history/start_command.sh"
         UUtils.setFileString(smsBashrcFile,fileString)
         SaveData.saveStringOther("start_command","true")
         UUtils.writerFile("runcommand/start_command.sh",smsZeroBashrcFile)

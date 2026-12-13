@@ -27,18 +27,6 @@
                 android:id="@+id/rl_1"
                 android:layout_above="@+id/terminal_toolbar_view_pager"
                 android:layout_height="match_parent">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:text="@string/请双击命令窗口试试"
-                    android:textColor="@color/color_ffffff"
-                    android:gravity="center"
-                    android:layout_centerHorizontal="true"
-                    android:layout_centerVertical="true"
-                    android:id="@+id/double_tishi"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
-                    android:alpha="0.1"
-                    android:layout_height="wrap_content"/>
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:id="@+id/xue_fragment"
@@ -88,16 +76,5 @@
             android:layout_height="1dp"
             android:background="@android:color/transparent" />
     </LinearLayout>
-
-    <!-- 作为 RelativeLayout 根的最后子节点，始终叠在终端内容之上；topMargin 由代码按状态栏 insets 设置 -->
-    <include
-        android:id="@+id/ai_agent_running_banner"
-        layout="@layout/view_ai_agent_stop_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginHorizontal="4dp"
-        android:elevation="32dp"
-        android:visibility="gone" />
 
 </com.termux.app.terminal.TermuxActivityRootView>
