@@ -124,7 +124,9 @@ class BackViewModel : BackupClickListener {
     private fun startBackUp(command: String, name: String) {
         mBackupStoreDialogCloseListener?.backupStoreDismiss()
         val switchDialog = SwitchDialog(mContext!!)
-        switchDialog.createSwitchDialog(UUtils.getString(R.string.backup_msg_dialog))
+        switchDialog.createSwitchDialog(mContext!!.getString(R.string.backup_msg_dialog, name))
+        switchDialog.title?.text = UUtils.getString(R.string.backup_title_dialog)
+        switchDialog.ok?.text = UUtils.getString(R.string.确定)
         switchDialog.ok?.setOnClickListener {
             switchDialog.dismiss()
             var mLoadingDialog: LoadingDialog? = null

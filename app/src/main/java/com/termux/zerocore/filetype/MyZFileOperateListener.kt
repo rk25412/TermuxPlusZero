@@ -1,7 +1,6 @@
 package com.termux.zerocore.filetype
 
 import android.content.Context
-import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.system.ErrnoException
@@ -83,7 +82,6 @@ class MyZFileOperateListener : ZFileOperateListener() {
                 dialog.dismiss()
             }
             .show()
-            .useWhiteButtons()
     }
 
     /**
@@ -114,13 +112,6 @@ class MyZFileOperateListener : ZFileOperateListener() {
                 }.start()
             }
             .show()
-            .useWhiteButtons()
-    }
-
-    /** The dialog theme draws black buttons on a dark background. */
-    private fun AlertDialog.useWhiteButtons() {
-        getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE)
-        getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.WHITE)
     }
 
     private fun deleteWithoutFollowingLinks(file: File): Boolean {

@@ -3064,10 +3064,10 @@ class EditTextActivity : AppCompatActivity() {
                         removeEditorTab(tab)
                     }
                 }
-                .setNegativeButton(R.string.editor_unsaved_discard) { _, _ ->
+                .setNeutralButton(R.string.editor_unsaved_discard) { _, _ ->
                     removeEditorTab(tab)
                 }
-                .setNeutralButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel, null)
                 .show()
         } else {
             removeEditorTab(tab)
@@ -3105,10 +3105,10 @@ class EditTextActivity : AppCompatActivity() {
             .setPositiveButton(R.string.edit_save) { _, _ ->
                 saveDirtyTabsAndExit(dirtyTabs)
             }
-            .setNegativeButton(R.string.editor_unsaved_discard) { _, _ ->
+            .setNeutralButton(R.string.editor_unsaved_discard) { _, _ ->
                 finish()
             }
-            .setNeutralButton(android.R.string.cancel, null)
+            .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
 

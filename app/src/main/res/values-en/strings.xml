@@ -264,7 +264,7 @@ error</string>
     <string name="请输入您要添加的命令">Please enter the command you want to add</string>
     <string name="自动回车">Automatic carriage return</string>
     <string name="保存当前配置">Save the current configuration</string>
-    <string name="好的">Ok</string>
+    <string name="好的">OK</string>
     <string name="镜像运行结束">End of mirroring operation</string>
     <string name="您的命令出错了">There was an error in your command</string>
     <string name="清空">Empty</string>
@@ -336,7 +336,7 @@ error</string>
     <string name="请输入自定义服务器IP">Please enter the custom server IP</string>
     <string name="默认地址">http://10.242.164.19</string>
     <string name="无法连接到自定义服务器">Unable to connect to custom server!</string>
-    <string name="连接">connection</string>
+    <string name="连接">Connect</string>
     <string name="如何创建服务器">How to create a server</string>
     <string name="服务器数据格式不正确">Server data format is incorrect</string>
     <string name="服务器">server</string>
@@ -422,8 +422,8 @@ error</string>
 
 
     </string>
-    <string name="不同意">disagree</string>
-    <string name="同意">agree</string>
+    <string name="不同意">Disagree</string>
+    <string name="同意">Agree</string>
     <string name="请认真阅读许可协议">Please read the license agreement and the division of responsibilities carefully</string>
     <string name="无法创建">Unable to create the (internal storage/TermuxPlusZero/data) folder, please create it manually!</string>
     <string name="无法创建1">Unable to create (internal storage/TermuxPlusZero/apk) folder, please create it manually!</string>
@@ -607,9 +607,10 @@ Reset successfully</string>
 
     <string name="storage_error">The "~/storage" directory is lost during the operation, please manually create termux-setup-storage or reopen "Container Management" to let the program create it automatically</string>
 
-    <string name="backup_success">The backup is complete, and the backup file is in ->internal storage/TermuxPlusZero/data/|directory</string>
+    <string name="backup_success">Backup complete. The backup file is in Internal storage/TermuxPlusZero/data</string>
 
-    <string name="backup_msg_dialog">To start backing up the current container, the system needs to create a new session to perform the backup operation, click OK to continue</string>
+    <string name="backup_title_dialog">Back up container</string>
+    <string name="backup_msg_dialog">This will back up the current container to a %1$s file. The backup runs in the terminal, so keep the app open until it finishes.</string>
     <string name="delete_restore_data">delete</string>
 
     <string name="ftp_port_msg">port out of range!</string>
@@ -622,7 +623,7 @@ Reset successfully</string>
     <string name="file_sd_msg">The current program needs to create a memory card soft link, and needs to apply for SD card permission. If you refuse, you will not be able to use all the content in the container management!</string>
     <string name="file_sd_fail">memory card permission is denied, this module cannot work, exit. . .</string>
     <string name="file_sd_success">Permissions obtained successfully</string>
-    <string name="system_create_container">Create a recovered system container</string>
+    <string name="system_create_container">Restore to new container</string>
     <string name="system_create_container_empty">System container name cannot be empty</string>
     <string name="system_create_container_fail">System creation failed! Please try again</string>
     <string name="system_restore_success">The system recovery is complete, please switch the system, switch your system</string>
@@ -1194,7 +1195,7 @@ Reset successfully</string>
         Internal storage/TermuxPlusZero\n
         Internal storage/Android/data/com.termux/files/TermuxPlusZero\n
         Please note that copying files to the Android data directory requires some relevant knowledge</string>
-    <string name="backup_success_android">Backup complete. Backup files are in -> Internal storage/Android/data/com.termux/files/TermuxPlusZero/data/| directory</string>
+    <string name="backup_success_android">Backup complete. The backup file is in Internal storage/Android/data/com.termux/files/TermuxPlusZero/data</string>
     <string name="add_containers">Add Container</string>
     <string name="item_containers_name_hint">Container name</string>
     <string name="item_containers_path">Path:</string>
@@ -1225,7 +1226,7 @@ Reset successfully</string>
     <string name="action_share">Share</string>
     <string name="cancel">Cancel</string>
     <string name="command_gone">Hide</string>
-    <string name="confirm">Confirm</string>
+    <string name="confirm">OK</string>
     <string name="content_ssh_name">SSH</string>
     <string name="editor_build_script_long_press">Long-press the Run button to edit build.sh</string>
     <string name="editor_build_script_header_note">Editable manually</string>

@@ -202,7 +202,7 @@ object XinhaoStoragePath {
         } else {
             R.string.backup_success
         }
-        return "cd ~ && cd ~ && tar -$tarOption ${getTerminalDataPath()}/$systemName " +
+        return "cd ~ && mkdir -p ${getTerminalDataPath()} && tar -$tarOption ${getTerminalDataPath()}/$systemName " +
             "/data/data/com.termux/files && echo \"${UUtils.getString(successRes)}\" \n"
     }
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides the button bar of the AppCompat AlertDialog so all popups share one button layout.
+     AppCompatButton is named explicitly: a plain Button would be inflated as a MaterialButton,
+     which tints the background. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/buttonPanel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        style="@style/DialogButtonBar"
+        android:paddingTop="15dp"
+        android:paddingBottom="10dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@android:id/button1"
+            style="@style/DialogButton" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@android:id/button3"
+            style="@style/DialogButton" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@android:id/button2"
+            style="@style/DialogButton" />
+
+    </LinearLayout>
+
+</ScrollView>

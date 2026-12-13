@@ -1,6 +1,6 @@
 package com.termux.zerocore.view;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.text.TextUtils;
@@ -401,7 +401,7 @@ public class BoomWindow {
             //删除
             @Override
             public void onDelete(int position, SSHDeviceBean bean) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(mTermuxActivity, android.R.style.Theme_DeviceDefault_Dialog);
+                AlertDialog.Builder builder = new AlertDialog.Builder(mTermuxActivity, androidx.appcompat.R.style.Theme_AppCompat_Dialog_Alert);
                 builder.setTitle(UUtils.getString(R.string.content_ssh_remove_device));
                 builder.setMessage(String.format(UUtils.getString(R.string.content_ssh_remove_device_dialog), bean.getAlias(), bean.getHost()));
 
@@ -417,8 +417,6 @@ public class BoomWindow {
                 builder.setNegativeButton(UUtils.getString(R.string.edit_cancel), null);
                 AlertDialog dialog = builder.create();
                 dialog.show();
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(android.graphics.Color.parseColor("#FF5252"));
-                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(android.graphics.Color.LTGRAY);
             }
             //编辑
             @Override
@@ -440,7 +438,7 @@ public class BoomWindow {
     //添加/编辑设备的对话框 (合并)
     private void showSSHDialog(BoomMinLAdapter.CloseLiftListener closeLiftListener, final SSHDeviceBean editBean, final int editPosition) {
         final boolean isEditMode = (editBean != null);
-        AlertDialog.Builder builder = new AlertDialog.Builder(mTermuxActivity, android.R.style.Theme_DeviceDefault_Dialog);
+        AlertDialog.Builder builder = new AlertDialog.Builder(mTermuxActivity, androidx.appcompat.R.style.Theme_AppCompat_Dialog_Alert);
         builder.setTitle(UUtils.getString(isEditMode ? R.string.content_ssh_edit_ssh_device : R.string.content_ssh_add_device));
 
         LinearLayout layout = new LinearLayout(mTermuxActivity);
@@ -665,8 +663,6 @@ public class BoomWindow {
         AlertDialog dialog = builder.create();
         dialog.show();
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(android.graphics.Color.WHITE);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(android.graphics.Color.LTGRAY);
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
             @Override

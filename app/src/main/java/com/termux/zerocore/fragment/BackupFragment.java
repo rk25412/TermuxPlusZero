@@ -1,6 +1,6 @@
 package com.termux.zerocore.fragment;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.os.Environment;

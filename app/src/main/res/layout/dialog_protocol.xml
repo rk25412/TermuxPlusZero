@@ -48,27 +48,14 @@
         android:layout_marginTop="12dp"
         android:layout_height="wrap_content">
         <TextView
-            android:layout_width="0dp"
-            android:layout_weight="1"
             android:id="@+id/ok"
-            android:layout_height="35dp"
-            android:background="@drawable/shape_r_3dp_553d_all"
-            android:gravity="center"
-            android:text="@string/同意"
-            android:textColor="@color/color_ffffff"
-            android:textSize="14sp" />
+            style="@style/DialogButton"
+            android:text="@string/同意" />
 
         <TextView
-            android:layout_width="0dp"
-            android:layout_weight="1"
             android:id="@+id/cancel"
-            android:layout_marginLeft="10dp"
-            android:layout_height="35dp"
-            android:background="@drawable/shape_r_3dp_553d_all"
-            android:gravity="center"
-            android:text="@string/不同意"
-            android:textColor="@color/color_ffffff"
-            android:textSize="14sp" />
+            style="@style/DialogButton"
+            android:text="@string/不同意" />
 
 
     </LinearLayout>

@@ -5,7 +5,7 @@ import static com.termux.zerocore.config.ztcommand.ZTSocketService.ZT_COMMAND_SE
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;

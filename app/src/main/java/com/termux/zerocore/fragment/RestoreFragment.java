@@ -1,6 +1,6 @@
 package com.termux.zerocore.fragment;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
@@ -217,7 +217,7 @@ public class RestoreFragment extends BaseFragment {
                             }
                         });
 
-                        ab.setNeutralButton(UUtils.getString(R.string.我在考虑考虑), new DialogInterface.OnClickListener() {
+                        ab.setNegativeButton(UUtils.getString(R.string.我在考虑考虑), new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
                                 ab.create().dismiss();

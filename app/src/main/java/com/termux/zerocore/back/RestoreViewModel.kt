@@ -94,6 +94,7 @@ class RestoreViewModel {
                     }
                     val mSwitchDialog = YesNoDialog(mContext!!)
                     mSwitchDialog.createEditDialog(UUtils.getString(R.string.system_create_container))
+                    mSwitchDialog.inputSystemName.hint = UUtils.getString(R.string.item_containers_name_hint)
                     mSwitchDialog.show()
                     mSwitchDialog.yesTv.setOnClickListener {
                         val text = mSwitchDialog.inputSystemName.text
