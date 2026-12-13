@@ -27,10 +27,7 @@ import com.termux.shared.termux.TermuxConstants
 import com.termux.shared.termux.TermuxConstants.TERMUX_APP
 import com.termux.shared.termux.settings.properties.TermuxAppSharedProperties
 import com.termux.zerocore.utils.FileIOUtils
-import com.zp.z_file.bean.DataBean
-import com.zp.z_file.ui.dialog.InstallModuleDialog
 import com.zp.z_file.ui.dialog.LoadingDialog
-import com.zp.z_file.ui.dialog.SwitchDialog
 import com.zp.z_file.util.InstallTarData
 import kotlinx.coroutines.*
 import java.io.File
@@ -40,7 +37,6 @@ import java.io.FileInputStream
 class TermuxFileReceiverActivity : ComponentActivity() {
     private val TAG = "TermuxFileReceiverActivity"
     private val start_fz: LinearLayout by lazy { findViewById(R.id.start_fz) }
-    private val install_module: LinearLayout by lazy { findViewById(R.id.install_module) }
     private val install_data: LinearLayout by lazy { findViewById(R.id.install_data) }
     private val msg_file: TextView by lazy { findViewById(R.id.msg_file) }
     private val msg_pro: TextView by lazy { findViewById(R.id.msg_pro) }
@@ -141,11 +137,6 @@ class TermuxFileReceiverActivity : ComponentActivity() {
                     install_data.visibility = View.GONE
                 }
 
-                if (FileIOUtils.isModuleFormat(mFile!!.name)) {
-                    install_module.visibility = View.VISIBLE
-                } else {
-                    install_module.visibility = View.GONE
-                }
                 install_data.setOnClickListener {
                     val loadingDialog = LoadingDialog(this)
                     loadingDialog.show()
@@ -157,20 +148,6 @@ class TermuxFileReceiverActivity : ComponentActivity() {
                             loadingDialog.dismiss()
                         }
                     }
-                }
-                install_module.setOnClickListener {
-                    val switchDialog = SwitchDialog(this)
-                    switchDialog.createSwitchDialog(UUtils.getString(R.string.termux_install_module_switch))
-                    switchDialog.ok?.setOnClickListener {
-                        switchDialog.dismiss()
-                        val installModuleDialog = InstallModuleDialog(this)
-                        installModuleDialog.show()
-                        installModuleDialog.setCancelable(false)
-                        val dataBean = DataBean()
-                        dataBean.mFile = mFile
-                        installModuleDialog.installModule(dataBean)
-                    }
-                    switchDialog.show()
                 }
                 LogUtils.d(TAG, "onCreate file Size: ${mFile?.length()}")
                 LogUtils.d(TAG, "onCreate file Path: ${mFile?.absolutePath}")

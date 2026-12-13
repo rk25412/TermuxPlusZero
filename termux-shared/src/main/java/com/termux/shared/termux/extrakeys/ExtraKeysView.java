@@ -26,7 +26,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.GridLayout;
 import android.widget.PopupWindow;
 
@@ -683,14 +682,4 @@ public final class ExtraKeysView extends GridLayout {
             m = Math.max(m, row.length);
         return m;
     }
-
-    //初始化颜色
-	// ZeroTermux add {@
-    public void setColorButton() {
-        for (int i = 0; i < getChildCount(); i++) {
-            Button childAt = (Button) getChildAt(i);
-            childAt.setTextColor(DEFAULT_BUTTON_TEXT_COLOR);
-        }
-    }
-	//@}
 }

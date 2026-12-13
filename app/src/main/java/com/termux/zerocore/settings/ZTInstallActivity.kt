@@ -28,7 +28,6 @@ class ZTInstallActivity : BaseTitleActivity(), View.OnClickListener {
         findViewById<CardView>(R.id.boot).setOnClickListener(this)
         findViewById<CardView>(R.id.styling).setOnClickListener(this)
         findViewById<CardView>(R.id.tasker).setOnClickListener(this)
-        findViewById<CardView>(R.id.x11).setOnClickListener(this)
         findViewById<CardView>(R.id.file).setOnClickListener(this)
         findViewById<CardView>(R.id.web).setOnClickListener(this)
         findViewById<CardView>(R.id.float_card_view).setOnClickListener(this)
@@ -68,14 +67,6 @@ class ZTInstallActivity : BaseTitleActivity(), View.OnClickListener {
                } catch (e: IOException) {
                    e.printStackTrace()
                    LogUtils.e(TAG, "installApk termux_tasker error! $e")
-               }
-           }
-           R.id.x11 -> {
-               try {
-                   installApk(getAssets().open("apk/termux_x11.ip"), "termux_x11")
-               } catch (e: IOException) {
-                   e.printStackTrace()
-                   LogUtils.e(TAG, "installApk termux_x11 error! $e")
                }
            }
            R.id.file -> {

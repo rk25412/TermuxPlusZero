@@ -10,10 +10,8 @@ import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.view.inputmethod.EditorInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.VideoView;
 
 import androidx.annotation.Nullable;
 import androidx.core.view.WindowInsetsCompat;
@@ -23,8 +21,6 @@ import com.termux.app.TermuxActivity;
 import com.termux.shared.logger.Logger;
 import com.termux.shared.view.ViewUtils;
 import com.termux.R;
-import com.termux.x11.MainActivity;
-import com.termux.zerocore.view.ZeroTermuxBackLayout;
 
 /**
  * The {@link TermuxActivity} relies on {@link android.view.WindowManager.LayoutParams#SOFT_INPUT_ADJUST_RESIZE)}
@@ -69,7 +65,7 @@ import com.termux.zerocore.view.ZeroTermuxBackLayout;
  */
  // ZeroTermux add {@
  //public class TermuxActivityRootView extends LinearLayout implements ViewTreeObserver.OnGlobalLayoutListener {
-public class TermuxActivityRootView extends ZeroTermuxBackLayout implements ViewTreeObserver.OnGlobalLayoutListener {
+public class TermuxActivityRootView extends RelativeLayout implements ViewTreeObserver.OnGlobalLayoutListener {
 // @}
     public TermuxActivity mActivity;
     public Integer marginBottom;
@@ -289,20 +285,6 @@ public class TermuxActivityRootView extends ZeroTermuxBackLayout implements View
         }
     }
     // ZeroTermux add {@
-    public View getBack_color() {
-        return this.getBackColor();
-    }
-
-    public ImageView getBack_img() {
-        return getBackImg();
-    }
-
-    public VideoView getBack_video() {
-        return getBackVideo();
-    }
-    public MainActivity getMainActivity() {
-        return super.getMainActivity();
-    }
 	// @}
 
 }

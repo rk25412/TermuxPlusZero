@@ -29,27 +29,20 @@ object ZtWorkstationSettingsHelper {
     private val booleanSettings = listOf(
         BoolSetting("isOpenDownloadFileServices", "ZT下载服务器", { it.isOpenDownloadFileServices }, { b, v -> b.isOpenDownloadFileServices = v }, "ZeroTermux"),
         BoolSetting("inputMethodTriggerClose", "输入法调起侧边栏关闭", { it.isInputMethodTriggerClose }, { b, v -> b.isInputMethodTriggerClose = v }, "ZeroTermux"),
-        BoolSetting("styleTriggerOff", "美化设置关闭菜单", { it.isStyleTriggerOff }, { b, v -> b.isStyleTriggerOff = v }, "ZeroTermux"),
         BoolSetting("isToolShow", "禁止工具箱显示", { it.isToolShow }, { b, v -> b.isToolShow = v }, "ZeroTermux"),
         BoolSetting("forceUseNumpad", "强制使用小键盘规则", { it.isForceUseNumpad }, { b, v -> b.isForceUseNumpad = v }, "ZeroTermux"),
         BoolSetting("isOutputLOG", "输出显示LOG", { it.isOutputLOG }, { b, v -> b.isOutputLOG = v }, "ZeroTermux"),
         BoolSetting("isResetVolume", "还原音量加减", { it.isResetVolume }, { b, v -> b.isResetVolume = v }, "ZeroTermux"),
         BoolSetting("isCloseFoldMenu", "折叠菜单", { it.isCloseFoldMenu }, { b, v -> b.isCloseFoldMenu = v }, "ZeroTermux"),
         BoolSetting("isEditorWordWrap", "文本编辑器自动换行", { it.isEditorWordWrap }, { b, v -> b.isEditorWordWrap = v }, "ZeroTermux"),
-        BoolSetting("isSnowflakeShow", "显示雪花", { it.isSnowflakeShow }, { b, v -> b.isSnowflakeShow = v }, "ZeroTermux"),
-        BoolSetting("isShowCommand", "显示/隐藏终端", { it.isShowCommand }, { b, v -> b.isShowCommand = v }, "ZeroTermux"),
-        BoolSetting("isInternalPassage", "内部/外部通道", { it.isInternalPassage }, { b, v -> b.isInternalPassage = v }, "ZeroTermux"),
-        BoolSetting("mIsBackMenuVisible", "显示左/右侧背景图片", { it.isBackMenuVisible }, { b, v -> b.setIsBackMenuVisible(v) }, "ZeroTermux"),
         BoolSetting("isCreateFolderForSdcardAndroid", "Android/data创建文件", { it.isCreateFolderForSdcardAndroid }, { b, v -> b.isCreateFolderForSdcardAndroid = v }, "ZeroTermux"),
-        BoolSetting("isJumpGuide", "跳过引导页面", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "ZeroTermux"),
-        BoolSetting("isWriterMenuBack", "写入菜单背景", { it.isWriterMenuBack }, { b, v -> b.isWriterMenuBack = v }, "ZeroTermux")
+        BoolSetting("isJumpGuide", "跳过引导页面", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "ZeroTermux")
     )
 
     private val settingPages = listOf(
         SettingPage("termux", "Termux 设置", "Termux 核心偏好设置（需在 App 内打开）"),
         SettingPage("zt", "ZeroTermux 设置", "本页可远程切换 ZeroTermux 开关"),
         SettingPage("left_menu", "左侧菜单设置", "菜单布局与样式（需在 App 内打开）"),
-        SettingPage("online_server", "在线服务器", "在线服务器配置（需在 App 内打开）"),
         SettingPage("install", "安装管理", "插件与安装项（需在 App 内打开）"),
         SettingPage("save_path", "存储路径", "TermuxPlusZero 存储路径（需在 App 内打开）")
     )

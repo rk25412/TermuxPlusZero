@@ -19,33 +19,19 @@ public class ZTUserBean {
     private boolean isZtWorkstationPhoneSmsEnabled = false;
     // 输入法调起侧边栏是否关闭
     private boolean inputMethodTriggerClose = false;
-    // 美化设置关闭菜单
-    private boolean styleTriggerOff = false;
     // 禁止工具箱显示
     private boolean isToolShow = false;
     // 强制使用此处小键盘设置规则模式
     private boolean forceUseNumpad = false;
     //是否输出显示LOG
     private boolean isOutputLOG = false;
-    //是否显示雪花
-    private boolean isSnowflakeShow = false;
     //是否还原音量加减
     private boolean isResetVolume = false;
-    //显示/隐藏终端
-    private boolean isShowCommand = false;
-    //内部/外部通道
-    private boolean isInternalPassage = false;
-    //在线服务器设定本地保存
-    private String mServerJsonString;
 
     // 是否折叠菜单
     private boolean isCloseFoldMenu;
     // 是否禁用主菜单配置文件
-    // 是否写入过菜单背景
-    private boolean isWriterMenuBack;
 
-    // 是否显示左/右侧背景图片
-    private boolean mIsBackMenuVisible;
     // 是否在内部存储/Android/data创建文件
     private boolean isCreateFolderForSdcardAndroid;
     // 是否跳过引导页面
@@ -88,52 +74,12 @@ public class ZTUserBean {
         isCreateFolderForSdcardAndroid = createFolderForSdcard;
     }
 
-    public boolean isBackMenuVisible() {
-        return mIsBackMenuVisible;
-    }
-
-    public void setIsBackMenuVisible(boolean isBackMenuVisible) {
-        this.mIsBackMenuVisible = isBackMenuVisible;
-    }
-
-    public boolean isWriterMenuBack() {
-        return isWriterMenuBack;
-    }
-
-    public void setWriterMenuBack(boolean writerMenuBack) {
-        isWriterMenuBack = writerMenuBack;
-    }
-
     public boolean isCloseFoldMenu() {
         return isCloseFoldMenu;
     }
 
     public void setCloseFoldMenu(boolean foldMenu) {
         isCloseFoldMenu = foldMenu;
-    }
-
-    public String getServerJsonString() {
-        return mServerJsonString;
-    }
-
-    public void setServerJsonString(String serverJsonString) {
-        this.mServerJsonString = serverJsonString;
-    }
-
-    public boolean isInternalPassage() {
-        return isInternalPassage;
-    }
-
-    public void setInternalPassage(boolean internalPassage) {
-        isInternalPassage = internalPassage;
-    }
-
-    public boolean isShowCommand() {
-        return isShowCommand;
-    }
-
-    public void setShowCommand(boolean showCommand) {
-        isShowCommand = showCommand;
     }
 
     public boolean isResetVolume() {
@@ -144,24 +90,6 @@ public class ZTUserBean {
         isResetVolume = resetVolume;
     }
 
-    public boolean isSnowflakeShow() {
-        return isSnowflakeShow;
-    }
-
-    public void setSnowflakeShow(boolean snowflakeShow) {
-        isSnowflakeShow = snowflakeShow;
-    }
-
-    public boolean isRainShow() {
-        return isRainShow;
-    }
-
-    public void setRainShow(boolean rainShow) {
-        isRainShow = rainShow;
-    }
-
-    //是否显示下雨
-    private boolean isRainShow = false;
 
 
     public boolean isOutputLOG() {
@@ -237,14 +165,6 @@ public class ZTUserBean {
 
     public void setInputMethodTriggerClose(boolean inputMethodTriggerClose) {
         this.inputMethodTriggerClose = inputMethodTriggerClose;
-    }
-
-    public boolean isStyleTriggerOff() {
-        return styleTriggerOff;
-    }
-
-    public void setStyleTriggerOff(boolean styleTriggerOff) {
-        this.styleTriggerOff = styleTriggerOff;
     }
 
     public boolean isToolShow() {

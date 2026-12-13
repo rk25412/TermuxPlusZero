@@ -13,15 +13,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
-import android.content.res.Configuration;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.drawable.BitmapDrawable;
 import android.hardware.usb.UsbManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.IBinder;
 import android.os.Message;
 import android.text.TextUtils;
@@ -48,7 +43,6 @@ import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.VideoView;
 
 import com.billy.android.swipe.SmartSwipe;
 import com.billy.android.swipe.SmartSwipeWrapper;
@@ -58,8 +52,6 @@ import com.billy.android.swipe.consumer.SlidingConsumer;
 import com.billy.android.swipe.listener.SimpleSwipeListener;
 import com.blockchain.ub.utils.httputils.BaseHttpUtils;
 import com.blockchain.ub.utils.httputils.HttpResponseListenerBase;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.xh_lib.utils.LogUtils;
 import com.example.xh_lib.utils.SaveData;
 import com.example.xh_lib.utils.UUtils;
@@ -102,25 +94,19 @@ import com.termux.shared.theme.NightMode;
 import com.termux.shared.view.ViewUtils;
 import com.termux.terminal.TerminalSession;
 import com.termux.terminal.TerminalSessionClient;
-import com.termux.view.TerminalRenderer;
 import com.termux.view.TerminalView;
 import com.termux.view.TerminalViewClient;
-import com.termux.x11.MainActivity;
 import com.termux.zerocore.activity.EditTextActivity;
-import com.termux.zerocore.background.FireworkView;
 import com.termux.zerocore.bean.EditPromptBean;
 import com.termux.zerocore.bean.ZDYDataBean;
 import com.termux.zerocore.bean.ZTUserBean;
 import com.termux.zerocore.broadcast.LocalReceiver;
-import com.termux.zerocore.code.CodeString;
 import com.termux.zerocore.config.ZTConstantConfig;
 import com.termux.zerocore.config.mainmenu.MainMenuConfig;
 import com.termux.zerocore.config.mainmenu.data.MainMenuCategoryData;
 import com.termux.zerocore.config.mainmenu.view.adapter.MainMenuAdapter;
 import com.termux.zerocore.dialog.YesNoDialog;
 import com.termux.zerocore.config.other.ZTGitHubVersion;
-import com.termux.zerocore.markdown.MarkDownAPI;
-import com.termux.zerocore.dialog.BeautifySettingDialog;
 import com.termux.zerocore.dialog.CommonCommandsDialog;
 import com.termux.zerocore.dialog.DownLoadDialogBoom;
 import com.termux.zerocore.dialog.KeyWordFunDialog;
@@ -136,17 +122,10 @@ import com.termux.zerocore.config.ztcommand.navigation.ZtForegroundActivityHolde
 import com.termux.zerocore.config.ztcommand.navigation.ZtNavigationHelper;
 import com.termux.zerocore.config.ztcommand.navigation.ZtNavigationHost;
 import com.termux.zerocore.url.FileUrl;
-import com.termux.zerocore.utils.BitmapUtils;
 import com.termux.zerocore.utils.FileHttpUtils;
 import com.termux.zerocore.utils.FileIOUtils;
-import com.termux.zerocore.utils.IsInstallCommand;
-import com.termux.zerocore.utils.PhoneUtils;
 import com.termux.zerocore.utils.SingletonCommunicationUtils;
-import com.termux.zerocore.beautify.ZtBeautifyUiEffects;
-import com.termux.zerocore.utils.SmsUtils;
 import com.termux.zerocore.utils.UUUtils;
-import com.termux.zerocore.utils.BackgroundBlurUtils;
-import com.termux.zerocore.utils.VideoUtils;
 import com.termux.zerocore.utils.WindowUtils;
 import com.termux.zerocore.view.BoomWindow;
 import com.zp.z_file.ui.ZFileListFragment;
@@ -172,7 +151,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import io.noties.markwon.Markwon;
 
 /**
  * A terminal emulator activity.
@@ -286,7 +264,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 	// ZeroTermux modify {@
 	//  private float mTerminalToolbarDefaultHeight;
     private int mTerminalToolbarDefaultHeight;
-    public boolean mInternalPassage;
 	// @}
 
 
@@ -1045,83 +1022,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         mExtraKeysView = extraKeysView;
     }
  // ZeroTermux add {@
-    /**
-     * 将 SaveData 中的 font_color 应用到终端文字与底部 ExtraKeys。
-     * initColorConfig 可能在 ExtraKeysView 创建之前执行，需在 reload 后再调用一次。
-     */
-    public void applySavedFontColorToUi() {
-        String font_color = SaveData.INSTANCE.getStringOther("font_color");
-        if (font_color == null || font_color.isEmpty() || font_color.equals("def")) {
-            return;
-        }
-        try {
-            int color = Integer.parseInt(font_color);
-            TerminalRenderer.COLOR_TEXT = color;
-            ExtraKeysView.DEFAULT_BUTTON_TEXT_COLOR = color;
-            if (mTerminalView != null) {
-                mTerminalView.invalidate();
-            }
-            if (mExtraKeysView != null) {
-                mExtraKeysView.setButtonTextColor(color);
-                mExtraKeysView.setColorButton();
-                mExtraKeysView.invalidate();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    /** 将 SaveData 中的 back_color / change_text 应用到终端背景遮罩。 */
-    public void applySavedBackColorToUi() {
-        String stored = SaveData.INSTANCE.getStringOther("back_color");
-        if (stored == null || stored.isEmpty() || stored.equals("def")) {
-            return;
-        }
-        try {
-            applyBackOverlayColor(Integer.parseInt(stored));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    /** 立即应用遮罩色（含透明度），手动美化与 AI 共用。 */
-    public void applyBackOverlayColor(int color) {
-        if (back_color == null) {
-            return;
-        }
-        back_color.setBackgroundColor(color);
-        applyBackOverlayAlpha();
-        ensureBackOverlayVisible();
-    }
-
-    private void applyBackOverlayAlpha() {
-        if (back_color == null) {
-            return;
-        }
-        String changeText = SaveData.INSTANCE.getStringOther("change_text");
-        float alpha = 1f;
-        if (changeText != null && !changeText.isEmpty() && !changeText.equals("def")) {
-            try {
-                alpha = Integer.parseInt(changeText) / 100f;
-            } catch (Exception ignored) { }
-        }
-        back_color.setAlpha(alpha);
-    }
-
-    private void ensureBackOverlayVisible() {
-        if (back_color == null) {
-            return;
-        }
-        ZTUserBean bean = UserSetManage.Companion.get().getZTUserBean();
-        if (!bean.isShowCommand()) {
-            return;
-        }
-        if (mInternalPassage && !MainActivity.isConnected()) {
-            back_color.setVisibility(View.INVISIBLE);
-            return;
-        }
-        back_color.setVisibility(View.VISIBLE);
-    }
     // @}
     // ZeroTermux add {@
     public SlidingConsumer getDrawer() {
@@ -1219,12 +1119,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         unregisterReceiver(mTermuxActivityBroadcastReceiver);
     }
 
-	// ZeroTermux modify {@
-    //    private void fixTermuxActivityBroadcastReceiverIntent(Intent intent) {
-    //    if (intent == null) return;
-	private boolean fixTermuxActivityBroadcastReceiverIntent(Intent intent) {
-        if (intent == null) return false;
-	//@}
+    private void fixTermuxActivityBroadcastReceiverIntent(Intent intent) {
+        if (intent == null) return;
+
         String extraReloadStyle = intent.getStringExtra(TERMUX_ACTIVITY.EXTRA_RELOAD_STYLE);
         if ("storage".equals(extraReloadStyle)) {
             intent.removeExtra(TERMUX_ACTIVITY.EXTRA_RELOAD_STYLE);
@@ -1232,12 +1129,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
 		// ZeroTermux add {@
         resBroadcastReceiever(extraReloadStyle);
-
-        if ("readsms".equals(extraReloadStyle) || "contactperson".equals(extraReloadStyle)) {
-            return true;
-        }
-
-        return false;
 		// @}
     }
 
@@ -1260,10 +1151,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
             if (mIsVisible) {
 				// ZeroTermux modify {@
-				//fixTermuxActivityBroadcastReceiverIntent(intent);
-                if (fixTermuxActivityBroadcastReceiverIntent(intent)) {
-                    return;
-                }
+                fixTermuxActivityBroadcastReceiverIntent(intent);
 				//@}
 
                 switch (intent.getAction()) {
@@ -1292,9 +1180,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             if (mExtraKeysView != null) {
                 mExtraKeysView.setButtonTextAllCaps(mProperties.shouldExtraKeysTextBeAllCaps());
                 mExtraKeysView.reload(mTermuxTerminalExtraKeys.getExtraKeysInfo(), mTerminalToolbarDefaultHeight);
-                 // ZeroTermux add {@
-                applySavedFontColorToUi();
-                // @}
             }
 
             // Update NightMode.APP_NIGHT_MODE
@@ -1344,21 +1229,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private ScrollView scrollView_main;
     private LinearLayout file_layout;
     private CardView main_card;
-    private CardView data_card;
-    private ImageView open_image_data;
-    private CardView data_info_card;
-    private TextView data_info_content;
     /** IP 卡片常显。 */
     private View ip_card;
     private TextView version;
     private TextView ip_status;
     private TextView zt_new;
-    public FrameLayout xue_fragment;
-    public FireworkView firework_view;
-    private View back_color;
-    private ImageView back_img;
-    private VideoView back_video;
-    private MainActivity mMainActivity;
     private FrameLayout frame_file;
     private RelativeLayout session_rl;
     private RecyclerView mMainMenuList;
@@ -1382,19 +1257,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         frame_file = findViewById(R.id.frame_file);
         session_rl = findViewById(R.id.session_rl);
         version = findViewById(R.id.version);
-        xue_fragment = findViewById(R.id.xue_fragment);
-        firework_view = findViewById(R.id.firework_view);
         ip_status = findViewById(R.id.ip_status);
-        data_card = findViewById(R.id.data_card);
         zt_new = findViewById(R.id.zt_new);
-        open_image_data = findViewById(R.id.open_image_data);
-        data_info_card = findViewById(R.id.data_info_card);
-        data_info_content = findViewById(R.id.data_info_content);
         mKeyBordButton = findViewById(R.id.key_bord_button);
-        back_color = mTermuxActivityRootView.getBack_color();
-        back_img = mTermuxActivityRootView.getBack_img();
-        back_video = mTermuxActivityRootView.getBack_video();
-        mMainActivity = mTermuxActivityRootView.getMainActivity();
         mKeyBordButton.setOnClickListener(v -> {
             showKeyBord();
         });
@@ -1427,7 +1292,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
         main_card.setOnClickListener(openSettings);
 
-        initDataMsgInfo();
+        FileIOUtils.INSTANCE.createWebConfig();
         version.setText(UUtils2.INSTANCE.getVersionName(UUtils.getContext()));
     }
 
@@ -1458,29 +1323,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         imm.toggleSoftInput(InputMethodManager.SHOW_IMPLICIT, 0);
         getDrawer().smoothClose();
     }
-    // 读取数据包信息
-    public void initDataMsgInfo() {
-        String dataMessageFileString = FileIOUtils.INSTANCE.getDataMessageFileString();
-        if (TextUtils.isEmpty(dataMessageFileString)) {
-            LogUtils.e(TAG, "initDataMsgInfo is null.");
-            data_card.setVisibility(View.GONE);
-            data_info_card.setVisibility(View.GONE);
-            return;
-        }
-        data_card.setVisibility(View.VISIBLE);
-        data_card.setOnClickListener(v -> {
-            if (data_info_card.getVisibility() == View.GONE) {
-                data_info_card.setVisibility(View.VISIBLE);
-                open_image_data.setRotation(180);
-            } else {
-                data_info_card.setVisibility(View.GONE);
-                open_image_data.setRotation(0);
-            }
-        });
-        Markwon.Builder builder = Markwon.builder(this);
-        builder.usePlugin(MarkDownAPI.create(this)).build().setMarkdown(data_info_content, dataMessageFileString);
-    }
-
     /**
      * 刷新状态
      */
@@ -1492,116 +1334,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 com.zp.z_file.util.LogUtils.e(TAG, "setOneClickListener Drawer is close." );
             }
         });
-        if (mInternalPassage) {
-            ZTUserBean ztUserBeanShow = UserSetManage.Companion.get().getZTUserBean();
-            Log.i(TAG, "initStatuexxxxxxxx ztUserBeanShow.isShowCommand(): " + ztUserBeanShow.isShowCommand());
-            mTerminalView.setVisibility(ztUserBeanShow.isShowCommand() ? View.VISIBLE : View.INVISIBLE);
-            back_color.setVisibility(ztUserBeanShow.isShowCommand() ? View.VISIBLE : View.INVISIBLE);
-
-            mHandler.sendEmptyMessageDelayed(0, 1000);
-        }
     }
-
-    // ZeroTermux modify {@
-    //private void setExtraKeysViewVisible(boolean visible) {
-    public void setExtraKeysViewVisible(boolean visible) {
-        // @}
-        if (getExtraKeysView() != null && getTerminalToolbarViewPager() != null) {
-            getExtraKeysView().setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
-            getTerminalToolbarViewPager().setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
-        }
-    }
-
-    private void setImageBackground(File file) {
-        LogUtils.e(TAG, "setImageBackground: " + file.getAbsolutePath() + " ,back_img: " + back_img);
-        back_video.setVisibility(View.GONE);
-        back_img.setVisibility(View.VISIBLE);
-        Glide.with(TermuxActivity.this).load(file).diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true).into(back_img);
-        String blurEnabled = SaveData.INSTANCE.getStringOther("blur_enabled");
-        if (blurEnabled != null && blurEnabled.equals("true")) {
-            String blurRadius = SaveData.INSTANCE.getStringOther("blur_radius");
-            int radius = 10;
-            if (!(blurRadius == null || blurRadius.isEmpty() || blurRadius.equals("def"))) {
-                try { radius = Integer.parseInt(blurRadius); } catch (Exception e) { }
-            }
-            BackgroundBlurUtils.applyBlur(back_img, radius);
-        }
-    }
-
-    public void x11KeyboardGone() {
-        if (MainActivity.isConnected()) {
-            mMainActivity.setTerminalToolbarViewVisible(false);
-        } else {
-            UUtils.showMsg(getString(R.string.x11_not_connect));
-        }
-    }
-    public void x11KeyboardVisible() {
-        if (MainActivity.isConnected()) {
-            mMainActivity.setTerminalToolbarViewVisible(true);
-        } else {
-            UUtils.showMsg(getString(R.string.x11_not_connect));
-        }
-    }
-    public void showTermuxView() {
-        ZTUserBean ztUserBeanShow = UserSetManage.Companion.get().getZTUserBean();
-        ztUserBeanShow.setShowCommand(true);
-        if (MainActivity.isConnected()) {
-            mTerminalView.setVisibility(View.VISIBLE);
-            setExtraKeysViewVisible(true);
-            if (mMainActivity != null) {
-                mMainActivity.setTerminalToolbarViewVisible(false);
-            }
-            initColorConfig();
-            back_color.setVisibility(View.VISIBLE);
-        } else {
-            if (mTerminalView.getVisibility() == View.INVISIBLE) {
-                mTerminalView.setVisibility(View.VISIBLE);
-                UUtils.showMsg(getString(R.string.x11_msg_error));
-            } else {
-                UUtils.showMsg(getString(R.string.x11_not_connect));
-            }
-        }
-        UserSetManage.Companion.get().setZTUserBean(ztUserBeanShow);
-        if (mInternalPassage) {
-            scheduleApplyX11SystemInsets();
-        }
-    }
-    public void hideTermuxView() {
-        ZTUserBean ztUserBeanHide = UserSetManage.Companion.get().getZTUserBean();
-        ztUserBeanHide.setShowCommand(false);
-        if (MainActivity.isConnected()) {
-            mTerminalView.setVisibility(View.INVISIBLE);
-            setExtraKeysViewVisible(false);
-            if (mMainActivity != null) {
-                mMainActivity.setTerminalToolbarViewVisible(true);
-            }
-            back_color.setVisibility(View.GONE);
-            back_img.setVisibility(View.GONE);
-            back_video.setVisibility(View.GONE);
-        } else {
-            if (mTerminalView.getVisibility() == View.INVISIBLE) {
-                mTerminalView.setVisibility(View.VISIBLE);
-                UUtils.showMsg(getString(R.string.x11_msg_error));
-            } else {
-                UUtils.showMsg(getString(R.string.x11_not_connect));
-            }
-        }
-
-        UserSetManage.Companion.get().setZTUserBean(ztUserBeanHide);
-        if (mInternalPassage) {
-            scheduleApplyX11SystemInsets();
-        }
-    }
-
 
     @Override
     protected void onPause() {
         super.onPause();
-        VideoUtils.getInstance().pause();
         getDrawer().smoothClose();
-        if(mInternalPassage && mMainActivity != null) {
-            mMainActivity.onPause();
-        }
     }
 
     private SwitchDialog switchDialogShow(String title, String msg) {
@@ -1676,106 +1414,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 
-    //判断短消息是否正在读取
-    private boolean isPhoneRun = false;
-
     private void resBroadcastReceiever(String msg) {
         Logger.logDebug(LOG_TAG, "resBroadcastReceiever start:" + msg);
         if (msg == null) {
             return;
         }
 
-        if (msg.equals("readsms")) {
-            boolean vim = IsInstallCommand.INSTANCE.isInstall(this, "vim", CodeString.INSTANCE.getRunsmsInstallSh());
-            if (vim) {
-
-                XXPermissions.with(this)
-                    .permission(Permission.READ_SMS)
-                    .request(new OnPermissionCallback() {
-
-                        @Override
-                        public void onGranted(List<String> permissions, boolean all) {
-                            if (all) {
-                                // UUtils.showMsg("获取录音和日历权限成功");
-                                String smsInPhone = SmsUtils.getSmsInPhone();
-                                UUtils.setFileString(new File(FileUrl.INSTANCE.getSmsUrlFile()), smsInPhone);
-                                UUtils.sleepSetRunMm(() -> SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("cd ~ && cd ~ && vim sms.txt \n"), 100);
-
-                            } else {
-                                // UUtils.showMsg(("获取部分权限成功，但部分权限未正常授予"));
-                                com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                            }
-                        }
-
-                        @Override
-                        public void onDenied(List<String> permissions, boolean never) {
-                            if (never) {
-                                com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                                // 如果是被永久拒绝就跳转到应用权限系统设置页面
-                                XXPermissions.startPermissionActivity(TermuxActivity.this, permissions);
-                            } else {
-                                com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                            }
-                        }
-                    });
-            }
-        }
-
-        //联系人
-        if (msg.equals("contactperson")) {
-            if (!isPhoneRun) {
-                synchronized (TermuxActivity.class) {
-                    isPhoneRun = true;
-                    boolean vim = IsInstallCommand.INSTANCE.isInstall(this, "vim", CodeString.INSTANCE.getRunsmsInstallSh());
-                    if (vim) {
-                        XXPermissions.with(this)
-                            .permission(Permission.READ_CONTACTS)
-                            .request(new OnPermissionCallback() {
-                                @Override
-                                public void onGranted(List<String> permissions, boolean all) {
-                                    if (all) {
-                                        LoadingDialog loadingDialog = new LoadingDialog(TermuxActivity.this);
-                                        loadingDialog.show();
-                                        new Thread(() -> {
-                                            String allContacts = PhoneUtils.getAllContacts(UUtils.getContext());
-                                            UUtils.setFileString(new File(FileUrl.INSTANCE.getPhoneUrlFile()), allContacts);
-                                            UUtils.sleepSetRunMm(() -> TermuxActivity.this.runOnUiThread(new Runnable() {
-                                                @Override
-                                                public void run() {
-                                                    isPhoneRun = false;
-                                                    loadingDialog.dismiss();
-                                                    com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("cd ~ && cd ~ && vim phone.txt \n");
-                                                }
-                                            }), 100);
-                                        }).start();
-
-                                    } else {
-                                        isPhoneRun = false;
-                                        // UUtils.showMsg(("获取部分权限成功，但部分权限未正常授予"));
-                                        com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                                    }
-                                }
-
-                                @Override
-                                public void onDenied(List<String> permissions, boolean never) {
-                                    isPhoneRun = false;
-                                    if (never) {
-                                        com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                                        // 如果是被永久拒绝就跳转到应用权限系统设置页面
-                                        XXPermissions.startPermissionActivity(TermuxActivity.this, permissions);
-                                    } else {
-                                        com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.无权限读取) + "! \n");
-                                    }
-                                }
-                            });
-                    } else {
-                        isPhoneRun = false;
-                    }
-                }
-            } else {
-                com.termux.zerocore.utils.SingletonCommunicationUtils.getInstance().getmSingletonCommunicationListener().sendTextToTerminal("echo " + UUtils.getString(R.string.请等待) + "! \n");
-            }
-        }
         if (msg.equals("left")) {
             getDrawer().smoothLeftOpen();
         }
@@ -1939,44 +1583,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
     private void initMenu() {
         initListMenu(MainMenuConfig.createMenu(this));
-        ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
-        UUtils.runOnThread(() -> {
-            //写入菜单背景
-            if (!ztUserBean.isWriterMenuBack()) {
-                ztUserBean.setWriterMenuBack(true);
-                UserSetManage.Companion.get().setZTUserBean(ztUserBean);
-                UUtils.writerFile("back/left.png", FileIOUtils.INSTANCE.getLeftMenuBackFile());
-                UUtils.writerFile("back/right.png", FileIOUtils.INSTANCE.getRightMenuBackFile());
-                UUtils.writerFile("back/info.txt", FileIOUtils.INSTANCE.getInfoMenuBackFile());
-            }
-            showMenuBack();
-        });
+        mLayoutMenuAll.setBackgroundColor(getColor(R.color.color_2b2b2b));
+        mIncludeRightMenu.setBackgroundColor(getColor(R.color.color_2b2b2b));
     }
 
-    private void showMenuBack() {
-        if (UserSetManage.Companion.get().getZTUserBean().isBackMenuVisible()) {
-            UUtils.runOnUIThread(() -> {
-                // 设置左边菜单背景
-                Bitmap leftBitMap = BitmapUtils.getBitmap(FileIOUtils.INSTANCE.getLeftMenuBackFile());
-                if (leftBitMap == null) {
-                    mLayoutMenuAll.setBackgroundColor(getColor(R.color.color_2b2b2b));
-                } else {
-                    mLayoutMenuAll.setBackground(new BitmapDrawable(leftBitMap));
-                }
-                // 设置右边菜单背景
-                Bitmap rightBitMap = BitmapUtils.getBitmap(FileIOUtils.INSTANCE.getRightMenuBackFile());
-                if (rightBitMap == null) {
-                    mIncludeRightMenu.setBackgroundColor(getColor(R.color.color_2b2b2b));
-                } else {
-                    mIncludeRightMenu.setBackground(new BitmapDrawable(rightBitMap));
-                }
-
-            });
-        } else {
-            mLayoutMenuAll.setBackgroundColor(getColor(R.color.color_2b2b2b));
-            mIncludeRightMenu.setBackgroundColor(getColor(R.color.color_2b2b2b));
-        }
-    }
     /**
      * OTG 设备广播  暂时无法使用
      */
@@ -2003,12 +1613,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         }
         ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
         if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            if (!ztUserBean.isResetVolume() || MainActivity.isConnected()) {
+            if (!ztUserBean.isResetVolume()) {
                 toggleRightDrawer();
                 return true;
             }
         } else if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-            if (!ztUserBean.isResetVolume() || MainActivity.isConnected()) {
+            if (!ztUserBean.isResetVolume()) {
                 if (getDrawer().isOpened()) {
                     getDrawer().smoothClose();
                 } else {
@@ -2085,87 +1695,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         mMainMenuList.setLayoutManager(new LinearLayoutManager(getApplicationContext()));
         mMainMenuList.setAdapter(mMainMenuAdapter);
     }
-    // 美化设置
-    public void beautifySettings() {
-        if (UserSetManage.Companion.get().getZTUserBean().isStyleTriggerOff()) {
-            getDrawer().smoothClose();
-            com.zp.z_file.util.LogUtils.e(TAG, "onClick beautify Drawer is Close.");
-        }
-        BeautifySettingDialog mBeautifySettingDialog = new BeautifySettingDialog(this);
-        mBeautifySettingDialog.setBackColorChange(new BeautifySettingDialog.BackColorChange() {
-            @Override
-            public void onColorChange(int color) {
-                applyBackOverlayColor(color);
-            }
-        });
-
-        mBeautifySettingDialog.setOnChangeImageFile(mFile -> setImageBackground(mFile));
-
-        mBeautifySettingDialog.setOnChangeTextView(alpha -> {
-            Logger.logDebug(LOG_TAG, "back_ap_alpha:" + alpha);
-            if (back_color != null) {
-                back_color.setAlpha(alpha / 100f);
-                ensureBackOverlayVisible();
-            }
-        });
-        mBeautifySettingDialog.setOnBlurChangeListener(radius -> {
-            BackgroundBlurUtils.applyBlur(back_img, radius);
-        });
-
-        mBeautifySettingDialog.setOnTextShadowChangeListener(strength -> {
-            TerminalRenderer.TEXT_SHADOW_PROGRESS = strength;
-            mTerminalView.invalidate();
-        });
-
-        mBeautifySettingDialog.setOnMenuBackListener(() -> {
-            showMenuBack();
-        });
-        mBeautifySettingDialog.setFontColorChange(new BeautifySettingDialog.FontColorChange() {
-            @Override
-            public void onColorChange(int color) {
-                TerminalRenderer.COLOR_TEXT = color;
-                ExtraKeysView.DEFAULT_BUTTON_TEXT_COLOR = color;
-                mTerminalView.invalidate();
-                if (mExtraKeysView != null) {
-                    mExtraKeysView.setButtonTextColor(color);
-                    mExtraKeysView.setColorButton();
-                    mExtraKeysView.invalidate();
-                }
-            }
-        });
-        applySavedBackColorToUi();
-        mBeautifySettingDialog.show();
-        mBeautifySettingDialog.setCancelable(true);
-    }
 
     // ZeroTermux add {@
     private static final String TAG = "TermuxActivity";
     private OTGManager mOTGManager;
-    private Handler mHandler = new Handler() {
-        @SuppressLint("HandlerLeak")
-        @Override
-        public void handleMessage(@NonNull Message msg) {
-            super.handleMessage(msg);
-            if (!MainActivity.isConnected()) {
-                mTerminalView.setVisibility(View.VISIBLE);
-                ZTUserBean ztUserBeanShow = UserSetManage.Companion.get().getZTUserBean();
-                ztUserBeanShow.setShowCommand(true);
-                UserSetManage.Companion.get().setZTUserBean(ztUserBeanShow);
-            } else {
-                ZTUserBean ztUserBeanShow = UserSetManage.Companion.get().getZTUserBean();
-                if (!ztUserBeanShow.isShowCommand()) {
-                    mTerminalView.setVisibility(View.INVISIBLE);
-                    back_color.setVisibility(View.GONE);
-                    back_img.setVisibility(View.GONE);
-                    back_video.setVisibility(View.GONE);
-                    setExtraKeysViewVisible(false);
-                    if (mMainActivity != null) {
-                        mMainActivity.setTerminalToolbarViewVisible(true);
-                    }
-                }
-            }
-        }
-    };
     private BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -2193,38 +1726,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                     getDrawer().close();
                     getDrawer().smoothRightOpen();
                     break;
-                case ZTKeyConstants.ZT_COMMAND_X11_COMMAND_SHOW:
-                case ZTKeyConstants.ZT_COMMAND_X11_COMMAND_SHOW_1:
-                    showTermuxView();
-                    break;
-                case ZTKeyConstants.ZT_COMMAND_X11_COMMAND_HIDE:
-                case ZTKeyConstants.ZT_COMMAND_X11_COMMAND_HIDE_1:
-                    hideTermuxView();
-                    break;
-                case ZTKeyConstants.ZT_COMMAND_X11_KEYBOARD_SHOW:
-                case ZTKeyConstants.ZT_COMMAND_X11_KEYBOARD_SHOW_1:
-                    x11KeyboardVisible();
-                    break;
-                case ZTKeyConstants.ZT_COMMAND_X11_KEYBOARD_HIDE:
-                case ZTKeyConstants.ZT_COMMAND_X11_KEYBOARD_HIDE_1:
-                    x11KeyboardGone();
-                    break;
-                case ZTKeyConstants.ZT_COMMAND_BACKGROUND_IMAGE:
-                case ZTKeyConstants.ZT_COMMAND_BACKGROUND_IMAGE_1:
-                    setImageBackground(new File(FileUrl.INSTANCE.getMainConfigImg() + "/back.jpg"));
-                    break;
-                case ZtBeautifyUiEffects.RELOAD_BEAUTIFY_MESSAGE:
-                    initColorConfig();
-                    if (mTerminalView != null) {
-                        mTerminalView.invalidate();
-                    }
-                    break;
             }
         }
     };
 
     private void initZeroTermux() {
-        mInternalPassage = UserSetManage.Companion.get().getZTUserBean().isInternalPassage();
         initSmartSwipe();
         mOTGManager = new OTGManager();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -2234,16 +1740,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         TermuxUtils.sendTermuxOpenedBroadcast(this);
         //createFiles();
         initZeroView();
-        initColorConfig();
         initStatue();
         initListener();
         initStatusBarHeight();
         initMenu();
-        if(mInternalPassage && mMainActivity != null) {
-            mMainActivity.init();
-            regMainViewKeyDown();
-            scheduleApplyX11SystemInsets();
-        }
         try {
             startService(new Intent(this, ZTSocketService.class));
         } catch (Exception e) {
@@ -2257,15 +1757,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         SingletonCommunicationUtils.getInstance().setSingletonCommunicationListener(this);
     }
 	// ZeroTermux add {@
-    private void scheduleApplyX11SystemInsets() {
-        if (!mInternalPassage || mTermuxActivityRootView == null) {
-            return;
-        }
-        Runnable apply = () -> mTermuxActivityRootView.applyX11SystemInsets(TermuxActivity.this);
-        mTermuxActivityRootView.post(apply);
-        mTermuxActivityRootView.postDelayed(apply, 200);
-    }
-
     private void initStatusBarHeight() {
         int statusBarHeight = UUtils.getStatusBarHeight(this);
         int navigationBarHeight = UUtils.getNavigationBarHeight(this);
@@ -2372,134 +1863,13 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         mCommonCommandsDialog.setCancelable(true);
         mCommonCommandsDialog.setFindKey(findKey);
     }
-    // ZeroTermux add {@
-    private void regMainViewKeyDown() {
-        if (mMainActivity != null) {
-            mMainActivity.setMainActivityOnKeyDown((keyCode, keyEvent) -> {
-                Log.i(TAG, "handleKey keyCode termux: " + keyCode);
-                ZTUserBean bean = UserSetManage.Companion.get().getZTUserBean();
-                if (bean.isResetVolume()) {
-                    return false;
-                }
-                Log.i(TAG, "handleKey keyCode getDrawer().isOpened(): " + getDrawer().isOpened());
-                if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-                    toggleRightDrawer();
-                } else if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-                    if (!bean.isResetVolume()) {
-                        if (getDrawer().isOpened()) {
-                            getDrawer().smoothClose();
-                        } else {
-                            getDrawer().smoothLeftOpen();
-                        }
-                    }
-                } else if (keyCode == KeyEvent.FLAG_KEEP_TOUCH_MODE) {
-                    finish();
-                }
-                return true;
-            });
-            if (mInternalPassage) {
-                mMainActivity.setSettingsClick(() -> startActivity(new Intent(TermuxActivity.this, ZtSettingsActivity.class)));
-            }
-        }
-    }
-    // @}
-    public void setVideoBack(File file) {
-        VideoUtils.getInstance().setVideoView(back_video);
-        VideoUtils.getInstance().start(file);
-        back_video.setVisibility(View.VISIBLE);
-        back_img.setVisibility(View.GONE);
-        LogUtils.d(TAG, "BackVideo set file is :" + file.getAbsolutePath());
-    }
-
-    public void clear() {
-        clearBeautifyStyle();
-    }
-
-    /** 与菜单「清空美化」相同：重置字体/遮罩/背景图/视频（SaveData 须已由 FileIOUtils.clearStyle 清除）。 */
-    public void clearBeautifyStyle() {
-        VideoUtils.getInstance().onDestroy();
-        back_video.setVisibility(View.GONE);
-        back_img.setVisibility(View.GONE);
-        back_color.setVisibility(View.GONE);
-        TerminalRenderer.COLOR_TEXT = Color.parseColor("#ffffff");
-        TerminalRenderer.TEXT_SHADOW_PROGRESS = 0;
-        ExtraKeysView.DEFAULT_BUTTON_TEXT_COLOR = Color.parseColor("#ffffff");
-        BackgroundBlurUtils.removeBlur(back_img);
-        if (mTerminalView != null) {
-            mTerminalView.invalidate();
-        }
-        if (mExtraKeysView != null) {
-            int white = Color.parseColor("#ffffff");
-            mExtraKeysView.setButtonTextColor(white);
-            mExtraKeysView.setColorButton();
-            mExtraKeysView.invalidate();
-        }
-    }
-
-    public void initColorConfig() {
-        Log.i(TAG, "initStatuexxxxxxxx initColorConfig....: ");
-
-        applySavedFontColorToUi();
-        applySavedBackColorToUi();
-
-        String blurEnabled = SaveData.INSTANCE.getStringOther("blur_enabled");
-        String blurRadius = SaveData.INSTANCE.getStringOther("blur_radius");
-        if (blurEnabled != null && blurEnabled.equals("true")) {
-            int radius = 10;
-            if (!(blurRadius == null || blurRadius.isEmpty() || blurRadius.equals("def"))) {
-                try { radius = Integer.parseInt(blurRadius); } catch (Exception e) { }
-            }
-            BackgroundBlurUtils.applyBlur(back_img, radius);
-        } else {
-            BackgroundBlurUtils.removeBlur(back_img);
-        }
-
-        String textShadowEnabled = SaveData.INSTANCE.getStringOther("text_shadow_enabled");
-        String textShadowStrength = SaveData.INSTANCE.getStringOther("text_shadow_strength");
-        if (textShadowEnabled != null && textShadowEnabled.equals("false")) {
-            TerminalRenderer.TEXT_SHADOW_PROGRESS = 0;
-        } else if (textShadowStrength != null && !textShadowStrength.isEmpty() && !textShadowStrength.equals("def")) {
-            try { TerminalRenderer.TEXT_SHADOW_PROGRESS = Integer.parseInt(textShadowStrength); } catch (Exception e) { }
-        }
-
-        if (FileIOUtils.INSTANCE.isPathVideo()) {
-            //有视频
-            String pathVideo = FileIOUtils.INSTANCE.getPathVideo();
-            if (!TextUtils.isEmpty(pathVideo)) {
-                File file = new File(pathVideo);
-                if (file.exists()) {
-                    VideoUtils.getInstance().setVideoView(back_video);
-                    VideoUtils.getInstance().start(file);
-                    back_video.setVisibility(View.VISIBLE);
-                    back_img.setVisibility(View.GONE);
-                }
-            }
-        } else {
-            //没有视频
-            File file = new File(FileUrl.INSTANCE.getMainConfigImg() + "/back.jpg");
-            if (file.exists()) {
-                Glide.with(TermuxActivity.this).load(file).diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true).into(back_img);
-                back_video.setVisibility(View.GONE);
-                back_img.setVisibility(View.VISIBLE);
-            }
-        }
-		// @}
-    }
-
-    // @}
 
     private void onResumeInit() {
         //初始化ZeroTermux 引擎
         Logger.logVerbose(LOG_TAG, "onResume");
         // ZeroTermux add {@
         ZtForegroundActivityHolder.set(this);
-        VideoUtils.getInstance().onResume();
         initUserData();
-        if (mInternalPassage && mMainActivity != null) {
-            mMainActivity.onResume();
-        }
-        scheduleApplyX11SystemInsets();
-        ZtBeautifyUiEffects.syncBeautifyUiFromBean(this);
         // @}
         IntentFilter filter = new IntentFilter();
         filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
@@ -2551,33 +1921,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             adapter.release();
         }
         mMainMenuAdapter = null;
-        VideoUtils.getInstance().onDestroy();
-        if (mInternalPassage && mMainActivity != null) {
-            mMainActivity.onDestroy(this);
-        }
-        MarkDownAPI.create(this).release();
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (mInternalPassage && mMainActivity != null) {
-            mMainActivity.onWindowFocusChanged(hasFocus);
-        }
-        if (hasFocus && mInternalPassage) {
-            scheduleApplyX11SystemInsets();
-        }
-    }
-
-
-    @Override
-    public void onConfigurationChanged(@NonNull Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-        if (mInternalPassage && mMainActivity != null) {
-            mMainActivity.onConfigurationChanged(newConfig);
-        }
-        scheduleApplyX11SystemInsets();
-    }
 
     private void onActivityResultZtInit(int requestCode, int resultCode, @Nullable Intent data) {
         //导入SSH密钥
