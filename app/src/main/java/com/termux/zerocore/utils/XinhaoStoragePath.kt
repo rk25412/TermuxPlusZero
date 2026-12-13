@@ -1,7 +1,13 @@
 package com.termux.zerocore.utils
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Environment
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import androidx.core.content.ContextCompat
 import com.example.xh_lib.utils.UUtils
 import com.termux.R
 import com.termux.zerocore.ftp.utils.UserSetManage
@@ -13,12 +19,13 @@ import java.io.File
  * 统一管理 ZeroTermux 内部存储路径。
  *
  * 根据用户选择的存储模式返回对应目录：
- * - 内部存储：/storage/emulated/0/xinhao/...
- * - Android/data：/Android/data/com.termux/files/xinhao/...
+ * - 内部存储：/storage/emulated/0/TermuxPlusZero/...
+ * - Android/data：/Android/data/com.termux/files/TermuxPlusZero/...
  */
 object XinhaoStoragePath {
 
     private const val CONFIG_DIR_NAME = "config"
+    private const val PHONE_STORAGE_LINK = "PhoneStorage"
     private const val LOG_DIR_NAME = "ZeroTermuxLog"
 
     @JvmStatic
@@ -26,14 +33,14 @@ object XinhaoStoragePath {
         return UserSetManage.get().getZTUserBean().isCreateFolderForSdcardAndroid
     }
 
-    /** 当前模式下的 xinhao 根目录（File）。 */
+    /** 当前模式下的 TermuxPlusZero 根目录（File）。 */
     @JvmStatic
     @JvmOverloads
     fun getRoot(context: Context = UUtils.getContext()): File {
         return getChild(context, FileUrl.MAIN_XINHAO_PATH)
     }
 
-    /** 根据相对路径（如 /xinhao/data）解析为当前模式下的绝对路径。 */
+    /** 根据相对路径（如 /TermuxPlusZero/data）解析为当前模式下的绝对路径。 */
     @JvmStatic
     fun getChild(context: Context, relativePath: String): File {
         val baseDir = if (isAndroidDataMode()) {
@@ -112,7 +119,7 @@ object XinhaoStoragePath {
 
     /**
      * 菜单 zip 备份目录 & 安装时 zip 选择来源。
-     * 仅跟随当前「设置存储路径」：/sdcard/xinhao/menu 或 Android/data/.../xinhao/menu。
+     * 仅跟随当前「设置存储路径」：/sdcard/TermuxPlusZero/menu 或 Android/data/.../TermuxPlusZero/menu。
      * 两种存储路径下的 menu 互不影响，不会互相同步。
      */
     @JvmStatic @JvmOverloads
@@ -204,7 +211,7 @@ object XinhaoStoragePath {
         )
     }
 
-    /** Android/data 模式下需要创建的子目录（相对 /xinhao）。 */
+    /** Android/data 模式下需要创建的子目录（相对 /TermuxPlusZero）。 */
     @JvmStatic
     fun getAndroidDataSubfolderPaths(): List<String> {
         return listOf(
@@ -228,6 +235,27 @@ object XinhaoStoragePath {
         )
     }
 
+    /**
+     * Adds [PHONE_STORAGE_LINK] to the files directory, which is the root of the file manager.
+     * The name has no spaces because the file manager library does not quote link paths.
+     */
+    @JvmStatic
+    fun ensurePhoneStorageLink(context: Context) {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!granted) return
+        try {
+            Os.symlink(
+                Environment.getExternalStorageDirectory().absolutePath,
+                File(context.filesDir, PHONE_STORAGE_LINK).absolutePath
+            )
+        } catch (e: ErrnoException) {
+            if (e.errno != OsConstants.EEXIST) {
+                android.util.Log.w("XinhaoStoragePath", "Could not create phone storage link", e)
+            }
+        }
+    }
+
     @JvmStatic
     fun ensureExists(file: File): Boolean {
         return file.exists() || file.mkdirs()
@@ -249,13 +277,13 @@ object XinhaoStoragePath {
         }
     }
 
-    /** Termux 终端内相对路径：./storage/shared/xinhao 或 android 变体。 */
+    /** Termux 终端内相对路径：./storage/shared/TermuxPlusZero 或 android 变体。 */
     @JvmStatic
     fun getTerminalSharedBase(): String {
         return if (isAndroidDataMode()) {
-            "./storage/shared/Android/data/com.termux/files/xinhao"
+            "./storage/shared/Android/data/com.termux/files${FileUrl.MAIN_XINHAO_PATH}"
         } else {
-            "./storage/shared/xinhao"
+            "./storage/shared${FileUrl.MAIN_XINHAO_PATH}"
         }
     }
 
@@ -272,9 +300,9 @@ object XinhaoStoragePath {
     fun getTerminalWindowsAbsoluteDir(): String {
         val sharedBase = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/storage/shared"
         val xinhaoBase = if (isAndroidDataMode()) {
-            "$sharedBase/Android/data/com.termux/files/xinhao"
+            "$sharedBase/Android/data/com.termux/files${FileUrl.MAIN_XINHAO_PATH}"
         } else {
-            "$sharedBase/xinhao"
+            "$sharedBase${FileUrl.MAIN_XINHAO_PATH}"
         }
         return "$xinhaoBase/windows"
     }

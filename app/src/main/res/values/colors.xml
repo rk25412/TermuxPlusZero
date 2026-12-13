@@ -6,16 +6,12 @@
     <color name="color_226A8759">#226A8759</color>
     <color name="color_B87733">#B87733</color>
     <color name="color_CCB87733">#CCB87733</color>
-    <color name="color_A9B7C6">#A9B7C6</color>
     <color name="color_3d3d4f">#3d3d4f</color>
     <color name="color_161823">#161823</color>
     <color name="color_55161823">#55161823</color>
     <color name="color_aa161823">#dd161823</color>
     <color name="color_312520">#312520</color>
     <color name="color_2b2b2b">#2b2b2b</color>
-    <color name="color_ai_panel_bg">#EE2B2B2B</color>
-    <color name="color_ai_agent_selection_bg">#FFFFFF</color>
-    <color name="color_ai_agent_selection_fg">#000000</color>
     <color name="color_A02b2b2b">#A02b2b2b</color>
     <color name="color_10202f">#10202f</color>
     <color name="color_5510202f">#5510202f</color>
@@ -28,7 +24,6 @@
     <color name="color_55000000">#55000000</color>
     <color name="color_553E3E3E">#553E3E3E</color>
     <color name="color_1B3650">#1B3650</color>
-    <color name="color_331B3650">#331B3650</color>
     <color name="color_8CFF5A">#8CFF5A</color>
     <color name="color_48baf3">#48baf3</color>
     <color name="color_5548baf3">#5548baf3</color>
@@ -58,8 +53,6 @@
    <!--ZeroTermux add deepseek {@-->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="ai_agent_running_banner_bg">#F9A825</color>
-    <color name="main">#FFF4f5f4</color>
     <color name="main_tx">#FFFFFFFF</color>
     <color name="white_100">#11FFFFFF</color>
     <!--@ }-->

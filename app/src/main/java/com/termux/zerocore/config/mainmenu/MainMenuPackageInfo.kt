@@ -24,9 +24,6 @@ data class MainMenuPackageInfo(
         const val ID_NETWORK = "__network_update__"
         const val ID_INSTALL = "__install__"
         const val ID_PROGRAM = "program_config"
-        /** AI 菜单包目录前缀（ai_created、ai_created_1 …）。 */
-        const val ID_AI_CREATED = "ai_created"
-        const val ID_AI_CREATED_PREFIX = "ai_created"
         /** 使用现有 XML 菜单，不覆盖文件。 */
         const val ID_DEFAULT_XML = "default_xml"
     }

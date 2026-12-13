@@ -28,7 +28,7 @@ class MyUsedSoftLinksDataClickConfig: BaseMenuClickConfig() {
     override fun onClick(view: View?, context: Context?) {
         val yesNoDialog = YesNoDialog(mContext!!)
         yesNoDialog.createEditDialog(UUtils.getString(R.string.my_commonly_used_soft_links_path))
-        yesNoDialog.inputSystemName.setHint("/xinhao/data/")
+        yesNoDialog.inputSystemName.setHint("/TermuxPlusZero/data/")
         yesNoDialog.yesTv.setOnClickListener {
             val toString = yesNoDialog.inputSystemName.text.toString()
             val file1 = File(FileIOUtils.getXinhaoLinkPath(UUtils.getContext()))
@@ -39,7 +39,7 @@ class MyUsedSoftLinksDataClickConfig: BaseMenuClickConfig() {
             if (TextUtils.isEmpty(toString)) {
                 FileIOUtils.setupFileSymlinks(
                     com.termux.zerocore.utils.XinhaoStoragePath.getDataDir(UUtils.getContext()).absolutePath,
-                    "${FileIOUtils.getXinhaoLinkPath(UUtils.getContext())}/xinhao_data")
+                    "${FileIOUtils.getXinhaoLinkPath(UUtils.getContext())}/TermuxPlusZero_data")
                 UUtils.showMsg(UUtils.getString(R.string.成功))
             } else {
                 val file = if (toString.startsWith(FileUrl.MAIN_XINHAO_PATH)) {

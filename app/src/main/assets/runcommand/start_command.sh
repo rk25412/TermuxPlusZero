@@ -18,10 +18,10 @@
 #
 #开机启动命令脚本
 #版本 1.0 ,所有的启动脚本命令可加入此sh中
-echo "开机脚本已运行(~/.xinhao_history/start_command.sh)"
+echo "开机脚本已运行(~/.TermuxPlusZero_history/start_command.sh)"
 #--------------------------------------------
 #历史命令启动sh
 #cd ~ > /dev/null&
-#chmod 777 .xinhao_history/history.sh > /dev/null &
-#./.xinhao_history/history.sh > /dev/null &
+#chmod 777 .TermuxPlusZero_history/history.sh > /dev/null &
+#./.TermuxPlusZero_history/history.sh > /dev/null &
 #--------------------------------------------

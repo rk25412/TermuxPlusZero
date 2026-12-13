@@ -34,12 +34,6 @@
                android:layout_width="match_parent"
                android:id="@+id/frame_file"
                android:layout_height="match_parent"/>
-           <include
-               android:id="@+id/ai_agent_panel_host"
-               layout="@layout/view_ai_agent_panel"
-               android:layout_width="match_parent"
-               android:layout_height="match_parent"
-               android:visibility="gone" />
            <RelativeLayout
                android:layout_width="match_parent"
                android:visibility="invisible"
@@ -113,14 +107,6 @@
                    android:layout_height="wrap_content"
                    android:layout_weight="1"
                    android:text="@string/select_session" />
-               <Button
-                   android:id="@+id/deepseek"
-                   style="?android:attr/buttonBarButtonStyle"
-                   android:layout_width="match_parent"
-                   android:textColor="@color/color_ffffff"
-                   android:layout_height="wrap_content"
-                   android:layout_weight="1"
-                   android:text="AI" />
            </LinearLayout>
 
        </androidx.cardview.widget.CardView>

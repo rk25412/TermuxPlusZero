@@ -315,7 +315,6 @@ dependencies {
     implementation files('libs/commons-net-3.8.0.jar')
     implementation files('libs/ftplet-api-1.1.1.jar')
     implementation files('libs/ftpserver-core-1.1.1-edited.jar')
-    implementation files('libs/jlan-5.jar')
     implementation files('libs/log4j-1.2.17.jar')
     implementation files('libs/mina-core-2.0.16.jar')
     implementation files('libs/slf4j-api-1.7.21.jar')

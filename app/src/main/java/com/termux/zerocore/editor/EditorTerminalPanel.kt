@@ -20,7 +20,6 @@ import com.termux.terminal.TerminalColors
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TextStyle
 import com.termux.view.TerminalView
-import com.termux.zerocore.ai.agent.ZtTerminalAiSnapshot
 import java.io.File
 import java.io.FileInputStream
 import java.util.Properties
@@ -150,7 +149,7 @@ class EditorTerminalPanel(
     /**
      * 绑定终端会话供 AI 使用：不强制展开终端面板，且同一目录只 cd 一次。
      */
-    fun ensureSessionForAi(workingDirectory: File? = null) {
+    fun ensureSession(workingDirectory: File? = null) {
         ensureServiceBound()
         attachCurrentSession()
         workingDirectory?.let { ensureCd(it) }
@@ -161,7 +160,7 @@ class EditorTerminalPanel(
             setVisible(true, workingDirectory)
             return
         }
-        ensureSessionForAi(workingDirectory)
+        ensureSession(workingDirectory)
     }
 
     fun getRecentTerminalText(): String {
@@ -174,55 +173,6 @@ class EditorTerminalPanel(
             Logger.logStackTraceWithMessage(LOG_TAG, "getRecentTerminalText failed", e)
             ""
         }
-    }
-
-    fun captureAiSnapshot(maxChars: Int): String {
-        val session = terminalView.currentSession
-        if (session == null) {
-            return "(terminal session not attached)"
-        }
-        val visible = terminalView.getVisibleTerminalText().trim()
-        val full = try {
-            terminalView.getText555()?.trim().orEmpty()
-        } catch (e: Exception) {
-            visible
-        }
-        return ZtTerminalAiSnapshot.format(visible, full, maxChars)
-    }
-
-    fun sendTextToTerminal(text: String) {
-        attachCurrentSession()
-        val session = terminalView.currentSession
-        if (session != null) {
-            session.write(text)
-            terminalView.onScreenUpdated()
-            return
-        }
-        terminalView.sendTextToTerminal(text)
-        terminalView.onScreenUpdated()
-    }
-
-    fun sendTerminalKey(key: String) {
-        if (terminalView.currentSession == null) {
-            attachCurrentSession()
-        }
-        val keys = terminalExtraKeys ?: return
-        when (key.lowercase()) {
-            "enter" -> keys.dispatchKey("ENTER")
-            "tab" -> keys.dispatchKey("TAB")
-            "escape" -> keys.dispatchKey("ESC")
-            "backspace" -> keys.dispatchKey("BKSP")
-            "up" -> keys.dispatchKey("UP")
-            "down" -> keys.dispatchKey("DOWN")
-            "left" -> keys.dispatchKey("LEFT")
-            "right" -> keys.dispatchKey("RIGHT")
-            "ctrl_c" -> terminalView.sendTextToTerminalCtrl("c", true)
-            "ctrl_d" -> terminalView.sendTextToTerminalCtrl("d", true)
-            "ctrl_l" -> terminalView.sendTextToTerminalCtrl("l", true)
-            "ctrl_z" -> terminalView.sendTextToTerminalCtrl("z", true)
-            else -> throw IllegalArgumentException("unsupported key: $key")
-        }
-        terminalView.onScreenUpdated()
     }
 
     fun writeToSession(command: String) {

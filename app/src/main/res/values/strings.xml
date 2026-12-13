@@ -330,18 +330,18 @@ error</string>
     <string name="需要在您的手机">
        Need your internal storage permissions!\n
         The following directory needs to be created on your phone:\n
-        [Internal storage/xinhao/data/] backup package \n
-        [Internal Storage/xinhao/apk/] Temporary APK \n
-        [Internal storage/xinhao/windows/]qemu directory \n
-        [Internal storage/xinhao/command/] command directory \n
-        [Internal storage/xinhao/font/] font directory \n
-        [Internal storage/xinhao/iso/] Mirror directory \n
-        [Internal storage/xinhao/mysql/] MySQL temporary files \n
-        [Internal storage/xinhao/online_system/] offline termux package \n
-        [Internal storage/xinhao/qemu/]qemu directory \n
-        [Internal storage/xinhao/server/]server directory \n
-        [Internal storage/xinhao/share/] share directory \n
-        [Internal storage/xinhao/web_config/] web temporary directory \n
+        [Internal storage/TermuxPlusZero/data/] backup package \n
+        [Internal Storage/TermuxPlusZero/apk/] Temporary APK \n
+        [Internal storage/TermuxPlusZero/windows/]qemu directory \n
+        [Internal storage/TermuxPlusZero/command/] command directory \n
+        [Internal storage/TermuxPlusZero/font/] font directory \n
+        [Internal storage/TermuxPlusZero/iso/] Mirror directory \n
+        [Internal storage/TermuxPlusZero/mysql/] MySQL temporary files \n
+        [Internal storage/TermuxPlusZero/online_system/] offline termux package \n
+        [Internal storage/TermuxPlusZero/qemu/]qemu directory \n
+        [Internal storage/TermuxPlusZero/server/]server directory \n
+        [Internal storage/TermuxPlusZero/share/] share directory \n
+        [Internal storage/TermuxPlusZero/web_config/] web temporary directory \n
 
     </string>
     <string name="版本">Version</string>
@@ -359,7 +359,7 @@ error</string>
     <string name="正在载入中">Loading, please wait。</string>
     <string name="字体选择">Font selection</string>
     <string name="您一切选择的字体来源于互联网">All the fonts you choose come from the Internet</string>
-    <string name="没有在内部存储">No font files were found in [internal storage/xinhao/font]</string>
+    <string name="没有在内部存储">No font files were found in [internal storage/TermuxPlusZero/font]</string>
     <string name="Utermux默认字体">ZeroTermux Default font</string>
     <string name="Utermux中文字体">ZeroTermux English Fonts</string>
     <string name="创建文件错误">Error creating file</string>
@@ -462,8 +462,8 @@ error</string>
     <string name="不同意">disagree</string>
     <string name="同意">agree</string>
     <string name="请认真阅读许可协议">Please read the license agreement and the division of responsibilities carefully</string>
-    <string name="无法创建">Unable to create the (internal storage/xinhao/data) folder, please create it manually!</string>
-    <string name="无法创建1">Unable to create (internal storage/xinhao/apk) folder, please create it manually!</string>
+    <string name="无法创建">Unable to create the (internal storage/TermuxPlusZero/data) folder, please create it manually!</string>
+    <string name="无法创建1">Unable to create (internal storage/TermuxPlusZero/apk) folder, please create it manually!</string>
     <string name="已开始打印APP实时delog">Started to print APP real-time log</string>
     <string name="暂未开放下载">Not yet available for download</string>
     <string name="雪花关">Snow Off</string>
@@ -548,13 +548,13 @@ error</string>
        "It may affect performance, or cannot enter the system!!\n
         It may affect performance, or can't enter the system!\n
         If it is slow, please delete it\n
-        -drive file=fat:rw:/home/storage/shared/xinhao/share\n
-        Place the interactive files with the virtual machine under the [internal storage/xinhao/share] directory\n
+        -drive file=fat:rw:/home/storage/shared/TermuxPlusZero/share\n
+        Place the interactive files with the virtual machine under the [internal storage/TermuxPlusZero/share] directory\n
         To copy new files, you must restart the virtual machine to see the files!!\n
         To copy new files, you must restart the virtual machine to see the files!!\n
         Tip: If you need to share files (virtual machine interactive files), it has been added by default\n
         Please add before -vnc:\n
-        -drive file=fat:rw:/sdcard/xinhao/share\n
+        -drive file=fat:rw:/sdcard/TermuxPlusZero/share\n
         Command, long press to copy the command"
     </string>
     <string name="正在疏通所需要的环境">Is dredging the required environment</string>
@@ -607,7 +607,7 @@ Reset successfully</string>
 
 
     <string name="可能检测到OTG设备">The OTG device may be detected, but the reading fails, please unplug the device and try again, or give permission to read OTG!</string>
-    <string name="检测到OTG设备">The OTG device is detected, and the OTG mapping directory will be created\n~/home/xinhaoLink/</string>
+    <string name="检测到OTG设备">The OTG device is detected, and the OTG mapping directory will be created\n~/home/TermuxPlusZeroLink/</string>
     <string name="下次提示">Remind later</string>
     <string name="如果下次想继续使用OTG设备">Next time prompt</string>
     <string name="OTG设备异常">
@@ -641,7 +641,6 @@ Reset successfully</string>
     <string name="获取线上">Get online</string>
     <string name="线上脚本">Online script</string>
     <string name="本地脚本">Local script</string>
-    <string name="请双击命令窗口试试">ZeroTermux\nDouble-click the command window to open the shortcut bar\nDouble-click the far left (volume + button)\nRight (volume-button) to open the menu/session bar\nTwo-finger click to open the toolbox\nThe right menu opens the built-in file browser device</string>
     <string name="Zero论坛">Forum</string>
     <string name="ZeroTermux论坛">ZeroTermux bbs</string>
 
@@ -660,7 +659,6 @@ Reset successfully</string>
     <string name="背景颜色透明度">Back Color transparency</string>
     <string name="背景颜色半透明">Font Color transparency up pic</string>
     <string name="背景图片">Back PIC</string>
-    <string name="显示背景字体">Show Back Font</string>
     <string name="重置">Reset</string>
     <string name="如果看到该页面">If you see this page, press the back key to exit</string>
     <string name="nju">NJU</string>
@@ -770,7 +768,7 @@ Reset successfully</string>
 
     <string name="storage_error">The "~/storage" directory is lost during the operation, please manually create termux-setup-storage or reopen "Container Management" to let the program create it automatically</string>
 
-    <string name="backup_success">The backup is complete, and the backup file is in ->internal storage/xinhao/data/|directory</string>
+    <string name="backup_success">The backup is complete, and the backup file is in ->internal storage/TermuxPlusZero/data/|directory</string>
 
     <string name="backup_msg_dialog">To start backing up the current container, the system needs to create a new session to perform the backup operation, click OK to continue</string>
     <string name="delete_restore_data">delete</string>
@@ -790,10 +788,10 @@ Reset successfully</string>
     <string name="system_create_container_fail">System creation failed! Please try again</string>
     <string name="system_restore_success">The system recovery is complete, please switch the system, switch your system</string>
     <string name="unrecognized_compression_format">unrecognized packet!</string>
-    <string name="create_xinhao_path_fail">Failed to create ~/xinhaoLink folder, please create it manually!</string>
+    <string name="create_xinhao_path_fail">Failed to create ~/TermuxPlusZeroLink folder, please create it manually!</string>
     <string name="commonly_used_soft_links">Shortcuts</string>
-    <string name="create_soft_links">The following shortcuts will be created:\nInternal storage WeChat, QQ, download directory\nInternal links: ~/xinhaoLink, due to Android 11+ restrictions /internal storage/Android/data/ directory access will not be created /internal storage/Android/data / Table of contents,But the program will still force the creation of</string>
-    <string name="create_soft_links_fail">Creation failed, please try again or manually create ~/xinhaoLink</string>
+    <string name="create_soft_links">The following shortcuts will be created:\nInternal storage WeChat, QQ, download directory\nInternal links: ~/TermuxPlusZeroLink, due to Android 11+ restrictions /internal storage/Android/data/ directory access will not be created /internal storage/Android/data / Table of contents,But the program will still force the creation of</string>
+    <string name="create_soft_links_fail">Creation failed, please try again or manually create ~/TermuxPlusZeroLink</string>
     <string name="my_commonly_used_soft_links">My Shortcuts</string>
     <string name="my_commonly_used_soft_links_path">Enter the directory to link</string>
     <string name="my_commonly_used_soft_links_repeat"> entered directory does not exist!</string>
@@ -806,7 +804,7 @@ Reset successfully</string>
     <string name="install_module">Modules</string>
     <string name="install_module_download">Install Module(DownLoad Module)</string>
     <string name="install_module_message">Note: It cannot be uninstalled after installation, and it only takes effect for the current container (if the path has been put into the module package but it is not displayed, please check the SD card permission)</string>
-    <string name="install_empty">sdcard/xinhao/module,no data</string>
+    <string name="install_empty">sdcard/TermuxPlusZero/module,no data</string>
     <string name="install_message">Console:\nStart installing modules</string>
     <string name="delete_module_data">remove this modpack</string>
     <string name="data_module_name">module name:</string>
@@ -1007,15 +1005,9 @@ Reset successfully</string>
     <string name="http_folder">folder</string>
     <string name="http_file">file</string>
     <string name="no_http_msg">It seems that there is no connection to the network? Please manually open the local IP: 19956 in the browser</string>
-    <string name="buffer_size_key">buffer_size</string>
-    <string name="auto_shell_key">auto_shell</string>
-    <string name="startup_command_key">startup_command</string>
     <string name="open_ttyd_http">NetworkTerminal(ttyd)</string>
     <string name="open_file_http">NetworkFiles</string>
 
-    <string name="adb_command">Enter pairing code</string>
-    <string name="adb_tool">Enter port number</string>
-    <string name="input_content_cannot_be_empty">input content cannot be empty</string>
 
 
     <string name="notification_channel_foreground_service">Reception</string>
@@ -1056,7 +1048,6 @@ Reset successfully</string>
     <string name="remote_connection">ADB Remote</string>
     <string name="adb_title_msg">Connecting...Do not click \'Start\' more than once!</string>
 
-    <string name="developer_activity">Please enter in DEBUG mode</string>
 
     <string name="common_functions">Common</string>
     <string name="menu_create_project">Projects</string>
@@ -1104,7 +1095,7 @@ Reset successfully</string>
     <string name="bottom_keyboard_settings">Set keyboard rules</string>
     <string name="bottom_keyboard_settings_note">Enter personalized keyboard rules to improve input efficiency</string>
     <string name="log_output">Output LOG to memory card</string>
-    <string name="log_output_note">Writes logs under xinhao/ZeroTermuxLog/\n• ZeroTermux.log — general\n• timer_diag.log — timer schedule/fire/skip (for missed runs)\nAlso ~/.timerdir/log/timer_diag.log\nMay affect performance; enable only when debugging.</string>
+    <string name="log_output_note">Writes logs under TermuxPlusZero/ZeroTermuxLog/\n• ZeroTermux.log — general\n• timer_diag.log — timer schedule/fire/skip (for missed runs)\nAlso ~/.timerdir/log/timer_diag.log\nMay affect performance; enable only when debugging.</string>
     <string name="zt_about">About ZeroTermux</string>
     <string name="zt_about_zerotermux">ZeroTermux GITHUB</string>
     <string name="zt_about_zerotermux_note">Jump to ZeroTermux GITHUB page</string>
@@ -1130,12 +1121,6 @@ Reset successfully</string>
     <string name="zt_nav_page_menu_settings">Menu settings</string>
     <string name="zt_nav_page_zt_developer_options">Developer options</string>
     <string name="zt_nav_page_menu_update_source">Menu update source</string>
-    <string name="zt_nav_page_ai_settings">AI settings</string>
-    <string name="zt_nav_page_agent_ai_settings">Agent AI settings</string>
-    <string name="zt_nav_page_agent_skills">Skills</string>
-    <string name="zt_nav_page_deepseek_settings">DeepSeek settings</string>
-    <string name="zt_nav_page_deepseek_key">DeepSeek Key</string>
-    <string name="zt_nav_page_llm_settings">Custom LLM settings</string>
     <string name="zt_nav_page_termux_settings">Termux native settings</string>
     <string name="zt_nav_page_zt_about">About ZeroTermux</string>
     <string name="zt_nav_page_zt_install">Install Termux packages</string>
@@ -1143,7 +1128,6 @@ Reset successfully</string>
     <string name="zt_nav_page_timer">Scheduled tasks</string>
     <string name="zt_nav_page_container_settings">Container settings</string>
     <string name="zt_nav_page_workstation_settings">ZT workstation</string>
-    <string name="zt_nav_page_developer">Developer options</string>
     <string name="zt_nav_page_save_path">Boot wizard (create folder)</string>
     <string name="zt_nav_page_backup">Backup &amp; restore</string>
     <string name="zt_nav_page_font">Font settings</string>
@@ -1154,25 +1138,7 @@ Reset successfully</string>
     <string name="zt_nav_page_help">Help</string>
     <string name="zt_nav_page_zt_command_socket">ZT command debug</string>
     <string name="zt_nav_page_editor">Text editor</string>
-    <string name="zt_agent_ai_locale_reply_prompt">IMPORTANT: Always reply in the same language as the user. Tool JSON is for status only—summarize results in the user\'s language; do not copy UI strings verbatim when the user speaks English.</string>
 
-    <string name="zt_ai_agent_panel_title">Enable new agent panel</string>
-    <string name="zt_ai_agent_panel_summary">Wake the right panel as an AI agent; can read/control the terminal and send commands</string>
-    <string name="zt_ai_agent_panel_title_bar">AI Agent</string>
-    <string name="zt_ai_agent_running_banner">AI agent is running…</string>
-    <string name="zt_ai_agent_tool_rounds_progress">Tool rounds %1$d/%2$d</string>
-    <string name="zt_ai_agent_stop">Stop</string>
-    <string name="zt_ai_agent_stopped">(Stopped)</string>
-    <string name="zt_ai_agent_panel_hint">Chat with AI here…</string>
-    <string name="zt_ai_agent_panel_send">Send</string>
-    <string name="zt_ai_agent_panel_context_label">From terminal selection:</string>
-    <string name="zt_ai_agent_panel_empty">Welcome to the ZeroTermux Agent\n
-        Note: You need to configure an API key.\n
-        You can say: "Install Ubuntu for me"\n"Fix the error in the current terminal"\n
-        You can also say: "Change the font color to red"\n"Change the background to white"\n"Switch to another container"\n</string>
-    <string name="zt_ai_agent_not_configured">Configure API Key and model first in ZeroTermux Settings → Agent AI.</string>
-    <string name="zt_ai_agent_thinking">Thinking…</string>
-    <string name="zt_ai_agent_panel_open_menu">Open right menu</string>
     <string name="zt_moe_remove">MOE is no longer maintained by the author, and unpredictable errors may occur in ZeroTermux.</string>
 
     <string-array name="options_resolution_keys">
@@ -1437,46 +1403,6 @@ Known Issue: Rapid consecutive back operations may cause black screen in Interna
     <string name="zt_command_image_backgroup">The input background image path is invalid</string>
     <string name="no_permission">No permission</string>
 
-    <string name="deepseek_zs">You are a ZeroTermux assistant, helping users of ZeroTermux and Termux answer basic Linux knowledge. It is best to use one line for all commands; if there are multiple lines, try to concatenate them into one line using &amp;&amp;.</string>
-    <string name="deepseek_zs_command">Current session text:</string>
-    <string name="deepseek_input_key_error_info">Possible issues:\n\nReturned 401, DeepSeek Key is not set or an incorrect key was entered.</string>
-    <string name="deepseek_input_key_error_info_1">Possible issues:\n\nRequest header error, the entered API KEY may contain special characters (Chinese punctuation). Please recheck the API KEY.</string>
-    <string name="deepseek_input_key_error_start_info">Error message:\n</string>
-    <string name="deepseek_empty">No current session. Please tap the top-right corner to create a new session.</string>
-    <string name="deepseek_send_command">Send to Terminal</string>
-    <string name="deepseek_settings_seepseek">Configure DeepSeek</string>
-    <string name="deepseek_settings_seepseek_summary">Configure DeepSeek-related options, e.g., key.</string>
-    <string name="deepseek_settings_recognition">Input Code Recognition Keywords</string>
-    <string name="deepseek_settings_recognition_edit">Enter code recognition keywords here; they will be saved automatically.</string>
-    <string name="deepseek_settings_recognition_edit_summary">Enter code recognition keywords here; they will be saved automatically.</string>
-    <string name="deepseek_settings_recognition_edit_info">Note!! After setting, please refresh the session in the right sidebar (tap the back button in the top-left corner of the right sidebar and re-enter the session).\n
-Enter code recognition parameters separated by commas. These will appear as blue text in the DeepSeek session and can be tapped directly for terminal execution instead of long-pressing to copy. Tap here to restore defaults.</string>
-    <string name="deepseek_settings_recognition_edit_keyword">Tap here to restore defaults</string>
-    <string name="deepseek_settings_recognition_error_toast">Failed to format command. Please reconfigure the "Code Recognition Keywords".</string>
-    <string name="deepseek_settings_url">Enter DeepSeek API URL</string>
-    <string name="deepseek_settings_url_edit">Enter the official key here; it will be saved automatically.</string>
-    <string name="deepseek_settings_url_edit_summary">Enter the official key here; it will be saved automatically.</string>
-    <string name="deepseek_settings_url_edit_info">Currently defaults to the DeepSeek API interface. Do not modify this unless you are certain, as changes may make the interface inaccessible.</string>
-    <string name="deepseek_settings_key">Enter DeepSeek Key</string>
-    <string name="deepseek_settings_key_edit">Enter the official key here; it will be saved automatically.</string>
-    <string name="deepseek_settings_key_edit_summary">Enter the official key here; it will be saved automatically.</string>
-    <string name="deepseek_settings_key_edit_info">Please enter the DeepSeek key obtained from the official website here. If unsure how to obtain the key, tap: How to Obtain the Key.</string>
-    <string name="deepseek_settings_key_edit_info_keyword">How to Obtain the Key</string>
-    <string name="deepseek_settings_send_command">Directly execute blue commands on tap</string>
-    <string name="deepseek_settings_send_command_summary">After tapping a blue-highlighted command, execute it directly in the terminal instead of displaying it in the terminal.</string>
-    <string name="deepseek_settings_send_close">Close sidebar after sending to terminal</string>
-    <string name="deepseek_settings_send_close_summary">When long-pressing a session to show the menu, selecting "Send to Terminal" will close the right sidebar.</string>
-    <string name="deepseek_settings_ai_see">Let AI see your terminal</string>
-    <string name="deepseek_settings_ai_see_summary">No need to input terminal errors in the session; simply say: terminal error. AI will automatically read your terminal content (AI can only read up to the last 600 characters recorded).</string>
-    <string name="deepseek_settings_ai_session_name">Edit Session Name</string>
-    <string name="deepseek_settings_ai_get_deepseek_key">Obtain DeepSeek Key</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1">To obtain DeepSeek, first open the DeepSeek official website: Tap here to open, then follow the steps below.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_keyword">Tap here to open</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_1_url">https://platform.deepseek.com/</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_2">After logging in, tap API Keys in the left sidebar.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_3">Then tap "Create API keys".</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_4">Enter any name you like.</string>
-    <string name="deepseek_settings_ai_get_deepseek_key_5">Copy the key here and paste it into the DeepSeek settings input field in ZT.</string>
 
     <string name="zt_ssh_improt_fail">Import failed: alias missing</string>
     <string name="zt_ssh_improt_fail_error">Import failed</string>
@@ -1549,13 +1475,12 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="menu_package_install_empty">No zip menu packages in %1$s\n(Installed menus are extracted to app internal menu)</string>
     <string name="menu_package_default_label">Default menu</string>
     <string name="menu_package_program_label">Program menu</string>
-    <string name="menu_package_ai_created_label">AI Created</string>
     <string name="menu_package_network_label">Network menu</string>
     <string name="menu_package_local_label">Local menu</string>
     <string name="menu_settings_title">Menu</string>
     <string name="menu_settings_summary">Fold menu and left-menu options</string>
     <string name="zt_developer_options_title">Developer options</string>
-    <string name="zt_developer_options_summary">Download service, workstation, AI debug, and logging</string>
+    <string name="zt_developer_options_summary">Download service, workstation, and logging</string>
     <string name="left_menu_settings_title">Left Menu</string>
     <string name="left_menu_settings_summary">Update sources for the left menu</string>
     <string name="menu_update_source_settings_title">Menu update source</string>
@@ -1578,164 +1503,7 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="menu_package_backup_fail">Backup failed</string>
     <string name="menu_package_install_pick">Select menu zip package</string>
 
-    <!-- Agent AI (English) -->
-    <string name="zt_agent_ai_settings_title">Agent AI settings</string>
-    <string name="zt_agent_ai_settings_summary">New interaction model: control/read terminal and all ZeroTermux settings</string>
-    <string name="zt_agent_ai_provider_title">AI provider</string>
-    <string name="zt_agent_ai_provider_deepseek">DeepSeek</string>
-    <string name="zt_agent_ai_provider_openai">ChatGPT</string>
-    <string name="zt_agent_ai_provider_google">Google AI</string>
-    <string name="zt_agent_ai_provider_custom">Custom</string>
-    <string name="zt_agent_ai_api_url">API URL</string>
-    <string name="zt_agent_ai_api_url_hint">OpenAI-compatible API URL</string>
-    <string name="zt_agent_ai_api_url_summary">Default URL is filled when switching provider; you may edit it</string>
-    <string name="zt_agent_ai_api_key">API Key</string>
-    <string name="zt_agent_ai_api_key_hint">Enter API Key</string>
-    <string name="zt_agent_ai_api_key_toggle">Show or hide API Key</string>
-    <string name="zt_agent_ai_api_key_summary">Key is stored locally only, for agent chat and tools</string>
-    <string name="zt_agent_ai_model">Model name</string>
-    <string name="zt_agent_ai_model_hint">e.g. deepseek-chat / gpt-4o-mini / gemini-2.0-flash</string>
-    <string name="zt_agent_ai_system_prompt">System prompt (optional)</string>
-    <string name="zt_agent_ai_system_prompt_hint">Leave empty to use default ZeroTermux agent prompt</string>
-    <string name="zt_agent_ai_skills_title">Skills</string>
-    <string name="zt_agent_ai_skills_summary">Stored under ~/.skill/&lt;name&gt;/SKILL.md. Create, edit, and enable skills from the list.</string>
-    <string name="zt_agent_ai_skills_entry_summary">Manage local Skills: enable, edit, delete, or create skill packs</string>
-    <string name="zt_agent_ai_skills_create_entry_summary">Create a new SKILL.md under ~/.skill</string>
-    <string name="zt_agent_ai_skills_path_format">Path: %1$s/&lt;skill-id&gt;/SKILL.md</string>
-    <string name="zt_agent_ai_skills_empty">No other skills yet. Built-in \"%1$s\" is available for reference, or tap below to create one.</string>
-    <string name="zt_agent_ai_skills_create_new">Create new skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_title">Create new skill</string>
-    <string name="zt_agent_ai_skills_create_dialog_message">Enter a skill name (directory id: lowercase letters, digits, hyphens)</string>
-    <string name="zt_agent_ai_skills_create_name_hint">e.g. my-workflow</string>
-    <string name="zt_agent_ai_skills_create_name_required">Please enter a skill name</string>
-    <string name="zt_agent_ai_skills_created">Skill created: %1$s</string>
-    <string name="zt_agent_ai_skills_new_template"># %1$s\n\n## Overview\nDescribe when this skill should be used and what it does.\n\n## Steps\n1. </string>
-    <string name="zt_agent_ai_skills_invalid_id">Invalid name. Use lowercase letters, digits, and hyphens.</string>
-    <string name="zt_agent_ai_skills_already_exists">This skill already exists</string>
-    <string name="zt_agent_ai_skills_create_failed">Failed to create skill</string>
-    <string name="zt_agent_ai_skills_edit">Edit</string>
-    <string name="zt_agent_ai_skills_delete">Delete</string>
-    <string name="zt_agent_ai_skills_delete_dialog_title">Delete skill</string>
-    <string name="zt_agent_ai_skills_delete_dialog_message">Delete \"%1$s\"? Files under ~/.skill will be removed and cannot be recovered.</string>
-    <string name="zt_agent_ai_skills_deleted">Skill deleted: %1$s</string>
-    <string name="zt_agent_ai_skills_delete_failed">Failed to delete skill</string>
-    <string name="zt_agent_ai_skills_delete_not_found">Skill not found</string>
-    <string name="zt_agent_ai_skills_delete_bundled">Built-in reference skill cannot be deleted</string>
-    <string name="zt_agent_ai_skills_prompt_header">[Enabled Skills — MUST EXECUTE] These are runnable workflows, not tips. When triggers match, call terminal/config tools per the skill steps. Prefer skill steps over generic system text. Do not reply with text-only steps unless the user says not to run commands.</string>
-    <string name="zt_agent_ai_skills_capability_prompt">[Local Skills] Directory: ~/.skill/&lt;skill-id&gt;/SKILL.md. Enabled skills are injected into the system prompt and must be executed with tools (e.g. send_terminal_command). Use list_agent_skills to list and save_agent_skill to save workflows. When the user asks to save/remember as a skill: use their name as skill_id (lowercase+hyphens) if given; otherwise invent skill_id and name. Enable by default after save and tell the user the path. Do not re-save the built-in termux-pkg-guide.</string>
-    <string name="zt_agent_ai_save_skill_desc">Save as skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_title">Save as skill</string>
-    <string name="zt_agent_ai_save_skill_dialog_message">Enter a custom skill id, or leave empty for AI to name and save under ~/.skill/</string>
-    <string name="zt_agent_ai_save_skill_name_hint">e.g. install-vim (optional)</string>
-    <string name="zt_agent_ai_save_skill_prompt_auto_name">Please summarize our recent conversation into a reusable local Skill under ~/.skill/. I did not specify a name — invent a short skill_id (lowercase+hyphens) and display name, then call save_agent_skill to save and enable it.</string>
-    <string name="zt_agent_ai_save_skill_prompt_with_name">Please summarize our recent conversation into a local Skill under ~/.skill/ with skill_id: %1$s. Call save_agent_skill to write SKILL.md and enable it.</string>
-    <string name="zt_agent_ai_tool_list_skills">List local skills</string>
-    <string name="zt_agent_ai_tool_save_skill">Save skill</string>
-    <string name="zt_agent_ai_skill_saved">Skill \"%1$s\" saved to %2$s (%3$s)</string>
-    <string name="zt_agent_ai_skill_saved_enabled">auto-enabled</string>
-    <string name="zt_agent_ai_skill_saved_disabled">not auto-enabled</string>
-    <string name="zt_agent_ai_status_configured">Configured: %1$s / %2$s</string>
-    <string name="zt_agent_ai_status_incomplete">Provider config incomplete; fill API URL, Key, and model</string>
-    <string name="zt_agent_ai_terminal_enabled">Allow terminal control</string>
-    <string name="zt_agent_ai_terminal_enabled_summary">Agent can read terminal and send commands via tools</string>
-    <string name="zt_agent_ai_zt_control_enabled">Allow ZeroTermux control</string>
-    <string name="zt_agent_ai_zt_control_enabled_summary">Control app via zt commands (pages, drawer, toast, etc.); requires terminal control</string>
-    <string name="zt_agent_ai_filesystem_enabled">Allow direct filesystem access</string>
-    <string name="zt_agent_ai_filesystem_enabled_summary">Agent can list/read/write/create files and directories without using the terminal</string>
-    <string name="zt_agent_ai_tool_rounds_title">Max tool call rounds</string>
-    <string name="zt_agent_ai_tool_rounds_definition">1 round = AI reads terminal → decides → sends next command</string>
-    <string name="zt_agent_ai_tool_rounds_summary">Max auto loops per conversation to save tokens; default 40</string>
-    <string name="zt_agent_ai_tool_rounds_warning">Unattended tasks may keep running; higher limits waste more tokens—pick a lower value when needed</string>
-    <string name="zt_agent_ai_zt_control_system_prompt">You can fully control the app via ZeroTermux config tools (no per-item permission prompts; confirm risky actions first):\n1. list_zerotermux_capabilities — list settings, beautify keys, openpage ids, zt commands; call first when unsure.\n2. get_zerotermux_config / set_zerotermux_config — read/write settings and beautify (isInternalPassage, workstation, AI toggles, etc.).\n3. open_zerotermux_page — open settings pages (zt_settings, zero_termux_settings, agent_ai_settings, …).\n4. run_zerotermux_zt — preferred zt via socket (no terminal): help, toast, openleft, openpage, reboot, x11status, …\n5. run_zt_command — fallback via terminal.\n6. get_zerotermux_left_menu / update_zerotermux_left_menu — read xml_rules + catalog before creating menus; click must use java:/ztShell:/jumpUrl: prefixes.\n7. list_zerotermux_pkg_sources / switch_zerotermux_pkg_source — same as Switch Source menu; default tsinghua; list options, user picks, then switch with user_confirmed=true.\nBeautify: blurry text → text_shadow_enabled=false; background blur → blur_enabled/blur_radius.\nEffects: snowflake/snow → isSnowflakeShow; particle/rain → isRainShow (mutually exclusive). Use set_zerotermux_config, not menu XML.\nInternal channel isInternalPassage usually needs reboot; reboot only with explicit user approval. Trust tool JSON; do not invent results.</string>
-    <string name="zt_agent_ai_zt_requires_terminal">ZeroTermux control via terminal zt requires「Allow terminal control」(ZeroTermux Settings → Configure Agent AI)</string>
-    <string name="zt_agent_ai_tool_run_command">Running ZT command…</string>
-    <string name="zt_agent_ai_tool_disabled">Tool disabled; enable the permission in Agent AI settings</string>
-    <string name="zt_agent_ai_perm_enabled">ON</string>
-    <string name="zt_agent_ai_perm_disabled">OFF</string>
-    <string name="zt_agent_ai_permissions_status_header">[Current permissions] (toggles in ZeroTermux Settings → Configure Agent AI)</string>
-    <string name="zt_agent_ai_permission_guard_prompt">[Permission guard — mandatory]\n1. Only claim a capability when its status above is ON; when OFF, never pretend you executed it.\n2. If the user asks for an OFF capability: do not invent terminal output, file contents, install state, or opened pages. Reply in the user\'s language, name the exact toggle to enable, and point to ZeroTermux Settings → Configure Agent AI.\n3. When a tool returns a permission error, relay it and remind the user to enable the toggle — never ignore the error or claim success.\n4. General Q&amp;A is fine; for「run/read/edit/open for me」, check permission status first.</string>
-    <string name="zt_agent_ai_all_tools_disabled_prompt">[All tool permissions OFF] You have no tools (no terminal, no ZeroTermux control, no filesystem) — chat only. If the user asks to run commands, read/write files, or open pages: say all three toggles are off and tell them to enable「Allow terminal control」,「Allow ZeroTermux control」, and「Allow direct filesystem access」in Configure Agent AI. Never invent execution results.</string>
-    <string name="zt_agent_ai_terminal_tool_disabled">Permission denied:「Allow terminal control」is OFF. Enable it in ZeroTermux Settings → Configure Agent AI.</string>
-    <string name="zt_agent_ai_zt_control_tool_disabled">Permission denied:「Allow ZeroTermux control」is OFF. Enable it in ZeroTermux Settings → Configure Agent AI.</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled">Permission denied:「Allow direct filesystem access」is OFF. Enable it in Configure Agent AI; if terminal is ON, the user may use shell commands instead.</string>
-    <string name="zt_agent_ai_filesystem_tool_disabled_no_terminal">Permission denied: both「Allow direct filesystem access」and「Allow terminal control」are OFF. Enable at least one in Configure Agent AI.</string>
-    <string name="zt_agent_ai_reset_dialog_title">Notice</string>
-    <string name="zt_agent_ai_reset_dialog_message">This clears all agent AI data. Use when data is corrupted (agent behaves abnormally).</string>
-    <string name="zt_agent_ai_reset_title">Reset all agent AI data</string>
-    <string name="zt_agent_ai_reset_summary">Use when the agent hallucinates or data is polluted</string>
-    <string name="zt_agent_ai_reset_done">Agent AI data reset</string>
-    <string name="zt_agent_ai_reset_panel_desc">Reset agent AI data</string>
-    <string name="zt_agent_ai_tool_usage_prompt">For general Q&amp;A and chat, reply in the user\'s language without calling tools. Call tools only when the user explicitly asks to open pages, read/control terminal, read/write files, or run zt commands. After tools, summarize briefly in the user\'s language.</string>
-    <string name="zt_agent_ai_default_system_prompt">You are the built-in ZeroTermux AI agent. Reply concisely in the user\'s language with Markdown when helpful.\n\nImportant: Do not invent terminal output, install state, files, executed commands, or opened pages. Without tool results, or when the matching permission is OFF, say you cannot execute/confirm and tell the user which toggle to enable in Configure Agent AI.</string>
-    <string name="zt_agent_ai_terminal_system_prompt">You may use read_terminal, send_terminal_command, send_terminal_key. Each turn includes a terminal snapshot — describe the terminal ONLY from the snapshot, especially the visible screen section:\n1. Welcome to Termux / ~ $ → main Termux shell; do not claim Ubuntu/SSH/root@localhost unless shown.\n2. Shell prompt on last line → command finished; do not say「still installing/wait」.\n3. Status awaiting confirmation or [Y/n], Do you want to continue → explain to the user in their language and wait before sending y/n/Enter; never auto-confirm.\n4. Old terminal descriptions in history may be stale; use latest snapshot.\n5. When asked what the terminal shows, summarize visible text only.\n6. send_terminal_command waits up to ~10 min by default; use max_wait_ms=1800000 for slow pkg/apt. On timeout, read_terminal again.\nConfirm dangerous commands with the user first.</string>
-    <string name="zt_agent_ai_terminal_history_notice">[Important] Terminal descriptions in history below may be outdated. Use the terminal snapshot attached to the latest user message; ignore conflicting history.</string>
-    <string name="zt_agent_ai_terminal_disabled_prompt">[Terminal permission OFF] You cannot read/control the terminal. For run command / check install / read terminal requests: never claim you ran anything or describe output; tell the user to enable「Allow terminal control」in Configure Agent AI, or paste command output themselves.</string>
-    <string name="zt_agent_ai_zt_control_disabled_prompt">[ZeroTermux control OFF] You cannot open pages, change settings, or run zt. For open page / drawer / mirror / beautify requests: never claim done; tell the user to enable「Allow ZeroTermux control」in Configure Agent AI. run_zt_command also needs terminal control ON.</string>
-    <string name="zt_agent_ai_filesystem_system_prompt">You may use filesystem tools to operate disk directly (no terminal; prefer over cat/echo/mkdir/ls):\n1. list_directory — list a directory; path optional (defaults to home).\n2. read_file — read a text file; set max_bytes for large files.\n3. write_file — write/overwrite a text file (creates parent dirs).\n4. create_file — create an empty file; mkdir — create directories (nested OK).\n5. stat_path — check existence, type, size.\n6. delete_path — delete file/dir; requires explicit user consent and user_confirmed=true.\nPaths: absolute, relative to home, ~/…, or /tmp (→ Termux $PREFIX/tmp). Only Termux files and external storage are allowed. If a tool returns not found, list_directory on home or parent — do not keep guessing similar paths. Describe file contents ONLY from tool results. Keep using terminal tools for installs and interactive commands.</string>
-    <string name="zt_agent_ai_filesystem_disabled_prompt">[Filesystem permission OFF] You cannot read/write files directly. For file create/edit/list requests: never claim done; tell the user to enable「Allow direct filesystem access」in Configure Agent AI. If terminal is ON, suggest shell commands, but prefer enabling filesystem access.</string>
-    <string name="zt_agent_ai_filesystem_disabled_no_terminal">[Filesystem OFF] Direct file access and terminal are both OFF. For file requests: never claim done; tell the user to enable「Allow direct filesystem access」or「Allow terminal control」in Configure Agent AI.</string>
-    <string name="zt_agent_ai_tool_read_terminal">Reading terminal…</string>
-    <string name="zt_agent_ai_tool_send_command">Sending command…</string>
-    <string name="zt_agent_ai_tool_send_key">Sending key…</string>
-    <string name="zt_agent_ai_tool_read_after_send">Command sent, reading terminal…</string>
-    <string name="zt_agent_ai_tool_list_directory">Listing directory…</string>
-    <string name="zt_agent_ai_tool_read_file">Reading file…</string>
-    <string name="zt_agent_ai_tool_write_file">Writing file…</string>
-    <string name="zt_agent_ai_tool_create_file">Creating file…</string>
-    <string name="zt_agent_ai_tool_mkdir">Creating directory…</string>
-    <string name="zt_agent_ai_tool_delete_path">Deleting path…</string>
-    <string name="zt_agent_ai_tool_stat_path">Statting path…</string>
-    <string name="zt_agent_ai_tool_running">Calling tool…</string>
-    <string name="zt_agent_ai_tool_limit">Agent tool rounds reached the limit (%1$d); this is not a timeout. Send \"continue\" to resume, or split the task and retry</string>
-    <string name="zt_agent_ai_terminal_unavailable">Terminal unavailable; open a session on the main screen first</string>
 
-    <string name="zt_editor_ai_button">Editor AI</string>
-    <string name="zt_editor_ai_empty">Describe the code you want or edits needed; AI will edit the file above.</string>
-    <string name="zt_editor_ai_hint">Ask AI to write code…</string>
-    <string name="zt_editor_ai_unavailable">Editor unavailable (preview mode or no text file open)</string>
-    <string name="zt_editor_ai_terminal_unavailable">Editor terminal unavailable; open a Termux session on the main screen first</string>
-    <string name="zt_editor_ai_system_prompt">You are the built-in AI for the ZeroTermux code editor. You can create/open multiple files and edit the active file; you can also read/write the embedded editor terminal for build, run, and debugging.\n\nRules:\n1. For multiple files: for each file use create_file (or open_file) → read_editor → write content; do not put all code in one file.\n2. Before switching files, save_current_file then open_file the target.\n3. read_editor before edits; list_open_files for open tabs.\n4. Small edits: insert_at_cursor / replace_range; whole file: replace_all.\n5. path may be absolute or relative to the current file directory.\n6. Run button executes build.sh in the current directory (creates if missing); long-press Run opens build.sh. Put build/run logic in build.sh.\n7. Build/run: prefer run_build_script (same as Run button); or send_terminal_command for ./build.sh; waits for shell prompt or confirmation (default ~10 min). If snapshot shows awaiting confirmation or [Y/n], tell the user in their language and wait before y/n; never auto-confirm.\n8. On build failure: read_terminal for errors, fix code, retry; ctrl_c to interrupt stuck commands.\n9. Explain briefly in the user\'s language; write code to the editor, do not repeat large blocks in replies.\n10. Trust tool snapshots only; do not invent file content or terminal output.\n11. This editor has a built-in GUI panel (bottom dock \"GUI\" tab, embedded VNC to local Xvfb DISPLAY=:99). For windowed programs here, do NOT tell the user to install sway or use the main-screen X11 environment.\n12. For GUI programs (e.g. Java Swing/AWT): build.sh auto-runs ensure_java_gui; use run_build_script, not sway or external X11.\n13. After a GUI app starts (terminal shows GUI app started), call switch_editor_dock_tab tab=gui so the user sees the window.\n14. CLI-only builds: run_build_script or send_terminal_command ./build.sh; read_editor snapshot includes dock/GUI status.</string>
-    <string name="zt_agent_ai_gui_compile_prompt">[GUI/windowed program builds — apply only for this kind of request]\nWhen the user wants to compile or run programs with a graphical window (Java Swing/AWT, apps needing DISPLAY, etc.):\n1. Do NOT suggest installing sway, the main sidebar X11 environment, or running in an external X11 window.\n2. Use open_zerotermux_page with page_id=\"editor\" and extras {\"edit_path\":\"absolute path to project dir or source file\"} to open the code editor.\n3. Tell the user: the editor has a built-in GUI panel (embedded VNC + Xvfb DISPLAY=:99), used with Run / editor AI run_build_script to build and show the window.\n4. After opening the editor, briefly say they can tap Run or use editor AI to continue build/debug.\n5. If ZeroTermux control is disabled, say they must enable it, or open the project in the editor manually.\nFor normal terminal/config tasks, keep the existing workflow; do not redirect to the editor by mistake.</string>
-    <string name="zt_editor_ai_tool_run_build">Running build.sh…</string>
-    <string name="zt_editor_ai_tool_switch_dock">Switching dock tab…</string>
-    <string name="zt_editor_ai_build_in_progress">Error: build already in progress</string>
-    <string name="zt_editor_ai_build_unavailable">Error: program runner unavailable</string>
-    <string name="zt_editor_ai_build_no_directory">Error: cannot resolve project directory</string>
-    <string name="zt_editor_ai_build_started">run_build_script started: executing ./build.sh; use read_terminal for progress.</string>
-    <string name="zt_editor_ai_build_started_gui">run_build_script started (GUI mode): booting embedded VNC and running ./build.sh; after GUI starts use switch_editor_dock_tab tab=gui and read_terminal for progress.</string>
-    <string name="zt_editor_ai_dock_unavailable">Error: bottom dock unavailable</string>
-    <string name="zt_editor_ai_dock_switched_gui">Switched to GUI panel (embedded VNC)</string>
-    <string name="zt_editor_ai_dock_switched_terminal">Switched to terminal panel</string>
-    <string name="zt_editor_ai_dock_invalid_tab">Error: tab must be gui or terminal</string>
-    <string name="zt_editor_ai_tool_read">Reading editor…</string>
-    <string name="zt_editor_ai_tool_insert">Inserting text…</string>
-    <string name="zt_editor_ai_tool_replace">Replacing selection…</string>
-    <string name="zt_editor_ai_tool_replace_all">Replacing all content…</string>
-    <string name="zt_editor_ai_tool_create">Creating file…</string>
-    <string name="zt_editor_ai_tool_open">Opening file…</string>
-    <string name="zt_editor_ai_tool_save">Saving file…</string>
-    <string name="zt_editor_ai_tool_list">Listing open files…</string>
-    <string name="zt_editor_ai_reset_dialog_title">Notice</string>
-    <string name="zt_editor_ai_reset_dialog_message">This clears only the code editor AI chat history. Main-screen agent AI settings and chat are not affected.</string>
-    <string name="zt_editor_ai_reset_title">Reset editor AI chat</string>
-    <string name="zt_editor_ai_reset_summary">Clear code editor AI history only; API settings unchanged</string>
-    <string name="zt_editor_ai_reset_done">Editor AI chat reset</string>
-    <string name="zt_editor_ai_reset_panel_desc">Reset editor AI chat</string>
-    <string name="zt_editor_ai_running_bubble">AI\nrunning</string>
-    <string name="zt_editor_ai_edit_confirm_title">Confirm edit: %1$s</string>
-    <string name="zt_editor_ai_edit_confirm_file">Target file: %1$s</string>
-    <string name="zt_editor_ai_edit_preview_insert">Insert the following:\n\n%1$s</string>
-    <string name="zt_editor_ai_edit_preview_range">Replace characters %1$d..%2$d with:\n\n%3$s</string>
-    <string name="zt_editor_ai_edit_preview_replace_all">Replace entire file (~%1$d lines):\n\n%2$s</string>
-    <string name="zt_editor_ai_edit_preview_insert_diff">Will insert +%1$d line(s). Green = added:</string>
-    <string name="zt_editor_ai_edit_preview_range_diff">Replace chars %1$d..%2$d (+%3$d / −%4$d lines). Red = removed, green = added:</string>
-    <string name="zt_editor_ai_edit_preview_replace_all_diff">Replace entire file (~%1$d lines, +%2$d / −%3$d). Red = removed, green = added:</string>
-    <string name="zt_editor_ai_edit_diff_hint">Scroll to review the full diff before confirming.</string>
-    <string name="zt_editor_ai_edit_rejected">User rejected this code change</string>
-    <string name="zt_editor_ai_edit_no_file">Error: no editable open file; open a text file in the editor first</string>
-    <string name="zt_editor_ai_build_finished">Build/run finished. AI session ended automatically.</string>
-    <string name="zt_editor_ai_build_finished_no_terminal">Build started but terminal unavailable; cannot wait for completion.</string>
-    <string name="zt_editor_ai_system_prompt_edit_rules">13. Code edits apply only to the currently open file; do not open_file then write elsewhere. Use create_file for new files.\n14. insert_at_cursor / replace_range / replace_all show a confirmation dialog; if rejected, do not repeat the same edit.\n15. After run_build_script finishes waiting for build, the conversation ends automatically.</string>
 
     <string name="zt_usage_habits_title">Usage Habits</string>
     <string name="zt_usage_habits_content">Note (Usage habit related options can be re-customized in ZT settings)\n
@@ -1750,66 +1518,13 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="zt_terminal_unavailable_key_not_sent">Terminal is not ready. Key was not sent.</string>
     <string name="zt_terminal_unavailable_text_not_read">Terminal is not ready. Unable to read terminal content.</string>
 
-    <string name="deepseek_input_key_error_info_400">Possible issues: \n\nReturns 400 with no DeepSeek Key set or entered the wrong key</string>
-    <string name="deepseek_input_key_error_info_401">Possible issues: 401 is returned, API key is wrong, authentication failed, Solution: Please check if your API key is correct</string>
-    <string name="deepseek_input_key_error_info_402">Possible problems: \n\nReturn 402, account balance is insufficient, solution: Please check the account balance and go to the Deepseek page to recharge</string>
-    <string name="deepseek_input_key_error_info_422">Possible problems: \n\nReturn 422, parameter error, solution: In general, this error is unlikely to occur, is the key not filled in correctly?</string>
-    <string name="deepseek_input_key_error_info_429">Possible problem: 429 is returned, and the request rate (TPM or RPM) reaches the upper limit.</string>
-    <string name="deepseek_input_key_error_info_500">Possible issues: 500 is returned, DeepSeek server is faulty, workaround: please wait and try again. If the problem persists, please contact DeepSeek to resolve it.</string>
-    <string name="deepseek_input_key_error_info_503">Possible issues: 503 is returned, server load is too high, workaround: Please retry your request later.</string>
-    <string name="deepseek_input_key_error_info_other">Possible problem: \n\nReturning code that is not recognized, the server may have broken this request? , Workaround: Please retry your request later.</string>
 
-    <string name="ai_settings">AI Settings</string>
-    <string name="ai_settings_summary">Configure the specific AI interface, DeepSeek, or other custom AI paths</string>
 
-    <string name="ai_settings_main_deepseek">DeepSeek</string>
-    <string name="ai_settings_main_other">Custom</string>
-    <string name="ai_settings_main_summary">DeepSeek is selected by default. You can choose Custom to redefine your AI address.\nNote: If you switch between different main AI providers, chat history will only be displayed under the corresponding main AI.\nAfter switching, you need to configure your specific AI content in the bottom options.</string>
 
-    <string name="ai_settings_custom">Custom AI Interface</string>
-    <string name="ai_settings_custom_summary">Customize your AI interface link</string>
 
-    <string name="ai_custom_prompt">You are a ZeroTermux assistant, helping users of ZeroTermux and Termux answer basic Linux knowledge. All commands should preferably be written in a single line. If multi-line is necessary, try to concatenate them into one line using &amp;&amp;</string>
 
-    <string name="ai_custom_command">Current session/terminal text:</string>
 
-    <!-- AI Provider System -->
-    <string name="ai_settings_title">AI Settings</string>
-    <string name="ai_provider_section">AI Provider</string>
-    <string name="ai_provider_add">Add Provider</string>
-    <string name="ai_provider_edit">Edit Provider</string>
-    <string name="ai_provider_delete_confirm">Are you sure you want to delete provider \"%s\"?</string>
-    <string name="ai_provider_delete_last">Cannot delete the last provider</string>
-    <string name="ai_provider_name">Name</string>
-    <string name="ai_provider_name_hint">e.g., DeepSeek, OpenAI</string>
-    <string name="ai_provider_format">API Format</string>
-    <string name="ai_provider_url">API URL</string>
-    <string name="ai_provider_url_hint">https://api.example.com/v1/chat/completions</string>
-    <string name="ai_provider_key">API Key</string>
-    <string name="ai_provider_key_hint">Enter your API key</string>
-    <string name="ai_provider_model">Model Name</string>
-    <string name="ai_provider_model_hint">e.g., deepseek-chat, gpt-4o</string>
-    <string name="ai_provider_name_required">Please enter a provider name</string>
-    <string name="ai_provider_url_required">Please enter the API URL</string>
-    <string name="ai_provider_model_required">Please enter the model name</string>
-    <string name="ai_provider_saved">Provider saved</string>
-    <string name="ai_provider_deleted">Provider deleted</string>
-    <string name="ai_provider_default_badge">Default</string>
-    <string name="ai_provider_set_default">Set as default</string>
-    <string name="ai_provider_set_default_done">Set as default</string>
-    <string name="ai_format_openai">OpenAI Compatible</string>
-    <string name="ai_format_claude">Anthropic Claude</string>
-    <string name="ai_format_gemini">Google Gemini</string>
-    <string name="ai_system_prompt_section">System Prompt</string>
-    <string name="ai_system_prompt_hint">Enter custom system prompt...</string>
-    <string name="ai_chat_title">AI Assistant</string>
-    <string name="ai_confirm">Confirm</string>
-    <string name="ai_cancel">Cancel</string>
-    <string name="ai_delete">Delete</string>
 
-    <string name="ai_dialog_reset">Switch successful. Restart required for changes to take effect</string>
-    <string name="ai_settings_other">Configure Other AI</string>
-    <string name="ai_settings_other_summary">Configure other API_KEY and interface models</string>
 
     <string name="back_menu_visible">Left/Right panel displays background image</string>
     <string name="back_menu_visible_summary">You must ensure that the following path:\n~Ztinfo/menuBack/\ncontains left.png and right.png</string>
@@ -1821,16 +1536,16 @@ cd ~ &amp;&amp; pkg update -y \n
         Note:\n
         Currently unsupported data pages:\n
         1. Windows Emulation\n
-        1.1 If you want to use Windows emulation features, you can only create the internal storage/xinhao/windows folder on the SD card\n
+        1.1 If you want to use Windows emulation features, you can only create the internal storage/TermuxPlusZero/windows folder on the SD card\n
         1.2 If you do not want to create the relevant folders in internal storage, you can choose not to use this module feature (Left main menu → QEMU → Zero/UTermux Emulation)\n
         2. Module Installation\n
-        2.1 If you want to use module-related features, you can only create the internal storage/xinhao/module folder on the SD card\n
+        2.1 If you want to use module-related features, you can only create the internal storage/TermuxPlusZero/module folder on the SD card\n
         2.2 If you do not want to create the relevant folders in internal storage, you can choose not to use this module feature (Left main menu → Module Installation)\n
         \n\n
-        Suggestion: Under normal circumstances, please place it in internal storage. If placed in the Android/data directory, all saved data packages and all data under the xinhao folder will be cleared after uninstalling the app. Please choose carefully.\n\n
+        Suggestion: Under normal circumstances, please place it in internal storage. If placed in the Android/data directory, all saved data packages and all data under the TermuxPlusZero folder will be cleared after uninstalling the app. Please choose carefully.\n\n
         Note: Placing files in internal storage/Android/data may cause unknown issues. If you encounter any, please provide feedback on GitHub.\n
-        Android standard (/internal storage/Android/data/com.termux/files/xinhao/)\n
-        Simple and easy (/internal storage/xinhao)\n\n
+        Android standard (/internal storage/Android/data/com.termux/files/TermuxPlusZero/)\n
+        Simple and easy (/internal storage/TermuxPlusZero)\n\n
         Directory descriptions: data (backup packages), apk (temporary APKs), windows (QEMU directory),
         command (command directory), font (font directory), iso (image directory), mysql (MySQL temporary files),
         online_system (offline Termux packages), qemu (QEMU directory), server (server directory), share (share directory), web_config (web temporary directory)\n\n
@@ -1846,25 +1561,6 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="guide_zerotermux_create_toast_created">The current feature is not available in this version, so wait for the next version to be tested online</string>
 
     <string name="settings_keyword">Set double-tap function</string>
-    <string name="zt_ai_debug_title">Enable external AI debug API</string>
-    <string name="zt_ai_debug_summary">External AI debug (CRITICAL) terminal/logs/screenshot/automation/system; Root = full control</string>
-    <string name="zt_ai_debug_summary_with_endpoint">External AI debug (CRITICAL)\nEndpoint: %1$s (give IP:port + match code to AI)</string>
-    <string name="zt_ai_debug_disclaimer_title">External AI debug — CRITICAL risk</string>
-    <string name="zt_ai_debug_disclaimer_message">When enabled, LAN AI can fully control this device via port 19998:\n\n• Read/run Termux terminal commands\n• logcat / system logs\n• Screenshot, UI tap/swipe automation\n• SMS, contacts, phone/SIM info\n• Read/write files, system status\n\n【With or without Root】A leaked match code lets AI access all data the app can reach.\n\n【Root full debug extra risk】If Root mode is also enabled, AI can run su, modify system partitions, brick the device, cause black screen, permanent data loss — irreversible.\n\nDisable when done. Continuing means you accept ALL consequences including a bricked device.</string>
-    <string name="zt_ai_debug_notification_title">External AI debug</string>
-    <string name="zt_ai_debug_notification_text">AI debug API running on port 19998</string>
-    <string name="zt_ai_debug_match_code_label">Match code</string>
-    <string name="zt_ai_debug_match_code_hidden">•••••••</string>
-    <string name="zt_ai_debug_match_code_warning">【CRITICAL】Match code grants AI full control of accessible data. With Root mode, AI may brick the device or cause black screen. Never share with untrusted parties.</string>
-    <string name="zt_ai_debug_match_code_reveal">Show match code</string>
-    <string name="zt_ai_debug_match_code_dialog_title">CRITICAL — match code</string>
-    <string name="zt_ai_debug_match_code_dialog_message">CRITICAL: With or without Root, the match code lets LAN AI fully control all data this app can access.\n\nIf Root full debug is enabled, AI can run su, modify the system, brick the phone, or cause unrecoverable black screen.\n\nDo not share unless you fully understand this.\n\nShow the match code now?</string>
-    <string name="zt_ai_debug_port_note">Default port: 19998 (LAN only; append ?code= to every request)</string>
-    <string name="zt_ai_debug_root_title">Root full debug</string>
-    <string name="zt_ai_debug_root_summary">su/ADB/system control/UI automation (rooted devices only, CRITICAL)</string>
-    <string name="zt_ai_debug_root_disclaimer_title">Root full debug — fatal risk</string>
-    <string name="zt_ai_debug_root_disclaimer_message">When enabled, AI gets Root-equivalent access via su:\n\n• Arbitrary system commands (rm, dd, etc.)\n• Modify /system, /data, any partition\n• UI automation (tap/swipe/type)\n• Network ADB, read/write any path\n• dumpsys, dmesg, processes, packages\n\nMay cause: permanent brick, black screen, total data loss, account compromise.\n\nIrreversible. Use only on dedicated root test devices. Disable when done.\n\nAccept ALL consequences including brick?</string>
-    <string name="zt_ai_debug_root_warning">【Root warning】AI gets Root-level control; may brick device or cause permanent black screen. The match code above is already CRITICAL with or without Root.</string>
     <string name="settings_keyword_summary">Set double-tap terminal function, choose Custom command, Keyboard, Disable</string>
     <string name="settings_keyword_summary1">Current selection</string>
     <string name="settings_keyword_item1">Keyboard</string>
@@ -1874,10 +1570,10 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="save_path">Set Storage Path (BETA)</string>
     <string name="save_path_summary">
         Set the current storage path directory\n
-        Internal storage/xinhao\n
-        Internal storage/Android/data/com.termux/files/xinhao\n
+        Internal storage/TermuxPlusZero\n
+        Internal storage/Android/data/com.termux/files/TermuxPlusZero\n
         Please note that copying files to the Android data directory requires some relevant knowledge</string>
-    <string name="backup_success_android">Backup complete. Backup files are in -> Internal storage/Android/data/com.termux/files/xinhao/data/| directory</string>
+    <string name="backup_success_android">Backup complete. Backup files are in -> Internal storage/Android/data/com.termux/files/TermuxPlusZero/data/| directory</string>
     <string name="add_containers">Add Container</string>
     <string name="item_containers_path">Path:</string>
     <string name="item_containers_toast_create_system_error">System creation failed! Please try again</string>
@@ -1905,7 +1601,7 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="item_containers_dialog_delete_system_title">Are you sure you want to delete?</string>
     <string name="item_containers_main_name">Main Container</string>
     <string name="item_containers_time">Creation time:</string>
-    <string name="install_empty_android">Android/data/files/xinhao/module, no module package</string>
+    <string name="install_empty_android">Android/data/files/TermuxPlusZero/module, no module package</string>
     <string name="code_editor_loading">Loading...(If the directory is open, ignore this loading screen...You can start operating immediately; no waiting is required.)</string>
 
     <!-- synced from values/strings.xml -->
@@ -1915,9 +1611,8 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="command_gone">Hide</string>
     <string name="confirm">Confirm</string>
     <string name="content_ssh_name">SSH</string>
-    <string name="deepseek_input_key_error_info_403">Possible issue:\n\nHTTP 403, unknown error</string>
     <string name="editor_build_script_long_press">Long-press the Run button to edit build.sh</string>
-    <string name="editor_build_script_header_note">Editable manually or by AI</string>
+    <string name="editor_build_script_header_note">Editable manually</string>
     <string name="editor_build_script_add_commands">Add build/run commands in build.sh</string>
     <string name="editor_build_script_edit_for_file">Edit build.sh to build/run %1$s</string>
     <string name="editor_build_script_current_file">Current file: %1$s</string>
@@ -2009,7 +1704,7 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="zt_workstation_web_blocked">This feature is disabled on the phone. Enable the matching switch in ZeroTermux Settings → ZT Workstation.</string>
 
     <string name="zt_crash_history_title">Crash History</string>
-    <string name="zt_crash_history_settings_summary">Auto-saved crash logs: view details, delete one, or clear all. Also available on AI debug port 19998</string>
+    <string name="zt_crash_history_settings_summary">Auto-saved crash logs: view details, delete one, or clear all.</string>
     <string name="zt_crash_history_hint">Crashes are recorded automatically. Up to 100 entries are kept.</string>
     <string name="zt_crash_history_empty">No crash history yet</string>
     <string name="zt_crash_history_clear_all">Clear all</string>
@@ -2019,4 +1714,17 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="zt_crash_history_not_found">Record not found or already deleted</string>
     <string name="zt_crash_history_thread">Thread: %1$s · Version: %2$s</string>
     <string name="zt_crash_history_detail_meta">Time: %1$s\nThread: %2$s\nVersion: %3$s\nException: %4$s\nMessage: %5$s</string>
+    <!-- Override file manager text from libs/z_file.aar -->
+    <string name="zfile_title">File Manager</string>
+    <string name="zfile_root_path">Root</string>
+    <string name="file_delete_title">Delete</string>
+    <string name="file_delete_message">Delete \"%1$s\"? This can\'t be undone. For a link, only the link is deleted.</string>
+    <string name="file_delete_confirm">Delete</string>
+    <string name="file_delete_progress">Deleting…</string>
+    <string name="zfile_select_menu_pls">Select an action</string>
+    <string name="file_rename_title">Rename</string>
+    <string name="file_rename_confirm">Rename</string>
+    <string name="file_rename_empty">The name can\'t be empty</string>
+    <string name="file_rename_unchanged">The name hasn\'t changed</string>
+    <string name="file_rename_exists">That name already exists</string>
 </resources>

@@ -35,9 +35,6 @@ object MainMenuPackageManager {
     private const val NETWORK_PACKAGE_NAME = "network_latest"
     /** 默认菜单独立存档（不参与列表展示，切换默认菜单时恢复）。 */
     private const val DEFAULT_MENU_STORE_DIR = "_default_menu"
-    private const val EMPTY_AI_MENU_XML = """<?xml version="1.0" encoding="utf-8"?>
-<zt-menu>
-</zt-menu>"""
     private val DATE_FORMAT = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
 
     @JvmStatic
@@ -199,9 +196,6 @@ object MainMenuPackageManager {
             if (isLocalizablePackageId(packageId)) {
                 return resolveLabelFromPackageId(context, packageId)
             }
-            if (isAiPackageId(packageId)) {
-                return resolveAiPackageLabel(packageId, context)
-            }
             val labelFile = File(ensureMenuStateDir(context), ACTIVE_LABEL_FILE)
             if (labelFile.exists()) {
                 val label = labelFile.readText().trim()
@@ -261,143 +255,9 @@ object MainMenuPackageManager {
     }
 
     @JvmStatic
-    fun isAiPackageId(packageId: String): Boolean {
-        if (packageId == MainMenuPackageInfo.ID_AI_CREATED) {
-            return true
-        }
-        return packageId.matches(Regex("${MainMenuPackageInfo.ID_AI_CREATED_PREFIX}_\\d+"))
-    }
-
-    @JvmStatic
-    fun hasAnyAiMenuPackage(context: Context): Boolean {
-        return listAiPackageDirs(context).isNotEmpty()
-    }
-
-    @JvmStatic
-    fun getLatestAiPackageId(context: Context): String? {
-        return listAiPackageDirs(context).maxByOrNull { it.lastModified() }?.name
-    }
-
-    @JvmStatic
-    fun getAiPackageDir(context: Context, packageId: String): File {
-        return File(ensureMenuInstallDir(context), packageId)
-    }
-
-    /** @deprecated 使用 [getAiPackageDir] */
-    @JvmStatic
-    fun getAiCreatedPackageDir(context: Context): File = getAiPackageDir(context, MainMenuPackageInfo.ID_AI_CREATED)
-
-    /** @deprecated 使用 [hasAnyAiMenuPackage] */
-    @JvmStatic
-    fun hasAiCreatedMenuPackage(context: Context): Boolean = hasAnyAiMenuPackage(context)
-
-    /** 分配下一个 AI 包目录：ai_created → ai_created_1 → ai_created_2 … */
-    @JvmStatic
-    fun allocateNextAiPackageId(context: Context): String {
-        val existing = listAiPackageDirs(context).map { it.name }.toSet()
-        if (!existing.contains(MainMenuPackageInfo.ID_AI_CREATED)) {
-            return MainMenuPackageInfo.ID_AI_CREATED
-        }
-        var index = 1
-        while (existing.contains("${MainMenuPackageInfo.ID_AI_CREATED_PREFIX}_$index")) {
-            index++
-        }
-        return "${MainMenuPackageInfo.ID_AI_CREATED_PREFIX}_$index"
-    }
-
-    /** 新建 AI 菜单包（独立目录，不改动默认菜单与其它包）。 */
-    @JvmStatic
-    @JvmOverloads
-    fun createAiMenuPackage(context: Context, xmlContent: String? = null): String? {
-        val packageId = allocateNextAiPackageId(context)
-        val dir = getAiPackageDir(context, packageId)
-        if (!dir.exists() && !dir.mkdirs()) {
-            return null
-        }
-        val content = xmlContent?.takeIf { it.isNotBlank() } ?: EMPTY_AI_MENU_XML
-        return try {
-            File(dir, MENU_XML_FILE).writeText(content)
-            packageId
-        } catch (e: Exception) {
-            android.util.Log.e("MainMenuPackageManager", "createAiMenuPackage failed", e)
-            null
-        }
-    }
-
-    /** 写入 AI 包 XML；仅当该包为当前激活菜单时才同步到左侧展示。 */
-    @JvmStatic
-    @JvmOverloads
-    fun writeAiMenuPackageXml(
-        context: Context,
-        packageId: String,
-        xmlContent: String,
-        applyIfActive: Boolean = true
-    ): Boolean {
-        if (!isAiPackageId(packageId)) {
-            return false
-        }
-        val dir = getAiPackageDir(context, packageId)
-        if (!dir.exists() && !dir.mkdirs()) {
-            return false
-        }
-        return try {
-            File(dir, MENU_XML_FILE).writeText(xmlContent)
-            if (applyIfActive && getActivePackageId(context) == packageId) {
-                applyPackage(context, packageId, resolveAiPackageLabel(packageId, context))
-            } else {
-                true
-            }
-        } catch (e: Exception) {
-            android.util.Log.e("MainMenuPackageManager", "writeAiMenuPackageXml failed", e)
-            false
-        }
-    }
-
-    @JvmStatic
-    fun applyAiMenuPackage(context: Context, packageId: String): Boolean {
-        if (!isAiPackageId(packageId)) {
-            return false
-        }
-        val dir = getAiPackageDir(context, packageId)
-        if (!hasMenuXml(dir)) {
-            return false
-        }
-        return applyPackage(context, packageId, resolveAiPackageLabel(packageId, context))
-    }
-
-    /** @deprecated 使用 [applyAiMenuPackage] */
-    @JvmStatic
-    fun applyAiCreatedMenuPackage(context: Context): Boolean {
-        val packageId = getLatestAiPackageId(context) ?: return false
-        return applyAiMenuPackage(context, packageId)
-    }
-
-    @JvmStatic
-    @JvmOverloads
-    fun resolveAiPackageLabel(packageId: String, context: Context = UUtils.getContext()): String {
-        if (packageId == MainMenuPackageInfo.ID_AI_CREATED) {
-            return context.getString(R.string.menu_package_ai_created_label)
-        }
-        if (packageId.startsWith("${MainMenuPackageInfo.ID_AI_CREATED_PREFIX}_")) {
-            val suffix = packageId.removePrefix("${MainMenuPackageInfo.ID_AI_CREATED_PREFIX}_")
-            if (suffix.isNotEmpty()) {
-                return context.getString(R.string.menu_package_ai_created_label) + suffix
-            }
-        }
-        return packageId
-    }
-
-    @JvmStatic
     @JvmOverloads
     fun resolvePackageDisplayLabel(packageId: String, context: Context = UUtils.getContext()): String {
-        if (isAiPackageId(packageId)) {
-            return resolveAiPackageLabel(packageId, context)
-        }
         return packageId
-    }
-
-    private fun listAiPackageDirs(context: Context): List<File> {
-        return listConfigurablePackageDirs(context).filter { isAiPackageId(it.name) }
     }
 
     private fun getDefaultMenuStoreDir(context: Context): File {
@@ -665,9 +525,6 @@ object MainMenuPackageManager {
     private fun resolveLabelFromPackageId(context: Context, packageId: String): String {
         if (packageId == MainMenuPackageInfo.ID_PROGRAM) {
             return context.getString(R.string.menu_package_program_label)
-        }
-        if (packageId == MainMenuPackageInfo.ID_AI_CREATED) {
-            return context.getString(R.string.menu_package_ai_created_label)
         }
         if (packageId == MainMenuPackageInfo.ID_DEFAULT_XML) {
             return context.getString(R.string.menu_package_default_label)

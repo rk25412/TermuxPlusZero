@@ -49,7 +49,7 @@ object ZtNavigationHelper {
         }
         sb.append("\nCommon aliases (also accepted by openpage):\n")
         ZtPageNavigationRegistry.aliasLines().forEach { sb.append("  ").append(it).append('\n') }
-        sb.append("\nExamples: zt openpage zt_settings, zt openpage guide, zt openpage agent_ai_settings")
+        sb.append("\nExamples: zt openpage zt_settings, zt openpage save_path")
         return sb.toString().trim()
     }
 

@@ -23,7 +23,7 @@ object FileUrl {
     public val mainConfigUrl = TermuxConstants.TERMUX_FILES_DIR_PATH + "/home/.termux/"
     public val mainConfigImg = TermuxConstants.TERMUX_FILES_DIR_PATH + "/home/.img/"
 
-    public val MAIN_XINHAO_PATH = "/xinhao"
+    public val MAIN_XINHAO_PATH = "/TermuxPlusZero"
     public val MAIN_XINHAO_DATA_PATH = "$MAIN_XINHAO_PATH/data"
     public val MAIN_XINHAO_APK_PATH = "$MAIN_XINHAO_PATH/apk"
     public val MAIN_XINHAO_WINDOWS_PATH = "$MAIN_XINHAO_PATH/windows"
@@ -41,11 +41,11 @@ object FileUrl {
     public val MAIN_XINHAO_MENU_PATH = "$MAIN_XINHAO_PATH/menu"
     public val MAIN_XINHAO_WINDOWS_CONFIG_PATH = "$MAIN_XINHAO_PATH/windows_config"
     public val MAIN_XINHAO_TYPE_ANDROID_PATH = "$MAIN_XINHAO_PATH/sdcard_android"
-    public val MAIN_XINHAO_TYPE_PATH = "$MAIN_XINHAO_PATH/sdcard_xinhao"
+    public val MAIN_XINHAO_TYPE_PATH = "$MAIN_XINHAO_PATH/sdcard_TermuxPlusZero"
 
 
 
-    // xinhao 目录（根据用户存储设置动态解析，勿缓存为固定路径）
+    // TermuxPlusZero 目录（根据用户存储设置动态解析，勿缓存为固定路径）
     public val zeroTermuxHome: File get() = XinhaoStoragePath.getRoot(UUtils.getContext())
     public val zeroTermuxData: File get() = XinhaoStoragePath.getDataDir(UUtils.getContext())
     public val zeroTermuxApk: File get() = XinhaoStoragePath.getApkDir(UUtils.getContext())
@@ -106,13 +106,13 @@ object FileUrl {
     public val smsUrlFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/sms.txt"
     public val phoneUrlFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/phone.txt"
     //系统启动脚本目录
-    ///data/data/com.termux/files/usr/etc/bash.bashrc  .xinhao_history
+    ///data/data/com.termux/files/usr/etc/bash.bashrc  .TermuxPlusZero_history
     public val smsBashrcFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/bash.bashrc"
     public val smsMotdFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/usr/etc/motd"
     //Zero系统脚本目录
-    public val smsZeroBashrcFileD = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.xinhao_history"
+    public val smsZeroBashrcFileD = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.TermuxPlusZero_history"
     //Zero系统脚本
-    public val smsZeroBashrcFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.xinhao_history/start_command.sh"
+    public val smsZeroBashrcFile = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/home/.TermuxPlusZero_history/start_command.sh"
     // 容器JSON
     public val xinhaoSystemPath = "${TermuxConstants.TERMUX_FILES_DIR_PATH}/xinhao_system.infoJson"
     // boxbusy
