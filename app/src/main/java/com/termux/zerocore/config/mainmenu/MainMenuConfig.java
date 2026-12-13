@@ -37,7 +37,6 @@ import com.termux.zerocore.config.mainmenu.config.HideX11KeyboardClickConfig;
 import com.termux.zerocore.config.mainmenu.config.InstallModuleClickConfig;
 import com.termux.zerocore.config.mainmenu.config.InstallX11ClickConfig;
 import com.termux.zerocore.config.mainmenu.config.KeyDataClickConfig;
-import com.termux.zerocore.config.mainmenu.config.LanguageClickConfig;
 import com.termux.zerocore.config.mainmenu.config.MainMenuClickConfig;
 import com.termux.zerocore.config.mainmenu.config.MoeClickConfig;
 import com.termux.zerocore.config.mainmenu.config.MyUsedSoftLinksDataClickConfig;
@@ -176,7 +175,6 @@ public class MainMenuConfig implements BaseConfig {
         ztFeaturesClicks.add(new OpenPathClickConfig());
         ztFeaturesClicks.add(new DataMessageClickConfig());
         // ztFeaturesClicks.add(new ExperimentClickConfig());
-        ztFeaturesClicks.add(new LanguageClickConfig());
         ztFeaturesClicks.add(new GitHubClickConfig());
         MAIN_MENU_CATEGORY_DATAS.add(new MainMenuCategoryData(context.getString(R.string.zt_features), CODE_ZT_FEATURES, ztFeaturesClicks));
     }

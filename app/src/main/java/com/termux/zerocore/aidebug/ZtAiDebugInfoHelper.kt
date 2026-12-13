@@ -35,14 +35,12 @@ object ZtAiDebugInfoHelper {
                 ),
                 "risk_warning" to mapOf(
                     "level" to "CRITICAL",
-                    "summary_zh" to "此接口需匹配码才能访问。【无论是否 Root】匹配码可让 AI 完全控制手机全部可访问数据。开启 Root 完全调试后 AI 还可变砖、黑屏、永久丢失数据。切勿将匹配码提供给不信任的人。",
                     "summary_en" to "Match code required. 【With or without Root】Code grants AI full control. Root mode adds brick/black-screen risk. Never share with untrusted parties."
                 ),
-                "hint_for_ai" to "Read the docs and for_ai fields in this JSON (multilingual). Ask user for 7-digit match code from ZeroTermux Settings → External AI debug → eye icon. Then GET /?code=XXXXXXX",
-                "hint_for_user_zh" to "请在 ZeroTermux 设置中开启「启用外部AI调用ZeroTermux」，点击匹配码旁的眼睛图标查看匹配码后提供给 AI。",
+                "hint_for_ai" to "Read the docs and for_ai fields in this JSON. Ask user for 7-digit match code from ZeroTermux Settings → External AI debug → eye icon. Then GET /?code=XXXXXXX",
                 "hint_for_user_en" to "Enable External AI debug in ZeroTermux Settings, tap the eye icon to reveal the 7-digit match code, and give it to your AI.",
                 "lan_ips" to ips,
-                "html_docs" to "GET /?format=html or /?format=html&lang=zh|en for human-readable documentation",
+                "html_docs" to "GET /?format=html for human-readable documentation",
                 "docs" to docs,
                 "for_ai" to ZtAiDebugApiDocs.buildForAiBlock(
                     authorized = false,
@@ -82,7 +80,6 @@ object ZtAiDebugInfoHelper {
                 ),
                 "risk_warning" to mapOf(
                     "level" to "CRITICAL",
-                    "summary_zh" to "同一局域网内的 AI 可通过本接口完全控制手机：终端/exec、截屏、UI 自动化、logcat、短信/联系人/文件等。【Root 模式】还可 su 变砖、黑屏。用完必须关闭。",
                     "summary_en" to "LAN AI can fully control device: terminal, screenshot, UI automation, logcat, SMS/contacts/files. Root mode adds su/brick risk. Disable when done.",
                     "capabilities" to listOf(
                         "terminal_exec",
@@ -112,17 +109,17 @@ object ZtAiDebugInfoHelper {
                 ),
                 "lan_urls" to lanUrls,
                 "lan_ips" to ips,
-                "html_docs" to "GET /?code=***&format=html&lang=zh|en",
+                "html_docs" to "GET /?code=***&format=html",
                 "enabled" to true
             )
         )
     }
 
-    fun discoveryHtml(context: Context, authorized: Boolean, preferredLang: String?): String {
+    fun discoveryHtml(context: Context, authorized: Boolean): String {
         val ips = NetworkEnvironmentUtil.getLocalIpv4Addresses()
         val port = ZtAiDebugManager.PORT
         val code = if (authorized) ZtAiDebugMatchCodeHelper.getStoredCode() else null
-        return ZtAiDebugApiDocs.buildHtml(port, ips, authorized, code, preferredLang)
+        return ZtAiDebugApiDocs.buildHtml(port, ips, authorized, code)
     }
 
     fun deviceInfo(context: Context): String {

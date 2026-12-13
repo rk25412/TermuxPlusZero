@@ -202,8 +202,5 @@ object ZtNavigationHelper {
         if (!intent.hasExtra(TermuxGuideActivity.GUIDE_EXTRA_JUMP_OTHER)) {
             intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA_JUMP_OTHER, true)
         }
-        if (!intent.hasExtra(TermuxGuideActivity.GUIDE_EXTRA)) {
-            intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA, TermuxGuideActivity.GUIDE_AGREEMENT)
-        }
     }
 }

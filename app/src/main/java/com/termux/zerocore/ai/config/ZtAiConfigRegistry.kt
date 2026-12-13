@@ -94,7 +94,6 @@ object ZtAiConfigRegistry {
         bindBool("isInternalPassage", "x11", ZTUserBean::isInternalPassage, ZTUserBean::setInternalPassage, risky = true, requiresRestart = true),
         bindBool("isCloseFoldMenu", "ZeroTermux", ZTUserBean::isCloseFoldMenu, ZTUserBean::setCloseFoldMenu),
         bindBool("isDisableMainConfigMenu", "ZeroTermux", ZTUserBean::isDisableMainConfigMenu, ZTUserBean::setDisableMainConfigMenu),
-        bindBool("isHideGuideLayout", "ZeroTermux", ZTUserBean::isHideGuideLayout, ZTUserBean::setHideGuideLayout),
         bindBool("isWriterMenuBack", "ZeroTermux", ZTUserBean::isWriterMenuBack, ZTUserBean::setWriterMenuBack),
         bindBool("mIsBackMenuVisible", "beautify_ui", ZTUserBean::isBackMenuVisible, ZTUserBean::setIsBackMenuVisible),
         bindBool("isCreateFolderForSdcardAndroid", "ZeroTermux", ZTUserBean::isCreateFolderForSdcardAndroid, ZTUserBean::setCreateFolderForSdcardAndroid),

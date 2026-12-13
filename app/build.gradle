@@ -134,6 +134,8 @@ android {
         versionName "0.118.3.64"
         // @}
         if (appVersionName) versionName = appVersionName
+        // English only: also drops translations shipped inside library dependencies
+        resourceConfigurations += ["en"]
         validateVersionName(versionName)
 
         buildConfigField "String", "TERMUX_PACKAGE_VARIANT", "\"" + project.ext.packageVariant + "\""

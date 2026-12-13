@@ -132,7 +132,7 @@ ZeroTermux 是根据 Termux 二次开发的一个非盈利性的软件
 
 ## 语言环境
 
-中文 English
+English
 
 # 区别
 

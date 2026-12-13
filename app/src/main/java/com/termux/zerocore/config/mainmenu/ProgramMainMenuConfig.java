@@ -160,9 +160,8 @@ public class ProgramMainMenuConfig {
     }
 
     private static List<XMLMainMenuConfig.GroupItem> parseAssetsMenuGroups(Context context) {
-        String lang = com.termux.zerocore.utils.ZtMenuLocale.assetSubdir(context);
         File tempFile = new File(context.getCacheDir(), "program_menu_template.xml");
-        UUtils.writerFile("mainmenu/" + lang + "/zt_menu_config.xml", tempFile);
+        UUtils.writerFile(com.termux.zerocore.utils.ZtMenuLocale.MENU_ASSET_PATH, tempFile);
         return XMLMainMenuConfig.parseXMLFile(tempFile.getAbsolutePath());
     }
 }

@@ -64,14 +64,6 @@ public class Constants {
         /**
          * int value
          */
-        public static final String LANGUAGE_SETTING = "language_setting";
-        public static final int LANGUAGE_FOLLOW_SYSTEM = 0;
-        public static final int LANGUAGE_SIMPLIFIED_CHINESE = 1;
-        public static final int LANGUAGE_ENGLISH = 2;
-        public static final int LANGUAGE_SETTING_DEFAULT = LANGUAGE_FOLLOW_SYSTEM;
-        /**
-         * int value
-         */
         public static final String AUTO_STOP = "auto_stop";
         public static final int AUTO_STOP_NONE = -1;
         public static final int AUTO_STOP_WIFI_DISCONNECTED = 0;

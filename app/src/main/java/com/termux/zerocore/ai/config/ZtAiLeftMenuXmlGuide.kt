@@ -13,7 +13,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * ZeroTermux 左侧菜单 XML 规范：供 AI 读取与学习，写入前校验。
- * 规则与 assets/mainmenu/{cn|en}/zt_menu_config.xml 一致。
+ * 规则与 assets/mainmenu/en/zt_menu_config.xml 一致。
  */
 object ZtAiLeftMenuXmlGuide {
 

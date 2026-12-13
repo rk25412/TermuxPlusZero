@@ -53,7 +53,7 @@ object ZtAiDebugEditorLspHelper {
                 "diagnostics" to EditorLspDebugStore.diagnosticsSnapshot(),
                 "recent_events" to EditorLspDebugStore.recentEvents(50),
                 "stderr_tail" to EditorLspDebugStore.stderrTail(80),
-                "hint_zh" to "打开编辑器并启用 LSP 后可用 POST /api/editor/lsp/definition 探测转到定义。"
+                "hint_en" to "Open the editor with LSP enabled, then use POST /api/editor/lsp/definition to probe go-to-definition."
             )
         )
     }
@@ -96,7 +96,7 @@ object ZtAiDebugEditorLspHelper {
                 mapOf(
                     "ok" to false,
                     "error" to "editor_lsp_inactive",
-                    "hint_zh" to "先 POST /api/editor/open 打开 Java 文件并等待 LSP 就绪（GET /api/editor/lsp/status）"
+                    "hint_en" to "First POST /api/editor/open to open a Java file, then wait for LSP to be ready (GET /api/editor/lsp/status)"
                 )
             )
         val file = resolveProbeFile(path, manager)
@@ -184,10 +184,10 @@ object ZtAiDebugEditorLspHelper {
                 "navigate" to navigate,
                 "navigated" to navigated,
                 "navigate_error" to navigateError,
-                "hint_zh" to if (locations.isEmpty()) {
-                    "定义为空：看 raw_definition；方法名应走 definition，类型名才走 typeDefinition"
+                "hint_en" to if (locations.isEmpty()) {
+                    "No definition found: check raw_definition. Method names should use definition; only type names use typeDefinition"
                 } else {
-                    "resolved_line/column 即为方法在源码中的位置；navigate=true 可在编辑器打开"
+                    "resolved_line/column is the location in the source; navigate=true opens it in the editor"
                 },
                 "recent_events" to EditorLspDebugStore.recentEvents(15)
             )

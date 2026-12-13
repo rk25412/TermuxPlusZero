@@ -46,7 +46,6 @@ object ZtWorkstationSettingsHelper {
         BoolSetting("mIsBackMenuVisible", "显示左/右侧背景图片", { it.isBackMenuVisible }, { b, v -> b.setIsBackMenuVisible(v) }, "ZeroTermux"),
         BoolSetting("isCreateFolderForSdcardAndroid", "Android/data创建文件", { it.isCreateFolderForSdcardAndroid }, { b, v -> b.isCreateFolderForSdcardAndroid = v }, "ZeroTermux"),
         BoolSetting("isJumpGuide", "跳过引导页面", { it.isJumpGuide }, { b, v -> b.isJumpGuide = v }, "ZeroTermux"),
-        BoolSetting("isHideGuideLayout", "隐藏引导页面", { it.isHideGuideLayout }, { b, v -> b.isHideGuideLayout = v }, "ZeroTermux"),
         BoolSetting("isWriterMenuBack", "写入菜单背景", { it.isWriterMenuBack }, { b, v -> b.isWriterMenuBack = v }, "ZeroTermux")
     )
 

@@ -1416,7 +1416,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private MainActivity mMainActivity;
     private FrameLayout frame_file;
     private RelativeLayout session_rl;
-    private RelativeLayout mGuideLayout;
     private RecyclerView mMainMenuList;
     private RecyclerView mMenuPackageList;
     private MainMenuPackageAdapter mMenuPackageAdapter;
@@ -1429,7 +1428,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 	private SlidingConsumer mSlidingConsumer;
     private View mLayoutMenuAll;
     private View mIncludeRightMenu;
-    private TextView mGuideContent;
     LocalBroadcastManager localBroadcastManager;
     LocalReceiver localReceiver;
     // ZeroTermux add {@
@@ -1474,8 +1472,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         data_info_card = findViewById(R.id.data_info_card);
         data_info_content = findViewById(R.id.data_info_content);
         mKeyBordButton = findViewById(R.id.key_bord_button);
-        mGuideLayout = findViewById(R.id.guide_layout);
-        mGuideContent = findViewById(R.id.guide_content);
         back_color = mTermuxActivityRootView.getBack_color();
         back_img = mTermuxActivityRootView.getBack_img();
         back_video = mTermuxActivityRootView.getBack_video();
@@ -1535,17 +1531,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (menu_package_header != null) {
             menu_package_header.setOnClickListener(v -> toggleMenuPackageExpand());
         }
-        boolean hideGuideLayout = UserSetManage.Companion.get().getZTUserBean().isHideGuideLayout();
-        if (hideGuideLayout) {
-            mGuideLayout.setVisibility(View.GONE);
-        }
-        mGuideContent.setOnLongClickListener(v -> {
-            mGuideLayout.setVisibility(View.GONE);
-            ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
-            ztUserBean.setHideGuideLayout(true);
-            UserSetManage.Companion.get().setZTUserBean(ztUserBean);
-            return true;
-        });
         initDataMsgInfo();
         setEgInstallStatus();
         // ZeroTermux add {@
@@ -2262,11 +2247,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
     private void writerMainMenuConfig(boolean cover) {
         File mainMenuXmlPathFile = FileIOUtils.INSTANCE.getMainMenuXmlPathFile();
-        String targetLang = com.termux.zerocore.utils.ZtMenuLocale.assetSubdir(this);
 
         if (!mainMenuXmlPathFile.exists() || cover) {
-            Log.i(TAG, "writerMainMenuConfig create new file for language: " + targetLang);
-            UUtils.writerFile(com.termux.zerocore.utils.ZtMenuLocale.menuAssetPath(targetLang), mainMenuXmlPathFile);
+            Log.i(TAG, "writerMainMenuConfig create new file");
+            UUtils.writerFile(com.termux.zerocore.utils.ZtMenuLocale.MENU_ASSET_PATH, mainMenuXmlPathFile);
         } else {
             Log.i(TAG, "writerMainMenuConfig keep existing menu file");
         }
@@ -2910,12 +2894,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                         ZTGitHubVersion.create().initZtVersionVisible(zt_new);
                     }
                 } catch (Exception ignored) {
-                }
-                if (!UserSetManage.Companion.get().getZTUserBean().isHideGuideLayout()) {
-                    mGuideLayout.setVisibility(View.GONE);
-                    ZTUserBean ztUserBean = UserSetManage.Companion.get().getZTUserBean();
-                    ztUserBean.setHideGuideLayout(true);
-                    UserSetManage.Companion.get().setZTUserBean(ztUserBean);
                 }
             }
 

@@ -335,8 +335,7 @@ class ZtAiDebugHttpServer(
 
     private fun discoveryResponse(context: Context, authorized: Boolean, session: IHTTPSession): Response {
         if (wantsHtml(session)) {
-            val lang = session.parms["lang"]?.trim()?.lowercase()?.takeIf { it in ZtAiDebugApiDocs.LANGUAGES }
-            val html = ZtAiDebugInfoHelper.discoveryHtml(context, authorized, lang)
+            val html = ZtAiDebugInfoHelper.discoveryHtml(context, authorized)
             return cors(newFixedLengthResponse(Response.Status.OK, MIME_HTML, html))
         }
         val json = if (authorized) {
@@ -720,8 +719,7 @@ class ZtAiDebugHttpServer(
                         "header" to ZtAiDebugMatchCodeHelper.HEADER_NAME,
                         "format" to "7-digit number"
                     ),
-                    "hint_for_ai" to "Read GET / or GET /?code=... for full multilingual docs (docs.i18n.zh / docs.i18n.en). Ask user for 7-digit match code from ZeroTermux Settings → External AI debug → eye icon.",
-                    "hint_for_user_zh" to "请在 ZeroTermux 设置 → 启用外部AI调用ZeroTermux → 点击匹配码右侧眼睛图标查看 7 位匹配码，并提供给 AI。",
+                    "hint_for_ai" to "Read GET / or GET /?code=... for full docs (docs.i18n.en). Ask user for 7-digit match code from ZeroTermux Settings → External AI debug → eye icon.",
                     "hint_for_user_en" to "ZeroTermux Settings → External AI debug → tap eye icon → provide the 7-digit code to your AI.",
                     "docs_url" to "GET /?format=html for human docs; GET / returns JSON with docs.i18n"
                 )

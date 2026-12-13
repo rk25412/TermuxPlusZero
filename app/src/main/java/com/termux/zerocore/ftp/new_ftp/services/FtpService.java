@@ -248,7 +248,6 @@ public class FtpService extends Service implements NetworkStatusMonitor.NetworkS
     public static void refreshOngoingNotification() {
         FtpService ftpService = FtpService.ftpService;
         if (ftpService == null) return;
-        CommonUtils.updateResourcesOfContext(ftpService);
         ftpService.makeThisForeground(ftpService.getResources().getString(R.string.notification_title),
                 ftpService.getResources().getString(R.string.ftp_status_running_head) + CommonUtils.getFTPServiceDisplayAddress(ftpService));
     }

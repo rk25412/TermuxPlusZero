@@ -158,6 +158,11 @@ ZFileManageHelp.getInstance().setFileOperateListener(new MyZFileOperateListener(
         Aria.init(this);
         Aria.get(this).getDownloadConfig().setMaxSpeed(0);
         Aria.get(this).getDownloadConfig().setConvertSpeed(true);
+        // English only: "1" is LocalePlugin's value for English. Written before init() so a language
+        // saved by an older version is replaced, and so bundled AARs whose default strings are
+        // Chinese (z_file, xh_lib) resolve to their values-en on every device.
+        getSharedPreferences(getPackageName() + "_preferences", Context.MODE_PRIVATE).edit()
+            .putString(LocaleConstant.LANGUAGE, "1").apply();
         LocalePlugin.INSTANCE.init(this, LocaleConstant.RECREATE_CURRENT_ACTIVITY);
         OkGo.getInstance().init(this);
         OkHttpClient okHttpClient = OkGo.getInstance().getOkHttpClient();

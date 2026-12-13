@@ -12,46 +12,40 @@ object ZtAiDebugPermissionHelper {
     data class FeaturePermission(
         val feature: String,
         val permissions: List<String>,
-        val labelZh: String,
         val labelEn: String,
-        val settingsPathZh: String
+        val settingsPath: String
     )
 
     val FEATURES: List<FeaturePermission> = listOf(
         FeaturePermission(
             "camera",
             listOf(Permission.CAMERA),
-            "摄像头拍照",
             "Camera",
-            "系统设置 → 应用 → ZeroTermux → 权限 → 相机"
+            "System Settings → Apps → ZeroTermux → Permissions → Camera"
         ),
         FeaturePermission(
             "sms",
             listOf(Permission.READ_SMS),
-            "读取短信",
             "SMS read",
-            "系统设置 → 应用 → ZeroTermux → 权限 → 短信"
+            "System Settings → Apps → ZeroTermux → Permissions → SMS"
         ),
         FeaturePermission(
             "contacts",
             listOf(Permission.READ_CONTACTS),
-            "读取联系人",
             "Contacts",
-            "系统设置 → 应用 → ZeroTermux → 权限 → 联系人"
+            "System Settings → Apps → ZeroTermux → Permissions → Contacts"
         ),
         FeaturePermission(
             "phone",
             listOf(Permission.READ_PHONE_STATE),
-            "电话/设备信息",
             "Phone state",
-            "系统设置 → 应用 → ZeroTermux → 权限 → 电话"
+            "System Settings → Apps → ZeroTermux → Permissions → Phone"
         ),
         FeaturePermission(
             "storage",
             listOf(Permission.READ_EXTERNAL_STORAGE, Permission.WRITE_EXTERNAL_STORAGE),
-            "读取文件",
             "Storage",
-            "系统设置 → 应用 → ZeroTermux → 权限 → 存储"
+            "System Settings → Apps → ZeroTermux → Permissions → Storage"
         )
     )
 
@@ -82,9 +76,8 @@ object ZtAiDebugPermissionHelper {
                         "granted" to isGranted(context, perm)
                     )
                 },
-                "label_zh" to spec.labelZh,
                 "label_en" to spec.labelEn,
-                "settings_hint_zh" to spec.settingsPathZh
+                "settings_hint_en" to spec.settingsPath
             )
         }
         val missing = items.filter { !(it["granted"] as Boolean) }
@@ -93,7 +86,7 @@ object ZtAiDebugPermissionHelper {
         } else {
             "Some permissions denied. Tell the user (in their language) to grant: " +
                 missing.joinToString("; ") {
-                    "${it["label_zh"]} — ${it["settings_hint_zh"]}"
+                    "${it["label_en"]} — ${it["settings_hint_en"]}"
                 }
         }
         return gson.toJson(
@@ -116,10 +109,8 @@ object ZtAiDebugPermissionHelper {
                 "ok" to false,
                 "feature" to feature,
                 "permission_required" to missingPerms,
-                "label_zh" to spec.labelZh,
                 "label_en" to spec.labelEn,
-                "hint_for_user_zh" to "请在系统设置中为 ZeroTermux 开启「${spec.labelZh}」权限：${spec.settingsPathZh}",
-                "hint_for_user_en" to "Grant ZeroTermux permission: ${spec.labelEn} in system app settings.",
+                "hint_for_user_en" to "Grant ZeroTermux permission: ${spec.labelEn} (${spec.settingsPath}).",
                 "hint_for_ai" to "Permission denied for $feature. Ask the user to open Android Settings → Apps → ZeroTermux → Permissions and enable ${spec.labelEn}. Then retry GET /api/permissions."
             )
         )

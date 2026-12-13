@@ -11,8 +11,6 @@ import com.termux.R
 import com.termux.zerocore.dialog.KeyWordFunDialog
 import com.termux.zerocore.ftp.utils.UserSetManage
 import com.termux.zerocore.guide.TermuxGuideActivity
-import com.termux.zerocore.guide.TermuxGuideActivity.Companion.GUIDE_CREATE_FOLDER
-import com.termux.zerocore.guide.TermuxGuideActivity.Companion.GUIDE_EXTRA
 import com.termux.zerocore.guide.TermuxGuideActivity.Companion.GUIDE_EXTRA_JUMP_OTHER
 
 class ZeroTermuxSettingsActivity : BaseTitleActivity() {
@@ -51,7 +49,6 @@ class ZeroTermuxSettingsActivity : BaseTitleActivity() {
         setSwitchStatus(editorWordWrapSwitch, editorWordWrapLl)
         findViewById<CardView>(R.id.save_path).setOnClickListener {
             val intent = Intent(this, TermuxGuideActivity::class.java)
-            intent.putExtra(GUIDE_EXTRA, GUIDE_CREATE_FOLDER)
             intent.putExtra(GUIDE_EXTRA_JUMP_OTHER, true)
             startActivity(intent)
         }

@@ -252,8 +252,6 @@
             click="java:com.termux.zerocore.config.mainmenu.config.OpenPathClickConfig" />
         <item tag="Create Data Package Info"
             click="java:com.termux.zerocore.config.mainmenu.config.DataMessageClickConfig" />
-        <item tag="Language Switch"
-            click="java:com.termux.zerocore.config.mainmenu.config.LanguageClickConfig" />
         <item tag="Open Source Address"
             click="java:com.termux.zerocore.config.mainmenu.config.GitHubClickConfig" />
     </group>

@@ -541,12 +541,10 @@ object MainMenuPackageManager {
 
     @JvmStatic
     fun applyDefaultFromAssets(context: Context): Boolean {
-        val lang = com.termux.zerocore.utils.ZtMenuLocale.assetSubdir(context)
-        val assetPath = "mainmenu/$lang/$MENU_XML_FILE"
         val activeXml = FileIOUtils.getMainMenuXmlPathFile()
         activeXml.parentFile?.mkdirs()
-        UUtils.writerFile(assetPath, activeXml)
-        saveActivePackageId(context, "assets_default_$lang")
+        UUtils.writerFile(com.termux.zerocore.utils.ZtMenuLocale.MENU_ASSET_PATH, activeXml)
+        saveActivePackageId(context, "assets_default_${com.termux.zerocore.utils.ZtMenuLocale.EN}")
         saveActivePackageLabel(context, context.getString(R.string.menu_package_default_label))
         snapshotDefaultMenuStore(context)
         return activeXml.exists()
@@ -661,25 +659,6 @@ object MainMenuPackageManager {
             }
         } catch (e: Exception) {
             android.util.Log.e("MainMenuPackageManager", "saveActivePackageLabel failed", e)
-        }
-    }
-
-    /** Rewrite active_label.txt for built-in menus after UI language changes. */
-    @JvmStatic
-    fun refreshLocalizableActiveLabel(context: Context) {
-        try {
-            val packageId = getActivePackageId(context)
-            if (packageId.isEmpty()) {
-                return
-            }
-            val label = when {
-                isLocalizablePackageId(packageId) -> resolveLabelFromPackageId(context, packageId)
-                isAiPackageId(packageId) -> resolveAiPackageLabel(packageId, context)
-                else -> return
-            }
-            saveActivePackageLabel(context, label)
-        } catch (e: Exception) {
-            android.util.Log.e("MainMenuPackageManager", "refreshLocalizableActiveLabel failed", e)
         }
     }
 

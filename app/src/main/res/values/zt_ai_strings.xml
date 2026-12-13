@@ -276,7 +276,6 @@
     <string name="zt_ai_cfg_internal_passage_desc">Usually requires app restart; use openpage zero_termux_settings for full setup</string>
     <string name="zt_ai_cfg_fold_menu_title">Fold menu groups</string>
     <string name="zt_ai_cfg_disable_main_menu_title">Disable main menu XML</string>
-    <string name="zt_ai_cfg_hide_guide_title">Hide guide overlay</string>
     <string name="zt_ai_cfg_writer_menu_back_title">Write menu background</string>
     <string name="zt_ai_cfg_menu_back_visible_title">Sidebar background image</string>
     <string name="zt_ai_cfg_sdcard_android_title">Write Android/data</string>

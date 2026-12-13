@@ -52,16 +52,6 @@ object ZtPageNavigationRegistry {
     }
 
     private val aliases: Map<String, String> = mapOf(
-        "boot_wizard" to "guide",
-        "boot_guide" to "guide",
-        "boot guide" to "guide",
-        "startup_guide" to "guide",
-        "wizard" to "guide",
-        "开机向导" to "guide",
-        "开机引导" to "guide",
-        "引导页" to "guide",
-        "打开开机向导" to "guide",
-        "打开开机引导" to "guide",
         "settings" to "zt_settings",
         "setting" to "zt_settings",
         "设置" to "zt_settings",
@@ -116,9 +106,8 @@ object ZtPageNavigationRegistry {
         "开发者选项" to "zt_developer_options"
     )
 
-    /** 从设置/智能体打开向导时需带 jump_other，否则 isJumpGuide=true 会立刻跳回主界面 */
-    private fun applyBootWizardExtras(intent: Intent, step: Int) {
-        intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA, step)
+    /** Without this extra TermuxGuideActivity acts as the launcher and opens the terminal. */
+    private fun applyStoragePathExtras(intent: Intent) {
         intent.putExtra(TermuxGuideActivity.GUIDE_EXTRA_JUMP_OTHER, true)
     }
 
@@ -145,27 +134,11 @@ object ZtPageNavigationRegistry {
         PageEntry("workstation_settings", R.string.zt_nav_page_workstation_settings, ZtWorkstationSettingsActivity::class.java),
         PageEntry("developer", R.string.zt_nav_page_developer, DeveloperActivity::class.java),
         PageEntry(
-            "guide",
-            R.string.zt_nav_page_guide,
-            TermuxGuideActivity::class.java,
-            applyExtras = { intent ->
-                applyBootWizardExtras(intent, TermuxGuideActivity.GUIDE_AGREEMENT)
-            }
-        ),
-        PageEntry(
-            "guide_usage",
-            R.string.zt_nav_page_guide_usage,
-            TermuxGuideActivity::class.java,
-            applyExtras = { intent ->
-                applyBootWizardExtras(intent, TermuxGuideActivity.GUIDE_USAGE_HABITS)
-            }
-        ),
-        PageEntry(
             "save_path",
             R.string.zt_nav_page_save_path,
             TermuxGuideActivity::class.java,
             applyExtras = { intent ->
-                applyBootWizardExtras(intent, TermuxGuideActivity.GUIDE_CREATE_FOLDER)
+                applyStoragePathExtras(intent)
             }
         ),
         PageEntry("backup", R.string.zt_nav_page_backup, BackNewActivity::class.java),
@@ -180,7 +153,6 @@ object ZtPageNavigationRegistry {
     )
 
     private val keywordRules: List<Pair<List<String>, String>> = listOf(
-        listOf("开机向导", "开机引导", "引导页", "boot guide", "boot wizard", "boot_guide", "wizard") to "guide",
         listOf("工作站", "workstation") to "workstation_settings",
         listOf("技能包", "skills", "agent skills", "agent_skills") to "agent_skills",
         listOf("智能体", "agent ai", "agent_ai") to "agent_ai_settings",
@@ -295,7 +267,7 @@ object ZtPageNavigationRegistry {
                     titleRes = null,
                     activityClass = clazz,
                     applyExtras = { intent ->
-                        applyBootWizardExtras(intent, TermuxGuideActivity.GUIDE_AGREEMENT)
+                        applyStoragePathExtras(intent)
                     },
                     fallbackTitle = className
                 )

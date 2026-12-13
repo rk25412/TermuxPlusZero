@@ -475,10 +475,6 @@ error</string>
     <string name="TermuxStyling">T…x:Styling</string>
     <string name="全屏模式">Fullscreen</string>
 
-    <string name="语言切换">Language</string>
-    <string name="中文">Chinese</string>
-    <string name="English">English</string>
-    <string name="Indonesian">Bahasa Indonesia</string>
     <string name="取消">Cancel</string>
     <string name="termux_x11">termux-x11</string>
 
@@ -1146,8 +1142,6 @@ Reset successfully</string>
     <string name="zt_nav_page_container_settings">Container settings</string>
     <string name="zt_nav_page_workstation_settings">ZT workstation</string>
     <string name="zt_nav_page_developer">Developer options</string>
-    <string name="zt_nav_page_guide">Boot wizard (agreement)</string>
-    <string name="zt_nav_page_guide_usage">Boot wizard (usage habits)</string>
     <string name="zt_nav_page_save_path">Boot wizard (create folder)</string>
     <string name="zt_nav_page_backup">Backup &amp; restore</string>
     <string name="zt_nav_page_font">Font settings</string>
@@ -1749,7 +1743,6 @@ cd ~ &amp;&amp; pkg update -y \n
         Please select a usage habit</string>
     <string name="zt_usage_habits_termux">Termux usage habit set successfully. Please go to settings to change the configuration.</string>
     <string name="zt_usage_habits_ztermux">ZeroTermux usage habit set successfully. Please go to settings to change the configuration.</string>
-    <string name="zt_guide">Double-tap the edge of the screen to bring up the left/right menu bar\nIf you have set the ZT usage habit, use the Volume +\- keys\nIf the left/right sidebar cannot close this window\nLong press here to force close</string>
     <string name="zt_core_date_error">There is an error in the upper and lower data of the core terminal. Please return to the desktop and try again.</string>
     <string name="zt_terminal_unavailable_command_not_sent">Terminal is not ready. Command was not sent.</string>
     <string name="zt_terminal_unavailable_key_not_sent">Terminal is not ready. Key was not sent.</string>
@@ -1820,23 +1813,6 @@ cd ~ &amp;&amp; pkg update -y \n
     <string name="back_menu_visible_summary">You must ensure that the following path:\n~Ztinfo/menuBack/\ncontains left.png and right.png</string>
     <string name="text_shadow_enable">Enable text contrast</string>
 
-    <string name="guide_zerotermux_settings_agreement">ZeroTermux Terms of Use</string>
-    <string name="guide_zerotermux_previous">Back</string>
-    <string name="guide_zerotermux_next">Continue</string>
-    <string name="guide_zerotermux_usage_habits">Usage Habits</string>
-    <string name="guide_zerotermux_usage_habits_summary">Select your usage habits:\n
-         \n
-        Termux:\n
-        1. Double-tap and swipe to hide the toolbox\n
-        2. Volume up/down keys do not bring up the left/right menu bar\n
-        \n
-        ZeroTermux: \n
-        1. Double-tap and swipe to bring up the toolbox (may conflict with text zoom in/out)\n
-        2. Volume up/down keys bring up the left/right menu bar\n
-        \n
-        \n
-        If you need to change your usage habits later, you can adjust them by entering the settings from the left sidebar on the main screen.
-    </string>
     <string name="guide_zerotermux_create_folder">Create Folder</string>
     <string name="guide_zerotermux_create_folder_summary"> "ZeroTermux needs to create the following folders in your internal storage\n\n
         If you don't understand, simply tap "Continue"\n\n

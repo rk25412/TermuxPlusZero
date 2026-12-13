@@ -6,7 +6,7 @@ import com.example.xh_lib.utils.UUtils
 import com.termux.R
 import com.termux.zerocore.utils.ZtLocaleStrings
 
-/** AI 能力文案：随系统语言切换（values / values-en）。 */
+/** AI capability strings. */
 object ZtAiStrings {
 
     fun str(@StringRes id: Int): String = ZtLocaleStrings.getString(id)
@@ -15,10 +15,7 @@ object ZtAiStrings {
 
     fun aiMenuCreateLabel(): String = str(R.string.menu_package_ai_created_label)
 
-    fun menuAssetSubdir(): String =
-        com.termux.zerocore.utils.ZtMenuLocale.assetSubdir(ZtLocaleStrings.context())
-
-    fun menuAssetPath(): String = "mainmenu/${menuAssetSubdir()}/zt_menu_config.xml"
+    fun menuAssetPath(): String = com.termux.zerocore.utils.ZtMenuLocale.MENU_ASSET_PATH
 
     fun leftMenuExampleKeyword(): String = str(R.string.zt_ai_left_menu_example_keyword)
 
@@ -216,7 +213,6 @@ object ZtAiStrings {
         "isInternalPassage" to R.string.zt_ai_cfg_internal_passage_title,
         "isCloseFoldMenu" to R.string.zt_ai_cfg_fold_menu_title,
         "isDisableMainConfigMenu" to R.string.zt_ai_cfg_disable_main_menu_title,
-        "isHideGuideLayout" to R.string.zt_ai_cfg_hide_guide_title,
         "isWriterMenuBack" to R.string.zt_ai_cfg_writer_menu_back_title,
         "mIsBackMenuVisible" to R.string.zt_ai_cfg_menu_back_visible_title,
         "isCreateFolderForSdcardAndroid" to R.string.zt_ai_cfg_sdcard_android_title,
