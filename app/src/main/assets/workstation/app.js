@@ -29,6 +29,7 @@ const BLOCKED_MSG = 'This feature is disabled on the phone. Enable the matching 
 
 async function api(path, options = {}) {
   const res = await fetch(path, options);
+  if (res.status === 401) location.reload(); // session ended: show the login page
   if (!res.ok && res.status !== 204) throw new Error(await res.text());
   const ct = res.headers.get('content-type') || '';
   if (ct.includes('application/json')) return res.json();

@@ -24,6 +24,7 @@
 
   async function fbApi(path, options = {}) {
     const res = await fetch(path, options);
+    if (res.status === 401) location.reload(); // session ended: show the login page
     const ct = res.headers.get('content-type') || '';
     if (!res.ok) {
       const text = await res.text();

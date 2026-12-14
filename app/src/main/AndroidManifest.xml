@@ -379,7 +379,7 @@
             android:foregroundServiceType="camera|dataSync" />
         <service
             android:name=".zerocore.ftp.new_ftp.services.FtpService"
-            android:exported="true" />
+            android:exported="false" />
         <service
             android:name=".zerocore.ftp.new_ftp.services.MyTileService"
             android:icon="@drawable/ic_launcher" />

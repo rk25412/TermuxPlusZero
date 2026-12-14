@@ -40,6 +40,7 @@ class ZtWorkstationSettingsActivity : BaseTitleActivity() {
         setBaseTitle(UUtils.getString(R.string.zt_workstation_settings_title))
         initBindings()
         initSwitchHandlers()
+        initPasswordCard()
         refreshUiFromBean()
     }
 
@@ -99,6 +100,22 @@ class ZtWorkstationSettingsActivity : BaseTitleActivity() {
                     applySwitchValue(binding.kind, false)
                 }
             }
+        }
+    }
+
+    private fun initPasswordCard() {
+        val value = findViewById<TextView>(R.id.ws_password_value)
+        value.text = ZtWorkstationAuth.getPassword(this)
+        findViewById<View>(R.id.ws_password_card).setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.zt_workstation_password_title)
+                .setMessage(R.string.zt_workstation_password_reset_message)
+                .setPositiveButton(R.string.confirm) { _, _ ->
+                    value.text = ZtWorkstationAuth.resetPassword(this)
+                    ZtWorkstationTerminalRelay.disconnectAll()
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
         }
     }
 

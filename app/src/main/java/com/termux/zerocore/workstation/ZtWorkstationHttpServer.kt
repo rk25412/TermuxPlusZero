@@ -19,19 +19,47 @@ class ZtWorkstationHttpServer(
     private val gson = Gson()
     private val fileUpload = NanoFileUpload(DiskFileItemFactory())
 
-    override fun openWebSocket(handshake: IHTTPSession): WebSocket? {
-        if (handshake.uri == "/ws/terminal") {
-            if (!ZtWorkstationPermissionHelper.isTerminalAllowed()) return null
-            return ZtWorkstationTerminalWebSocket(handshake)
+    override fun serve(session: IHTTPSession): Response {
+        if (!ZtWorkstationAuth.isSameOrigin(session.headers["origin"], session.headers["host"])) {
+            return secure(newFixedLengthResponse(Response.Status.FORBIDDEN, MIME_PLAINTEXT, "cross-origin request refused"))
         }
-        return null
+        if (session.uri == "/api/login" && session.method == Method.POST) return handleLogin(session)
+        if (!ZtWorkstationAuth.isValidSession(session.cookies.read(SESSION_COOKIE))) {
+            if (session.uri == "/" || session.uri == "/index.html") {
+                return serveAsset("workstation/login.html", "text/html; charset=utf-8")
+            }
+            return secure(newFixedLengthResponse(Response.Status.UNAUTHORIZED, MIME_PLAINTEXT, "login required"))
+        }
+        // NanoWSD dereferences openWebSocket()'s result, so refuse before it is called.
+        if (isWebsocketRequested(session) &&
+            (session.uri != "/ws/terminal" || !ZtWorkstationPermissionHelper.isTerminalAllowed())
+        ) {
+            return forbiddenPermission()
+        }
+        return super.serve(session)
     }
 
-    override fun serveHttp(session: IHTTPSession): Response {
-        if (session.method == Method.OPTIONS) {
-            return cors(newFixedLengthResponse(Response.Status.OK, MIME_PLAINTEXT, ""))
+    private fun handleLogin(session: IHTTPSession): Response {
+        val length = session.headers["content-length"]?.toLongOrNull()
+        if (length == null || length !in 1..MAX_LOGIN_BODY) {
+            return secure(newFixedLengthResponse(Response.Status.BAD_REQUEST, MIME_PLAINTEXT, "bad request"))
         }
+        val password = try {
+            JsonParser.parseString(readBody(session)).asJsonObject.get("password").asString
+        } catch (_: Exception) {
+            ""
+        }
+        val token = ZtWorkstationAuth.login(appContext, password)
+            ?: return secure(newFixedLengthResponse(Response.Status.UNAUTHORIZED, MIME_PLAINTEXT, "wrong password"))
+        val response = textResponse("{\"ok\":true}", MIME_JSON)
+        response.addHeader("Set-Cookie", "$SESSION_COOKIE=$token; Path=/; HttpOnly; SameSite=Strict")
+        return response
+    }
 
+    override fun openWebSocket(handshake: IHTTPSession): WebSocket =
+        ZtWorkstationTerminalWebSocket(handshake)
+
+    override fun serveHttp(session: IHTTPSession): Response {
         val uri = session.uri
         val method = session.method
         return try {
@@ -159,10 +187,10 @@ class ZtWorkstationHttpServer(
                         obj.get("value").asString
                     )
                 }
-                else -> cors(newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not Found"))
+                else -> secure(newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not Found"))
             }
         } catch (e: Exception) {
-            cors(newFixedLengthResponse(Response.Status.INTERNAL_ERROR, MIME_PLAINTEXT, e.message ?: "error"))
+            secure(newFixedLengthResponse(Response.Status.INTERNAL_ERROR, MIME_PLAINTEXT, e.message ?: "error"))
         }
     }
 
@@ -182,7 +210,7 @@ class ZtWorkstationHttpServer(
     }
 
     private fun forbiddenPermission(): Response {
-        return cors(
+        return secure(
             newFixedLengthResponse(
                 Response.Status.FORBIDDEN,
                 MIME_JSON,
@@ -192,7 +220,7 @@ class ZtWorkstationHttpServer(
     }
 
     private fun handleFileDownload(path: String?): Response {
-        val pair = ZtWorkstationFileHelper.openDownloadStream(path ?: "") ?: return cors(
+        val pair = ZtWorkstationFileHelper.openDownloadStream(path ?: "") ?: return secure(
             newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "file not found")
         )
         val (file, stream) = pair
@@ -203,11 +231,11 @@ class ZtWorkstationHttpServer(
             file.length()
         )
         response.addHeader("Content-Disposition", "attachment; filename=\"${file.name}\"")
-        return cors(response)
+        return secure(response)
     }
 
     private fun handleFileRaw(path: String?): Response {
-        val triple = ZtWorkstationFileHelper.openRawStream(path ?: "") ?: return cors(
+        val triple = ZtWorkstationFileHelper.openRawStream(path ?: "") ?: return secure(
             newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "file not found")
         )
         val (file, stream, mime) = triple
@@ -218,7 +246,7 @@ class ZtWorkstationHttpServer(
             file.length()
         )
         response.addHeader("Content-Disposition", "inline; filename=\"${file.name}\"")
-        return cors(response)
+        return secure(response)
     }
 
     private fun handleFileUpload(session: IHTTPSession): Response {
@@ -245,9 +273,9 @@ class ZtWorkstationHttpServer(
         val helper = ZtWorkstationManager.cameraHelper
         val bytes = helper?.getFrame(facing)
         if (bytes == null || bytes.isEmpty()) {
-            return cors(newFixedLengthResponse(Response.Status.NO_CONTENT, MIME_PLAINTEXT, ""))
+            return secure(newFixedLengthResponse(Response.Status.NO_CONTENT, MIME_PLAINTEXT, ""))
         }
-        return cors(newFixedLengthResponse(Response.Status.OK, "image/jpeg", ByteArrayInputStream(bytes), bytes.size.toLong()))
+        return secure(newFixedLengthResponse(Response.Status.OK, "image/jpeg", ByteArrayInputStream(bytes), bytes.size.toLong()))
     }
 
     private fun handleJsonAction(session: IHTTPSession, block: (JsonObject) -> String): Response {
@@ -266,7 +294,7 @@ class ZtWorkstationHttpServer(
         val stream = appContext.assets.open(assetPath)
         val bytes = stream.readBytes()
         stream.close()
-        return cors(newFixedLengthResponse(Response.Status.OK, mime, ByteArrayInputStream(bytes), bytes.size.toLong()))
+        return secure(newFixedLengthResponse(Response.Status.OK, mime, ByteArrayInputStream(bytes), bytes.size.toLong()))
     }
 
     private fun jsonError(message: String): Response {
@@ -274,17 +302,18 @@ class ZtWorkstationHttpServer(
     }
 
     private fun textResponse(body: String, mime: String): Response {
-        return cors(newFixedLengthResponse(Response.Status.OK, mime, body))
+        return secure(newFixedLengthResponse(Response.Status.OK, mime, body))
     }
 
-    private fun cors(response: Response): Response {
-        response.addHeader("Access-Control-Allow-Origin", "*")
-        response.addHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        response.addHeader("Access-Control-Allow-Headers", "Content-Type")
+    private fun secure(response: Response): Response {
+        response.addHeader("Cache-Control", "no-store")
+        response.addHeader("X-Frame-Options", "DENY")
         return response
     }
 
     companion object {
+        private const val SESSION_COOKIE = "zt_session"
+        private const val MAX_LOGIN_BODY = 1024L
         private const val MIME_JSON = "application/json; charset=utf-8"
     }
 }

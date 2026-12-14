@@ -62,6 +62,7 @@ class ZtWorkstationService : Service(), ServiceConnection {
         cameraHelper = null
         ZtWorkstationManager.setCameraHelper(null)
         ZtWorkstationTerminalRelay.shutdown()
+        ZtWorkstationAuth.clearSessions()
         try {
             httpServer?.stop()
         } catch (_: IOException) {

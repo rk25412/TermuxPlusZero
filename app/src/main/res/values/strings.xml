@@ -1110,7 +1110,6 @@ Reset successfully</string>
     <string name="zt_ssh_improt_success">Key import successful\nSaved as:</string>
 
 
-    <string name="zt_new">What\'s New</string>
     <string name="zt_command_key">Extra Keys</string>
     <string name="zt_command_edit_h">Enter your terminal bottom code…</string>
     <string name="zt_command_def">Default</string>
@@ -1309,6 +1308,9 @@ Reset successfully</string>
     <string name="zt_workstation_note">Open the workstation in a browser to control this app from a PC or remotely (port 19999). Each sub-feature requests permissions when enabled</string>
     <string name="zt_workstation_notification_text">Web workstation running on port 19999</string>
     <string name="zt_workstation_notification_title">ZT Workstation</string>
+    <string name="zt_workstation_password_title">Login password</string>
+    <string name="zt_workstation_password_note">Enter this in the browser to open the workstation. Tap to create a new password and sign out every browser</string>
+    <string name="zt_workstation_password_reset_message">Create a new password? Every signed-in browser will be signed out.</string>
     <string name="zt_workstation_permission_denied">Required permission is needed to enable this feature</string>
     <string name="zt_workstation_permission_denied_camera">Camera permission is required for the camera feature</string>
     <string name="zt_workstation_permission_denied_files">Storage permission is required for file access</string>

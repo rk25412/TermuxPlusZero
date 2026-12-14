@@ -17,7 +17,6 @@ import com.termux.R
 import com.termux.zerocore.bean.SaveDataZeroEngine
 import com.termux.zerocore.ftp.FsService
 import com.termux.zerocore.ftp.new_ftp.Constants
-import com.termux.zerocore.ftp.new_ftp.config.FTP_CONFIG
 import com.termux.zerocore.ftp.new_ftp.services.FtpService
 import com.termux.zerocore.url.FileUrl.mainFilesUrl
 import kotlinx.coroutines.*
@@ -189,7 +188,7 @@ class FtpWindowsDialog : BaseDialogCentre {
 
             override fun afterTextChanged(p0: Editable?) {
                 if (TextUtils.isEmpty(p0)) {
-                    SaveDataZeroEngine.putStringData(UUtils.getContext(), SaveDataZeroEngine.FTP_PASS_WORD, SaveDataZeroEngine.FTP_DEF_PWD)
+                    SaveDataZeroEngine.putStringData(UUtils.getContext(), SaveDataZeroEngine.FTP_PASS_WORD, "")
                     return
                 }
                 SaveDataZeroEngine.putStringData(UUtils.getContext(), SaveDataZeroEngine.FTP_PASS_WORD, mPassword?.text.toString())
@@ -225,7 +224,6 @@ class FtpWindowsDialog : BaseDialogCentre {
 
     private fun initDefUser() {
         writerDefConfig(SaveDataZeroEngine.FTP_USER_NAME, SaveDataZeroEngine.FTP_DEF_USER)
-        writerDefConfig(SaveDataZeroEngine.FTP_PASS_WORD, SaveDataZeroEngine.FTP_DEF_PWD)
         writerDefConfig(SaveDataZeroEngine.FTP_PORT, SaveDataZeroEngine.FTP_DEF_PORT)
         writerDefConfig(SaveDataZeroEngine.FTP_CHROOT, SaveDataZeroEngine.FTP_SDCARD_ROOT)
         initSwitchIndexConfig()
@@ -260,12 +258,7 @@ class FtpWindowsDialog : BaseDialogCentre {
             }
 
         }
-        if (!SaveDataZeroEngine.isEmpty(UUtils.getContext(), SaveDataZeroEngine.FTP_PASS_WORD)) {
-            val password =
-                SaveDataZeroEngine.getStringData(UUtils.getContext(), SaveDataZeroEngine.FTP_PASS_WORD)
-            mPassword?.setText(password)
-            FTP_CONFIG.PASSWORD = password
-        }
+        mPassword?.setText(SaveDataZeroEngine.getOrCreateFtpPassword(UUtils.getContext()))
         val stringData =
             SaveDataZeroEngine.getStringData(UUtils.getContext(), SaveDataZeroEngine.FTP_CHROOT)
         if (stringData.contains("com.termux")) {

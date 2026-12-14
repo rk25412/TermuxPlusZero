@@ -68,7 +68,8 @@ public class ZTSocketService extends Service {
     private void startSocketService() {
         new Thread(() -> {
             try {
-                serverSocket = new ServerSocket(JAVA_PORT);
+                // Loopback only: the zt script connects to 127.0.0.1, nothing off-device should reach this.
+                serverSocket = new ServerSocket(JAVA_PORT, 50, InetAddress.getByName("127.0.0.1"));
                 executor = Executors.newFixedThreadPool(5);
                 LogUtils.d(TAG, "Java Socket服务已启动，端口: " + JAVA_PORT);
 

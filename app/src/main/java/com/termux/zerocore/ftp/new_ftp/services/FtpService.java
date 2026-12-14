@@ -32,6 +32,7 @@ import com.example.xh_lib.utils.UUtils;
 import com.google.android.material.snackbar.Snackbar;
 import com.termux.R;
 import com.termux.app.TermuxActivity;
+import com.termux.zerocore.bean.SaveDataZeroEngine;
 import com.termux.zerocore.ftp.new_ftp.Constants;
 import com.termux.zerocore.ftp.new_ftp.bean.AccountItem;
 import com.termux.zerocore.ftp.new_ftp.config.FTP_CONFIG;
@@ -133,7 +134,7 @@ public class FtpService extends Service implements NetworkStatusMonitor.NetworkS
         List<AccountItem> list = new ArrayList<>();
         AccountItem accountItem = new AccountItem();
         accountItem.account = FTP_CONFIG.USERNAME;
-        accountItem.password = FTP_CONFIG.PASSWORD;
+        accountItem.password = SaveDataZeroEngine.getOrCreateFtpPassword(context);
         accountItem.path = FTP_CONFIG.PATH;
         accountItem.writable = FTP_CONFIG.WRITABLE;
         accountItem.id = FTP_CONFIG.ID;

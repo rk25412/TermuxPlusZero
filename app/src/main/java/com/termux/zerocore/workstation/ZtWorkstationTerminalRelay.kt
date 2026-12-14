@@ -1,6 +1,8 @@
 package com.termux.zerocore.workstation
 
 import com.termux.terminal.TerminalSession
+import fi.iki.elonen.NanoWSD
+import java.io.IOException
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
 
@@ -23,6 +25,19 @@ object ZtWorkstationTerminalRelay : TerminalSession.TerminalOutputListener {
         clients.remove(client)
         if (clients.isEmpty()) {
             removeListenerRegistered()
+        }
+    }
+
+    /** Closes every open terminal, e.g. after the login password changes. */
+    fun disconnectAll() {
+        sendExecutor.execute {
+            clients.forEach { client ->
+                try {
+                    client.close(NanoWSD.WebSocketFrame.CloseCode.PolicyViolation, "signed out", false)
+                } catch (_: IOException) {
+                }
+                onClientDisconnected(client)
+            }
         }
     }
 

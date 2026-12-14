@@ -28,7 +28,6 @@ class ZTInstallActivity : BaseTitleActivity(), View.OnClickListener {
         findViewById<CardView>(R.id.boot).setOnClickListener(this)
         findViewById<CardView>(R.id.styling).setOnClickListener(this)
         findViewById<CardView>(R.id.tasker).setOnClickListener(this)
-        findViewById<CardView>(R.id.file).setOnClickListener(this)
         findViewById<CardView>(R.id.web).setOnClickListener(this)
         findViewById<CardView>(R.id.float_card_view).setOnClickListener(this)
         findViewById<CardView>(R.id.widget_card_view).setOnClickListener(this)
@@ -67,14 +66,6 @@ class ZTInstallActivity : BaseTitleActivity(), View.OnClickListener {
                } catch (e: IOException) {
                    e.printStackTrace()
                    LogUtils.e(TAG, "installApk termux_tasker error! $e")
-               }
-           }
-           R.id.file -> {
-               try{
-                   installApk(getAssets().open("apk/utermux_file_plug.ip"), "files")
-               } catch (e: IOException) {
-                   e.printStackTrace();
-                   LogUtils.e(TAG, "installApk utermux_file_plug error! $e")
                }
            }
            R.id.web -> {

@@ -222,7 +222,7 @@
             android:id="@+id/password"
             android:gravity="center"
             android:textSize="13sp"
-            android:hint="ftp"
+            android:hint="auto"
             android:background="@drawable/shape_r_3dp_161823_232635"
             android:textColorHint="@color/color_6d87a8"
             android:layout_alignParentRight="true"

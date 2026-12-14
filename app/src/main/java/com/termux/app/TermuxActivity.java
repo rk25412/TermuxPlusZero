@@ -101,12 +101,10 @@ import com.termux.zerocore.bean.EditPromptBean;
 import com.termux.zerocore.bean.ZDYDataBean;
 import com.termux.zerocore.bean.ZTUserBean;
 import com.termux.zerocore.broadcast.LocalReceiver;
-import com.termux.zerocore.config.ZTConstantConfig;
 import com.termux.zerocore.config.mainmenu.MainMenuConfig;
 import com.termux.zerocore.config.mainmenu.data.MainMenuCategoryData;
 import com.termux.zerocore.config.mainmenu.view.adapter.MainMenuAdapter;
 import com.termux.zerocore.dialog.YesNoDialog;
-import com.termux.zerocore.config.other.ZTGitHubVersion;
 import com.termux.zerocore.dialog.CommonCommandsDialog;
 import com.termux.zerocore.dialog.DownLoadDialogBoom;
 import com.termux.zerocore.dialog.KeyWordFunDialog;
@@ -1233,7 +1231,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private View ip_card;
     private TextView version;
     private TextView ip_status;
-    private TextView zt_new;
     private FrameLayout frame_file;
     private RelativeLayout session_rl;
     private RecyclerView mMainMenuList;
@@ -1258,30 +1255,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         session_rl = findViewById(R.id.session_rl);
         version = findViewById(R.id.version);
         ip_status = findViewById(R.id.ip_status);
-        zt_new = findViewById(R.id.zt_new);
         mKeyBordButton = findViewById(R.id.key_bord_button);
         mKeyBordButton.setOnClickListener(v -> {
             showKeyBord();
         });
-        if (zt_new != null) {
-            zt_new.setOnClickListener(v -> {
-                try {
-                    Intent intent = new Intent();
-                    intent.setData(Uri.parse(ZTConstantConfig.URL.ZT_GITHUB_URL));
-                    intent.setAction(Intent.ACTION_VIEW);
-                    startActivity(intent);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            });
-            zt_new.setVisibility(View.GONE);
-            try {
-                ZTGitHubVersion.create().initZtVersionVisible(zt_new);
-            } catch (Exception e) {
-                zt_new.setVisibility(View.GONE);
-                e.printStackTrace();
-            }
-        }
         mTerminalView.setDoubleClickListener(this);
         refreshHostIpDisplay();
         View.OnClickListener openSettings = v ->
@@ -1802,12 +1779,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 super.onSwipeOpened(wrapper, consumer, direction);
                 mTerminalView.clearFocus();
                 refreshHostIpDisplay();
-                try {
-                    if (zt_new != null) {
-                        ZTGitHubVersion.create().initZtVersionVisible(zt_new);
-                    }
-                } catch (Exception ignored) {
-                }
             }
 
             @Override
