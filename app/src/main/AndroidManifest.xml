@@ -91,10 +91,6 @@
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name=".zerocore.settings.ZTAboutActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
             android:name=".zerocore.settings.ContainerSettingsMainActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />

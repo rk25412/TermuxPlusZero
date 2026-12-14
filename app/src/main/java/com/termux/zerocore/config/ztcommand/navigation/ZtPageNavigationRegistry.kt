@@ -16,7 +16,6 @@ import com.termux.zerocore.guide.TermuxGuideActivity
 import com.termux.zerocore.settings.ContainerSettingsMainActivity
 import com.termux.zerocore.settings.MenuSettingsActivity
 import com.termux.zerocore.settings.TimerActivity
-import com.termux.zerocore.settings.ZTAboutActivity
 import com.termux.zerocore.settings.ZTInstallActivity
 import com.termux.zerocore.settings.ZeroTermuxSettingsActivity
 import com.termux.zerocore.settings.ZtDeveloperOptionsActivity
@@ -50,8 +49,6 @@ object ZtPageNavigationRegistry {
         "workstation" to "workstation_settings",
         "工作站" to "workstation_settings",
         "电脑工作站" to "workstation_settings",
-        "about" to "zt_about",
-        "关于" to "zt_about",
         "timer" to "timer",
         "定时任务" to "timer",
         "定时" to "timer",
@@ -88,7 +85,6 @@ object ZtPageNavigationRegistry {
         PageEntry("menu_settings", R.string.zt_nav_page_menu_settings, MenuSettingsActivity::class.java),
         PageEntry("zt_developer_options", R.string.zt_nav_page_zt_developer_options, ZtDeveloperOptionsActivity::class.java),
         PageEntry("termux_settings", R.string.zt_nav_page_termux_settings, SettingsActivity::class.java),
-        PageEntry("zt_about", R.string.zt_nav_page_zt_about, ZTAboutActivity::class.java),
         PageEntry("zt_install", R.string.zt_nav_page_zt_install, ZTInstallActivity::class.java),
         PageEntry("timer", R.string.zt_nav_page_timer, TimerActivity::class.java),
         PageEntry("container_settings", R.string.zt_nav_page_container_settings, ContainerSettingsMainActivity::class.java),
@@ -114,7 +110,6 @@ object ZtPageNavigationRegistry {
         listOf("功能设置", "zero termux settings") to "zero_termux_settings",
         listOf("菜单设置", "menu settings") to "menu_settings",
         listOf("开发者选项", "developer options") to "zt_developer_options",
-        listOf("关于", "about") to "zt_about",
         listOf("定时", "timer") to "timer",
         listOf("备份", "backup") to "backup",
         listOf("开发者", "developer") to "zt_developer_options",

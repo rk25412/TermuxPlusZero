@@ -864,8 +864,6 @@ Reset successfully</string>
     <string name="zt_editor_word_wrap_summary">Enable automatic line wrapping in the built-in text editor</string>
     <string name="container_settings">Container settings</string>
     <string name="container_settings_note">Applications within the application container are only set for the current container.</string>
-    <string name="about_zerotermux">About Termux+</string>
-    <string name="about_zerotermux_note">Version information, acknowledgments, GITHUB</string>
     <string name="termux_settings">Termux native settings</string>
     <string name="termux_settings_note">Enter the Termux native settings content</string>
     <string name="install_termux_software">Install/restore Termux official software</string>
@@ -883,13 +881,6 @@ Reset successfully</string>
     <string name="bottom_keyboard_settings_note">Enter personalized keyboard rules to improve input efficiency</string>
     <string name="log_output">Output LOG to memory card</string>
     <string name="log_output_note">Writes logs under TermuxPlusZero/ZeroTermuxLog/\n• ZeroTermux.log — general\n• timer_diag.log — timer schedule/fire/skip (for missed runs)\nAlso ~/.timerdir/log/timer_diag.log\nMay affect performance; enable only when debugging.</string>
-    <string name="zt_about">About Termux+</string>
-    <string name="zt_about_zerotermux">ZeroTermux GITHUB</string>
-    <string name="zt_about_zerotermux_note">Jump to ZeroTermux GITHUB page</string>
-    <string name="zt_about_card_title">Termux+</string>
-    <string name="zt_about_card_title_note">Termux+ is based on ZeroTermux, a secondary development of Termux, adding\nauxiliary functions that are not available in Termux, making it easy to get started quickly\nThis software can be equivalent to a mini-linux system and can be additionally installed\nOther distributions such as: Ubuntu, CentOs, etc.</string>
-    <string name="zt_developer">Development/Contribution</string>
-    <string name="zt_developer_note">hotianbexuanto、Kevin Williams、狂吃不胖没办法、SharpIce 锐冰龙、WINLOG \n小潼(XiaoTong6666)、XINHAO_HAN、Xieansecn etc (in no particular order)</string>
     <string name="zt_install">Restore/expand official version</string>
     <string name="zt_volume_function_title">Restore volume +- keys</string>
     <string name="zt_volume_function_summary">Disable the current use of volume +- keys to pop up the left/right panel</string>
@@ -901,7 +892,6 @@ Reset successfully</string>
     <string name="zt_nav_page_menu_settings">Menu settings</string>
     <string name="zt_nav_page_zt_developer_options">Developer options</string>
     <string name="zt_nav_page_termux_settings">Termux native settings</string>
-    <string name="zt_nav_page_zt_about">About Termux+</string>
     <string name="zt_nav_page_zt_install">Install Termux packages</string>
     <string name="zt_nav_page_timer">Scheduled tasks</string>
     <string name="zt_nav_page_container_settings">Container settings</string>
